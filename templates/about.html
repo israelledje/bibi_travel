@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% load static %}
+
+{% block title %}{% trans "À propos" %} - BibiTravels{% endblock %}
+
+{% block content %}
+<div class="about-container">
+    <div class="about-header">
+        <h1>{% trans "À propos de BibiTravels" %}</h1>
+        <p class="about-subtitle">{% trans "Votre partenaire de confiance pour des voyages inoubliables" %}</p>
+    </div>
+
+    <div class="about-content">
+        <div class="about-section">
+            <div class="about-image">
+                <img src="{% static 'images/about-us.jpg' %}" alt="BibiTravels Team">
+            </div>
+            <div class="about-text">
+                <h2>{% trans "Notre Histoire" %}</h2>
+                <p>{% trans "Fondée en 2023, BibiTravels est née d'une passion pour les voyages et d'une volonté de faire découvrir les merveilles de l'Afrique Centrale au monde entier." %}</p>
+                <p>{% trans "Notre mission est de créer des expériences de voyage uniques et authentiques, en mettant l'accent sur la qualité du service et la satisfaction de nos clients." %}</p>
+            </div>
+        </div>
+
+        <div class="about-values">
+            <h2>{% trans "Nos Valeurs" %}</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <i class="fas fa-heart"></i>
+                    <h3>{% trans "Passion" %}</h3>
+                    <p>{% trans "Nous mettons notre passion au service de vos voyages" %}</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-handshake"></i>
+                    <h3>{% trans "Confiance" %}</h3>
+                    <p>{% trans "La confiance de nos clients est notre priorité" %}</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-star"></i>
+                    <h3>{% trans "Excellence" %}</h3>
+                    <p>{% trans "Nous visons l'excellence dans chaque détail" %}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-stats">
+            <div class="stat-item">
+                <span class="stat-number">150+</span>
+                <span class="stat-label">{% trans "Clients Satisfaits" %}</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">50+</span>
+                <span class="stat-label">{% trans "Destinations & Activités" %}</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">100%</span>
+                <span class="stat-label">{% trans "Satisfaction" %}</span>
+            </div>
+        </div>
+
+        <div class="about-team">
+            <h2>{% trans "Notre Équipe" %}</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="{% static 'images/team/member1.jpg' %}" alt="Team Member">
+                    <h3>Sonia BONDJA</h3>
+                    <p>{% trans "Fondatrice & CEO" %}</p>
+                </div>
+                <div class="team-member">
+                    <img src="{% static 'images/team/member2.jpg' %}" alt="Team Member">
+                    <h3>Israel LEDJE</h3>
+                    <p>{% trans "Directeur des Opérations" %}</p>
+                </div>
+                <div class="team-member">
+                    <img src="{% static 'images/team/member3.jpg' %}" alt="Team Member">
+                    <h3>Sonia BONDJA</h3>
+                    <p>{% trans "Responsable Client" %}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+{% endblock %} 

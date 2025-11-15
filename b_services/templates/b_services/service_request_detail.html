@@ -1,0 +1,359 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% load crispy_forms_tags %}
+
+{% block title %}{% trans "Détails de la demande" %}{% endblock %}
+
+{% block extra_css %}
+<style>
+    :root {
+        --detail-primary: #3498db;
+        --detail-secondary: #2c3e50;
+        --detail-success: #2ecc71;
+        --detail-warning: #f1c40f;
+        --detail-danger: #e74c3c;
+        --detail-light: #f8f9fa;
+        --detail-border: #e9ecef;
+    }
+
+    .request-detail-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+
+    .request-header {
+        background: linear-gradient(135deg, var(--detail-secondary), var(--detail-primary));
+        color: white;
+        padding: 2rem;
+        border-radius: 15px;
+        margin-bottom: 2rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .request-title {
+        font-size: 2rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        font-weight: 500;
+        font-size: 0.9rem;
+    }
+
+    .status-badge.pending { background: rgba(241, 196, 15, 0.2); color: #f1c40f; }
+    .status-badge.confirmed { background: rgba(46, 204, 113, 0.2); color: #2ecc71; }
+    .status-badge.processing { background: rgba(52, 152, 219, 0.2); color: #3498db; }
+    .status-badge.completed { background: rgba(39, 174, 96, 0.2); color: #27ae60; }
+    .status-badge.cancelled { background: rgba(231, 76, 60, 0.2); color: #e74c3c; }
+
+    .request-info-card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        margin-bottom: 2rem;
+        overflow: hidden;
+    }
+
+    .card-section {
+        padding: 2rem;
+        border-bottom: 1px solid var(--detail-border);
+    }
+
+    .card-section:last-child {
+        border-bottom: none;
+    }
+
+    .section-title {
+        font-size: 1.4rem;
+        color: var(--detail-secondary);
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .section-title i {
+        color: var(--detail-primary);
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .info-item {
+        background: var(--detail-light);
+        padding: 1.25rem;
+        border-radius: 10px;
+        border: 1px solid var(--detail-border);
+    }
+
+    .info-label {
+        color: #666;
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .info-value {
+        color: var(--detail-secondary);
+        font-weight: 500;
+        font-size: 1.1rem;
+    }
+
+    /* Style pour les commentaires */
+    .comment {
+        background: white;
+        border-radius: 10px;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        border: 1px solid var(--detail-border);
+        transition: transform 0.2s ease;
+    }
+
+    .comment:hover {
+        transform: translateX(5px);
+    }
+
+    .comment.internal {
+        background: rgba(52, 152, 219, 0.05);
+        border-left: 4px solid var(--detail-primary);
+    }
+
+    .comment-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+
+    .comment-author {
+        font-weight: 600;
+        color: var(--detail-secondary);
+    }
+
+    .comment-time {
+        color: #666;
+        font-size: 0.9rem;
+    }
+
+    .comment-content {
+        color: #444;
+        line-height: 1.6;
+    }
+
+    /* Style pour le formulaire de commentaire */
+    .comment-form {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .submit-btn {
+        background: var(--detail-primary);
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border: none;
+        border-radius: 8px;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .submit-btn:hover {
+        background: #2980b9;
+        transform: translateY(-2px);
+    }
+
+    /* Style pour le sélecteur de statut */
+    .status-select {
+        padding: 0.75rem;
+        border: 1px solid var(--detail-border);
+        border-radius: 8px;
+        width: 100%;
+        max-width: 300px;
+        font-size: 1rem;
+        color: var(--detail-secondary);
+        background-color: white;
+        transition: all 0.3s ease;
+    }
+
+    .status-select:focus {
+        border-color: var(--detail-primary);
+        box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        outline: none;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="request-detail-container">
+    <!-- En-tête de la demande -->
+    <div class="request-header">
+        <h1 class="request-title">
+            <i class="fas fa-file-alt me-2"></i>
+            {{ request.service.name }}
+        </h1>
+        <div class="status-badge {{ request.status|lower }}">
+            <i class="fas fa-circle"></i>
+            {{ request.get_status_display }}
+        </div>
+    </div>
+
+    <!-- Informations principales -->
+    <div class="request-info-card">
+        <div class="card-section">
+            <h2 class="section-title">
+                <i class="fas fa-info-circle"></i>
+                {% trans "Informations générales" %}
+            </h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">{% trans "Client" %}</div>
+                    <div class="info-value">{{ request.client.get_full_name|default:request.client.email }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">{% trans "Date de demande" %}</div>
+                    <div class="info-value">{{ request.created_at|date:"d/m/Y H:i" }}</div>
+                </div>
+                {% if request.quoted_price %}
+                <div class="info-item">
+                    <div class="info-label">{% trans "Prix du devis" %}</div>
+                    <div class="info-value">{{ request.quoted_price }} FCFA</div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card-section">
+            <h2 class="section-title">
+                <i class="fas fa-align-left"></i>
+                {% trans "Description" %}
+            </h2>
+            <p class="mb-0">{{ request.description }}</p>
+        </div>
+
+        {% if user.is_staff %}
+        <div class="card-section">
+            <h2 class="section-title">
+                <i class="fas fa-tasks"></i>
+                {% trans "Gestion du statut" %}
+            </h2>
+            <select class="status-select" id="statusSelect">
+                {% for status, label in request.STATUS_CHOICES %}
+                <option value="{{ status }}" {% if status == request.status %}selected{% endif %}>
+                    {{ label }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        {% endif %}
+
+        <div class="card-section">
+            <h2 class="section-title">
+                <i class="fas fa-file-alt"></i>
+                {% trans "Actions" %}
+            </h2>
+            <div class="actions-container">
+                {% if user.is_staff or user == request.client %}
+                    <a href="{% url 'b_services:download_pdf' pk=request.pk %}" class="action-btn">
+                        <i class="fas fa-file-pdf"></i>
+                        {% trans "Télécharger en PDF" %}
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Section commentaires -->
+    <div class="request-info-card">
+        <div class="card-section">
+            <h2 class="section-title">
+                <i class="fas fa-comments"></i>
+                {% trans "Commentaires" %}
+            </h2>
+            
+            <div id="comments-list" class="mb-4">
+                {% for comment in comments %}
+                <div class="comment {% if comment.is_internal %}internal{% endif %}">
+                    <div class="comment-header">
+                        <span class="comment-author">{{ comment.author.get_full_name|default:comment.author.email }}</span>
+                        <span class="comment-time">{{ comment.created_at|date:"d/m/Y H:i" }}</span>
+                    </div>
+                    <div class="comment-content">{{ comment.comment }}</div>
+                    {% if comment.is_internal %}
+                    <span class="badge bg-primary mt-2">{% trans "Note interne" %}</span>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+
+            <form id="commentForm" method="post" class="comment-form">
+                {% csrf_token %}
+                {{ comment_form|crispy }}
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i>
+                    {% trans "Ajouter un commentaire" %}
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Gestion des mises à jour de statut
+    const statusSelect = document.getElementById('statusSelect');
+    if (statusSelect) {
+        statusSelect.addEventListener('change', function() {
+            fetch(`{% url 'b_services:update_status' request.pk %}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                },
+                body: JSON.stringify({
+                    status: this.value
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    location.reload();
+                }
+            });
+        });
+    }
+
+    // Gestion des commentaires
+    const commentForm = document.getElementById('commentForm');
+    commentForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData(this);
+        fetch(`{% url 'b_services:add_comment' request.pk %}`, {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'success') {
+                location.reload();
+            }
+        });
+    });
+});
+</script>
+{% endblock %} 

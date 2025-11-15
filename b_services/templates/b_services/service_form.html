@@ -1,0 +1,430 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% load static %}
+
+{% block title %}
+    {% if object %}
+        {% trans "Modifier le service" %}
+    {% else %}
+        {% trans "Créer un service" %}
+    {% endif %}
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    :root {
+        --services-primary: #3498db;
+        --services-secondary: #2980b9;
+        --services-light: #f8f9fa;
+        --services-dark: #2c3e50;
+    }
+
+    .service-form-wrapper {
+        max-width: 900px;
+        margin: 2rem auto;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        padding: 2rem;
+    }
+
+    .form-main-title {
+        font-size: 2.2rem;
+        color: var(--services-dark);
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .title-icon {
+        color: var(--services-primary);
+    }
+
+    .form-subtitle {
+        color: #7f8c8d;
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+    }
+
+    .form-section {
+        background: var(--services-light);
+        border: 1px solid #e0e0e0;
+        border-radius: 10px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .form-section h2 {
+        font-size: 1.4rem;
+        color: var(--services-dark);
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid #f0f0f0;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .form-section h2 i {
+        color: var(--services-primary);
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group.full-width {
+        grid-column: 1 / -1;
+    }
+
+    .form-label {
+        display: block;
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+        color: var(--services-dark);
+    }
+
+    .form-label i {
+        color: var(--services-primary);
+        margin-right: 0.5rem;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        font-family: inherit;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: var(--services-primary);
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+    }
+
+    textarea.form-control {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    .form-check {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .form-check-input {
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+    }
+
+    .form-check-label {
+        margin: 0;
+        cursor: pointer;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: flex-end;
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid #e0e0e0;
+    }
+
+    .btn {
+        padding: 0.75rem 2rem;
+        border-radius: 8px;
+        font-weight: 500;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, var(--services-primary) 0%, var(--services-secondary) 100%);
+        color: white;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+    }
+
+    .btn-secondary {
+        background: #95a5a6;
+        color: white;
+    }
+
+    .btn-secondary:hover {
+        background: #7f8c8d;
+    }
+
+    .image-preview {
+        margin-top: 1rem;
+        max-width: 300px;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .image-preview img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .help-text {
+        font-size: 0.85rem;
+        color: #7f8c8d;
+        margin-top: 0.5rem;
+    }
+
+    .errorlist {
+        list-style: none;
+        padding: 0;
+        margin: 0.5rem 0 0 0;
+    }
+
+    .errorlist li {
+        color: #e74c3c;
+        font-size: 0.9rem;
+        padding: 0.25rem 0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="service-form-wrapper">
+    <h1 class="form-main-title">
+        <i class="fas {% if object %}fa-edit{% else %}fa-plus-circle{% endif %} title-icon"></i>
+        {% if object %}
+            {% trans "Modifier le service" %}
+        {% else %}
+            {% trans "Créer un service" %}
+        {% endif %}
+    </h1>
+    <p class="form-subtitle">
+        {% if object %}
+            {% trans "Modifiez les informations du service ci-dessous" %}
+        {% else %}
+            {% trans "Remplissez le formulaire pour créer un nouveau service" %}
+        {% endif %}
+    </p>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <!-- Informations de base -->
+        <div class="form-section">
+            <h2>
+                <i class="fas fa-info-circle"></i>
+                {% trans "Informations de base" %}
+            </h2>
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label for="{{ form.name.id_for_label }}" class="form-label">
+                        <i class="fas fa-tag"></i>
+                        {{ form.name.label }}
+                    </label>
+                    {{ form.name }}
+                    {% if form.name.errors %}
+                        <ul class="errorlist">
+                            {% for error in form.name.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="{{ form.description.id_for_label }}" class="form-label">
+                        <i class="fas fa-align-left"></i>
+                        {{ form.description.label }}
+                    </label>
+                    {{ form.description }}
+                    {% if form.description.errors %}
+                        <ul class="errorlist">
+                            {% for error in form.description.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.service_type.id_for_label }}" class="form-label">
+                        <i class="fas fa-list"></i>
+                        {{ form.service_type.label }}
+                    </label>
+                    {{ form.service_type }}
+                    {% if form.service_type.errors %}
+                        <ul class="errorlist">
+                            {% for error in form.service_type.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <div class="form-check">
+                        {{ form.is_active }}
+                        <label for="{{ form.is_active.id_for_label }}" class="form-check-label">
+                            {{ form.is_active.label }}
+                        </label>
+                    </div>
+                    {% if form.is_active.errors %}
+                        <ul class="errorlist">
+                            {% for error in form.is_active.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Image -->
+        <div class="form-section">
+            <h2>
+                <i class="fas fa-image"></i>
+                {% trans "Image du service" %}
+            </h2>
+            <div class="form-group">
+                <label for="{{ form.image.id_for_label }}" class="form-label">
+                    <i class="fas fa-upload"></i>
+                    {{ form.image.label }}
+                </label>
+                {{ form.image }}
+                {% if form.image.errors %}
+                    <ul class="errorlist">
+                        {% for error in form.image.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+                {% if object and object.image %}
+                    <div class="image-preview">
+                        <img src="{{ object.image.url }}" alt="{{ object.name }}">
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Détails du service -->
+        <div class="form-section">
+            <h2>
+                <i class="fas fa-cog"></i>
+                {% trans "Détails du service" %}
+            </h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="{{ form.processing_time.id_for_label }}" class="form-label">
+                        <i class="fas fa-clock"></i>
+                        {{ form.processing_time.label }}
+                    </label>
+                    {{ form.processing_time }}
+                    {% if form.processing_time.help_text %}
+                        <p class="help-text">{{ form.processing_time.help_text }}</p>
+                    {% endif %}
+                    {% if form.processing_time.errors %}
+                        <ul class="errorlist">
+                            {% for error in form.processing_time.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.price_range.id_for_label }}" class="form-label">
+                        <i class="fas fa-tag"></i>
+                        {{ form.price_range.label }}
+                    </label>
+                    {{ form.price_range }}
+                    {% if form.price_range.help_text %}
+                        <p class="help-text">{{ form.price_range.help_text }}</p>
+                    {% endif %}
+                    {% if form.price_range.errors %}
+                        <ul class="errorlist">
+                            {% for error in form.price_range.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="{{ form.requirements.id_for_label }}" class="form-label">
+                        <i class="fas fa-list-check"></i>
+                        {{ form.requirements.label }}
+                    </label>
+                    {{ form.requirements }}
+                    {% if form.requirements.help_text %}
+                        <p class="help-text">{{ form.requirements.help_text }}</p>
+                    {% endif %}
+                    {% if form.requirements.errors %}
+                        <ul class="errorlist">
+                            {% for error in form.requirements.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="{{ form.required_fields.id_for_label }}" class="form-label">
+                        <i class="fas fa-code"></i>
+                        {{ form.required_fields.label }}
+                    </label>
+                    {{ form.required_fields }}
+                    {% if form.required_fields.help_text %}
+                        <p class="help-text">{{ form.required_fields.help_text }}</p>
+                    {% endif %}
+                    {% if form.required_fields.errors %}
+                        <ul class="errorlist">
+                            {% for error in form.required_fields.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="form-actions">
+            <a href="{% url 'b_services:service_list' %}" class="btn btn-secondary">
+                <i class="fas fa-times"></i>
+                {% trans "Annuler" %}
+            </a>
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save"></i>
+                {% if object %}
+                    {% trans "Enregistrer les modifications" %}
+                {% else %}
+                    {% trans "Créer le service" %}
+                {% endif %}
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+

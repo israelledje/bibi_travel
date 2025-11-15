@@ -1,0 +1,14 @@
+Confirmation de votre réservation
+
+Bonjour {{ user.get_full_name|default:user.username }},
+
+Nous confirmons votre réservation pour le package "{{ package.title }}".
+
+Détails de la réservation :
+- Date de voyage : {{ booking.travel_date }}
+- Nombre de voyageurs : {{ booking.number_of_travelers }}
+- Prix total : {{ booking.total_price|floatformat:0|intcomma }} FCFA
+
+Statut actuel : {{ booking.get_status_display }}
+
+Pour plus de détails, consultez votre réservation sur notre site. 

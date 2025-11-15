@@ -1,0 +1,581 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}{% trans "Accueil" %} - BibiTravels{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-slider">
+        <div class="slide">
+            <img src="{% static 'images/slide1.jpg' %}" alt="Dubai Downtown">
+            <div class="hero-overlay"></div>
+            <div class="slide-content">
+                <div class="hero-grid">
+                    <div class="hero-intro">
+                        <span class="hero-tag">{% trans "Voyages premium vers Dubaï" %}</span>
+                        <h1>{% trans "Vivez Dubaï avec un accompagnement 100% personnalisé" %}</h1>
+                        <p>{% trans "Notre équipe basée en Afrique centrale s'occupe de vos visas, vols, hébergements et expériences exclusives pour un séjour sans stress." %}</p>
+                        <div class="hero-actions">
+                            <a href="{% url 'make_packages:package-list' %}" class="hero-btn">
+                                <i class="fas fa-globe-africa"></i> {% trans "Explorer les packages" %}
+                            </a>
+                            <a href="{% url 'b_services:service_list' %}" class="hero-secondary-btn">
+                                <i class="fas fa-headset"></i> {% trans "Parler à un expert voyage" %}
+                            </a>
+                        </div>
+                        <ul class="hero-highlights">
+                            <li><i class="fas fa-passport"></i> {% trans "Prise en charge complète des visas et formalités" %}</li>
+                            <li><i class="fas fa-hotel"></i> {% trans "Hôtels et activités rigoureusement sélectionnés" %}</li>
+                            <li><i class="fas fa-headphones-alt"></i> {% trans "Conciergerie francophone et anglophone 24/7" %}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <img src="{% static 'images/slide2.jpg' %}" alt="Dubai Mall">
+            <div class="hero-overlay"></div>
+            <div class="slide-content">
+                <div class="hero-grid">
+                    <div class="hero-intro">
+                        <span class="hero-tag">{% trans "Shopping & divertissement" %}</span>
+                        <h1>{% trans "Profitez des expériences les plus spectaculaires de la ville" %}</h1>
+                        <p>{% trans "Accédez aux rooftops privés, safaris dans le désert, brunchs gastronomiques et journées shopping sur-mesure." %}</p>
+                        <div class="hero-actions">
+                            <a href="{% url 'make_packages:package-list' %}?promotion=1" class="hero-btn">
+                                <i class="fas fa-tags"></i> {% trans "Voir les promos du moment" %}
+                            </a>
+                            <a href="{% url 'make_packages:package-list' %}?duration=short" class="hero-secondary-btn">
+                                <i class="fas fa-clock"></i> {% trans "Escapades 4-5 jours" %}
+                            </a>
+                        </div>
+                        <ul class="hero-highlights">
+                            <li><i class="fas fa-ticket-alt"></i> {% trans "Excursions privées garanties" %}</li>
+                            <li><i class="fas fa-water"></i> {% trans "Croisières, safaris, rooftops et parcs aquatiques" %}</li>
+                            <li><i class="fas fa-shield-alt"></i> {% trans "Paiement flexible et assurances incluses" %}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <img src="{% static 'images/slide3.jpg' %}" alt="Desert Safari">
+            <div class="hero-overlay"></div>
+            <div class="slide-content">
+                <div class="hero-grid">
+                    <div class="hero-intro">
+                        <span class="hero-tag">{% trans "Expériences signature" %}</span>
+                        <h1>{% trans "Safari nocturne, dîner raffiné et activités sur mesure" %}</h1>
+                        <p>{% trans "Des émotions fortes aux moments intimistes : nous construisons un itinéraire à votre image." %}</p>
+                        <div class="hero-actions">
+                            <a href="{% url 'make_packages:package-list' %}?availability=featured" class="hero-btn">
+                                <i class="fas fa-star"></i> {% trans "Nos voyages signature" %}
+                            </a>
+                            <a href="{% url 'make_packages:package-list' %}?q=family" class="hero-secondary-btn">
+                                <i class="fas fa-users"></i> {% trans "Idées pour les familles" %}
+                            </a>
+                        </div>
+                        <ul class="hero-highlights">
+                            <li><i class="fas fa-route"></i> {% trans "Itinéraires flexibles, modifiables à tout moment" %}</li>
+                            <li><i class="fas fa-user-shield"></i> {% trans "Accompagnement local à l'arrivée" %}</li>
+                            <li><i class="fas fa-certificate"></i> {% trans "Partenaires certifiés et vérifiés" %}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+</section>
+
+<!-- Search Section -->
+<section class="search-section">
+    <div class="container">
+        <div class="search-card">
+            <h2 class="search-title">
+                <i class="fas fa-plane-departure"></i>
+                {% trans "Planifiez votre voyage vers Dubaï" %}
+            </h2>
+            <form class="search-form" method="GET" action="{% url 'make_packages:package-list' %}">
+                <div class="search-grid">
+                    <div class="search-group">
+                        <label for="departure">
+                            <i class="fas fa-map-marker-alt"></i>
+                            {% trans "Ville de départ" %}
+                        </label>
+                        <input type="text" id="departure" name="departure"
+                               placeholder="{% trans 'Ex: Yaoundé, Douala...' %}">
+                    </div>
+
+                    <div class="search-group">
+                        <label for="date">
+                            <i class="fas fa-calendar-alt"></i>
+                            {% trans "Date de départ" %}
+                        </label>
+                        <input type="date" id="date" name="date">
+                    </div>
+
+                    <div class="search-group">
+                        <label for="duration">
+                            <i class="fas fa-clock"></i>
+                            {% trans "Durée" %}
+                        </label>
+                        <select id="duration" name="duration">
+                            <option value="">{% trans "Choisir une durée" %}</option>
+                            <option value="short">{% trans "4 - 5 jours" %}</option>
+                            <option value="medium">{% trans "6 - 9 jours" %}</option>
+                            <option value="long">{% trans "10 jours et +" %}</option>
+                        </select>
+                    </div>
+
+                    <div class="search-group">
+                        <label for="travelers">
+                            <i class="fas fa-users"></i>
+                            {% trans "Voyageurs" %}
+                        </label>
+                        <select id="travelers" name="travelers">
+                            <option value="1">1 {% trans "voyageur" %}</option>
+                            <option value="2">2 {% trans "voyageurs" %}</option>
+                            <option value="3">3 {% trans "voyageurs" %}</option>
+                            <option value="4">4 {% trans "voyageurs" %}</option>
+                            <option value="5+">5+ {% trans "voyageurs" %}</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="search-shortcuts">
+                    <span class="shortcut-label">{% trans "Inspiration rapide" %}</span>
+                    <div class="shortcut-pills">
+                        <a href="{% url 'make_packages:package-list' %}?promotion=1" class="shortcut-pill">
+                            <i class="fas fa-fire"></i> {% trans "Promotions" %}
+                        </a>
+                        {% with first_category=highlight_categories|first %}
+                        <a href="{% url 'make_packages:package-list' %}{% if first_category %}?category={{ first_category.id }}{% endif %}" class="shortcut-pill">
+                            <i class="fas fa-crown"></i> {% trans "Luxe & confort" %}
+                        </a>
+                        {% endwith %}
+                        <a href="{% url 'make_packages:package-list' %}?availability=featured" class="shortcut-pill">
+                            <i class="fas fa-star"></i> {% trans "Voyages signature" %}
+                        </a>
+                        <a href="{% url 'make_packages:package-list' %}?q=famille" class="shortcut-pill">
+                            <i class="fas fa-heart"></i> {% trans "Famille & amis" %}
+                        </a>
+                    </div>
+                </div>
+
+                <div class="search-footer">
+                    <p><i class="fas fa-check-circle"></i> {% trans "Réponse sous 24h avec devis personnalisé et options flexibles." %}</p>
+                </div>
+
+                <button type="submit" class="search-button">
+                    <i class="fas fa-search"></i>
+                    {% trans "Rechercher mon voyage" %}
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- USP Section -->
+<section class="usp-section">
+    <div class="container">
+        <div class="section-header align-left">
+            <span class="section-tag">{% trans "Notre promesse" %}</span>
+            <h2>{% trans "Un accompagnement complet avant, pendant et après votre voyage" %}</h2>
+            <p class="section-subtitle align-left">{% trans "Nous coordonnons chaque détail avec nos partenaires locaux afin de vous offrir des expériences authentiques et sereines." %}</p>
+        </div>
+        <div class="usp-grid">
+            <div class="usp-card animate-on-scroll fade-in-on-scroll hover-lift">
+                <div class="usp-icon float"><i class="fas fa-passport"></i></div>
+                <h3>{% trans "Formalités simplifiées" %}</h3>
+                <p>{% trans "Visa, assurance, tests et documents : nous préparons votre dossier complet et restons disponibles pour les questions urgentes." %}</p>
+            </div>
+            <div class="usp-card animate-on-scroll fade-in-on-scroll hover-lift delay-1">
+                <div class="usp-icon float delay-1"><i class="fas fa-user-tie"></i></div>
+                <h3>{% trans "Travel designers dédiés" %}</h3>
+                <p>{% trans "Un conseiller dédié qui connaît vos préférences et vous propose des recommandations vraiment personnalisées." %}</p>
+            </div>
+            <div class="usp-card animate-on-scroll fade-in-on-scroll hover-lift delay-2">
+                <div class="usp-icon float delay-2"><i class="fas fa-shield-alt"></i></div>
+                <h3>{% trans "Sécurité & flexibilité" %}</h3>
+                <p>{% trans "Tarifs négociés, conditions de modification souples et partenaires accrédités pour voyager l'esprit léger." %}</p>
+            </div>
+            <div class="usp-card animate-on-scroll fade-in-on-scroll hover-lift delay-3">
+                <div class="usp-icon float delay-3"><i class="fas fa-comments"></i></div>
+                <h3>{% trans "Support multilingue 24/7" %}</h3>
+                <p>{% trans "Assistance instantanée via WhatsApp, e-mail ou téléphone, en français et en anglais, où que vous soyez." %}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if recent_promotions %}
+<!-- Promotions Section -->
+<section class="promotions-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">{% trans "Promotions" %}</span>
+            <h2>{% trans "Nos offres du moment" %}</h2>
+            <p class="section-subtitle">{% trans "Des remises exclusives négociées auprès de nos partenaires premium." %}</p>
+        </div>
+        <div class="packages-grid promotions-grid">
+            {% for package in recent_promotions %}
+            <div class="package-card promotion-card animate-fade-in-up">
+                <div class="package-image-wrapper">
+                    {% if package.image %}
+                        <img src="{{ package.image.url }}" alt="{{ package.title }}" class="package-image">
+                    {% endif %}
+                    <div class="promotion-badge">
+                        {% if package.promotion_text %}
+                            {{ package.promotion_text }}
+                        {% else %}
+                            -{{ package.discount_percentage }}%
+                        {% endif %}
+                    </div>
+                    {% if package.is_flash_offer %}
+                        <div class="flash-offer-badge">
+                            <i class="fas fa-bolt"></i> {% trans "OFFRE FLASH" %}
+                        </div>
+                    {% endif %}
+                    <div class="package-duration">
+                        <i class="fas fa-clock"></i> {{ package.duration }} {% trans "jours" %}
+                    </div>
+                </div>
+                <div class="package-content">
+                    <div class="package-header-info">
+                        <div class="package-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>{{ package.destination }}</span>
+                        </div>
+                        <div class="package-dates">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>{{ package.validity_start|date:"d M" }} - {{ package.validity_end|date:"d M" }}</span>
+                        </div>
+                    </div>
+                    <h3 class="package-title">{{ package.title }}</h3>
+                    <p class="package-card-description">{{ package.description|truncatewords:20 }}</p>
+                    <div class="promotion-pricing">
+                        <div class="price-wrapper">
+                            <span class="original-price">{{ package.price|floatformat:0|intcomma }} {% trans "FCFA" %}</span>
+                            <span class="promotion-price">{{ package.promotion_price|floatformat:0|intcomma }} {% trans "FCFA" %}</span>
+                        </div>
+                        {% if package.discount_percentage %}
+                            <span class="discount-badge">-{{ package.discount_percentage }}%</span>
+                        {% endif %}
+                    </div>
+                    <a href="{% url 'make_packages:package-detail' package.slug %}" class="promotion-cta-btn">
+                        <span>{% trans "Je profite de l'offre" %}</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% if highlight_categories %}
+<!-- Categories Section -->
+<section class="categories-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">{% trans "Inspirations" %}</span>
+            <h2>{% trans "Choisissez votre style de voyage" %}</h2>
+            <p class="section-subtitle">{% trans "Accédez d'un clic aux packages les plus demandés par nos voyageurs." %}</p>
+        </div>
+        <div class="categories-grid">
+            {% for category in highlight_categories %}
+            <a href="{% url 'make_packages:package-list' %}?category={{ category.id }}" class="category-card animate-fade-in-up">
+                <div class="category-icon">
+                    <i class="{{ category.icon|default:'fas fa-suitcase-rolling' }}"></i>
+                </div>
+                <h3>{{ category.name }}</h3>
+                <p>
+                    {% blocktrans with total=category.package_count %}
+                        {{ total }} packages disponibles
+                    {% endblocktrans %}
+                </p>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+
+<!-- Featured Packages Section -->
+<section class="featured-packages-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">{% trans "Offres Spéciales" %}</span>
+            <h2>{% trans "Nos Meilleurs Packages" %}</h2>
+            <p class="section-subtitle">{% trans "Découvrez nos offres les plus populaires" %}</p>
+        </div>
+
+        <div class="packages-grid">
+            {% if featured_packages %}
+                {% for package in featured_packages %}
+                <div class="package-card">
+                    <div class="package-image-wrapper">
+                        {% if package.image %}
+                            <img src="{{ package.image.url }}" alt="{{ package.title }}" class="package-image">
+                        {% endif %}
+                        {% if package.has_promotion %}
+                            <div class="promotion-badge">
+                                {{ package.promotion_text|default:_("Promo") }}
+                            </div>
+                        {% endif %}
+                        <div class="package-duration">
+                            <i class="fas fa-clock"></i> {{ package.duration }} {% trans "jours" %}
+                        </div>
+                    </div>
+                    
+                    <div class="package-content">
+                        <div class="package-destination">
+                            <i class="fas fa-map-marker-alt"></i> {{ package.destination }}
+                        </div>
+                        
+                        <h3 class="package-title">{{ package.title }}</h3>
+                        
+                        <div class="package-highlights">
+                            <div class="highlight">
+                                <i class="fas fa-hotel"></i> {% trans "Hôtel 4★" %}
+                            </div>
+                            <div class="highlight">
+                                <i class="fas fa-utensils"></i> {% trans "Demi-pension" %}
+                            </div>
+                            <div class="highlight">
+                                <i class="fas fa-plane"></i> {% trans "Vol inclus" %}
+                            </div>
+                        </div>
+
+                        <div class="package-pricing">
+                            {% if package.has_promotion %}
+                                <div class="price-wrapper">
+                                    <div class="original-price">{{ package.price|floatformat:0|intcomma}} FCFA</div>
+                                    <div class="promotion-price">{{ package.promotion_price|floatformat:0|intcomma}} FCFA</div>
+                                    {% if package.discount_percentage %}
+                                        <div class="promotion-percentage">-{{ package.discount_percentage }}%</div>
+                                    {% endif %}
+                                </div>
+                            {% else %}
+                                <div class="price-wrapper">
+                                    <div class="promotion-price">{{ package.price|floatformat:0|intcomma }} FCFA</div>
+                                </div>
+                            {% endif %}
+                            <a href="{% url 'make_packages:package-detail' package.slug %}" class="book-now-btn">
+                                {% trans "Réserver" %} <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="packages-empty">
+                    <i class="fas fa-box-open"></i>
+                    <h2>{% trans "Aucun package disponible" %}</h2>
+                    <p>{% trans "Revenez plus tard pour découvrir nos nouvelles offres." %}</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Exotic Destinations Section -->
+<section class="exotic-destinations-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">{% trans "Destinations Exotiques" %}</span>
+            <h2>{% trans "Découvrez des Lieux Uniques" %}</h2>
+            <p class="section-subtitle">{% trans "Explorez des destinations extraordinaires en Afrique Centrale" %}</p>
+        </div>
+
+        <div class="destinations-grid">
+            {% for destination in exotic_destinations %}
+            <div class="destination-card">
+                <img src="{{ destination.image.url }}" alt="{{ destination.name }}" class="destination-image">
+                <div class="destination-overlay">
+                    <h3 class="destination-name">{{ destination.name }}</h3>
+                    <p class="destination-description">{{ destination.description }}</p>
+                    <a href="{% url 'destination_detail' destination.slug %}" class="explore-btn">
+                        {% trans "Explorer" %} <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+
+<!-- Statistics Section -->
+<section class="statistics-section">
+    <div class="container">
+        <div class="statistics-grid animate-on-scroll fade-in-on-scroll">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 class="stat-number" data-target="{% if home_metrics.travelers %}{{ home_metrics.travelers }}{% else %}500{% endif %}">0</h3>
+                    <p class="stat-label">{% trans "Voyageurs satisfaits" %}</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-plane"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 class="stat-number" data-target="{% if home_metrics.packages %}{{ home_metrics.packages }}{% else %}50{% endif %}">0</h3>
+                    <p class="stat-label">{% trans "Packages disponibles" %}</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 class="stat-number" data-target="{% if home_metrics.destinations %}{{ home_metrics.destinations }}{% else %}15{% endif %}">0</h3>
+                    <p class="stat-label">{% trans "Destinations" %}</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 class="stat-number" data-target="98">0</h3>
+                    <p class="stat-label">{% trans "% de satisfaction" %}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+{% if testimonials %}
+<section class="testimonials-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">{% trans "Témoignages" %}</span>
+            <h2>{% trans "Ce que disent nos clients" %}</h2>
+            <p class="section-subtitle">{% trans "Découvrez les expériences de nos voyageurs" %}</p>
+        </div>
+        <div class="testimonials-grid">
+            {% for testimonial in testimonials %}
+            <div class="testimonial-card animate-on-scroll fade-in-on-scroll hover-lift">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">
+                        <img src="{% static testimonial.avatar %}" alt="{{ testimonial.name }}">
+                    </div>
+                    <div class="testimonial-info">
+                        <h4>{{ testimonial.name }}</h4>
+                        <p class="testimonial-trip">{{ testimonial.trip }}</p>
+                    </div>
+                </div>
+                <div class="testimonial-rating">
+                    {% for i in "12345" %}
+                        <i class="fas fa-star {% if forloop.counter <= testimonial.rating %}active{% endif %}"></i>
+                    {% endfor %}
+                </div>
+                <p class="testimonial-text">"{{ testimonial.text }}"</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Why Choose Us Section -->
+<section class="why-choose-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">{% trans "Pourquoi nous choisir" %}</span>
+            <h2>{% trans "Votre voyage, notre expertise" %}</h2>
+            <p class="section-subtitle">{% trans "Des avantages qui font la différence" %}</p>
+        </div>
+        <div class="why-choose-grid">
+            <div class="why-choose-item animate-on-scroll slide-in-left-on-scroll">
+                <div class="why-choose-icon">
+                    <i class="fas fa-award"></i>
+                </div>
+                <h3>{% trans "Expertise reconnue" %}</h3>
+                <p>{% trans "Plus de 10 ans d'expérience dans l'organisation de voyages vers Dubaï depuis l'Afrique centrale." %}</p>
+            </div>
+            <div class="why-choose-item animate-on-scroll fade-in-on-scroll">
+                <div class="why-choose-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h3>{% trans "Partenaires de confiance" %}</h3>
+                <p>{% trans "Réseau de partenaires locaux certifiés et vérifiés pour garantir la qualité de votre séjour." %}</p>
+            </div>
+            <div class="why-choose-item animate-on-scroll slide-in-right-on-scroll">
+                <div class="why-choose-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3>{% trans "Support 24/7" %}</h3>
+                <p>{% trans "Assistance disponible en français et en anglais, avant, pendant et après votre voyage." %}</p>
+            </div>
+            <div class="why-choose-item animate-on-scroll slide-in-left-on-scroll">
+                <div class="why-choose-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>{% trans "Sécurité garantie" %}</h3>
+                <p>{% trans "Assurances voyage incluses et conditions de modification flexibles pour votre tranquillité." %}</p>
+            </div>
+            <div class="why-choose-item animate-on-scroll fade-in-on-scroll">
+                <div class="why-choose-icon">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <h3>{% trans "Meilleurs prix" %}</h3>
+                <p>{% trans "Tarifs négociés directement avec nos partenaires pour vous offrir les meilleures offres." %}</p>
+            </div>
+            <div class="why-choose-item animate-on-scroll slide-in-right-on-scroll">
+                <div class="why-choose-icon">
+                    <i class="fas fa-route"></i>
+                </div>
+                <h3>{% trans "Itinéraires sur mesure" %}</h3>
+                <p>{% trans "Chaque voyage est personnalisé selon vos préférences et votre budget." %}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content animate-on-scroll scale-in-on-scroll">
+            <h2>{% trans "Prêt à vivre votre aventure à Dubaï ?" %}</h2>
+            <p>{% trans "Contactez-nous dès aujourd'hui pour un devis personnalisé et gratuit" %}</p>
+            <div class="cta-actions">
+                <a href="{% url 'b_services:service_list' %}" class="cta-btn cta-btn-primary">
+                    <i class="fas fa-paper-plane"></i> {% trans "Demander un devis" %}
+                </a>
+                <a href="{% url 'make_packages:package-list' %}" class="cta-btn cta-btn-secondary">
+                    <i class="fas fa-eye"></i> {% trans "Voir nos packages" %}
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+<link rel="stylesheet" href="{% static 'css/animations.css' %}">
+<link rel="stylesheet" href="{% static 'css/home-sections.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+{{ block.super }}
+<script src="{% static 'js/home.js' %}"></script>
+<script src="{% static 'js/services_slider.js' %}"></script>
+<script src="{% static 'js/home-animations.js' %}"></script>
+{% endblock %}

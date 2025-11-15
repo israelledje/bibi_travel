@@ -1,0 +1,292 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/make_packages.css' %}">
+<style>
+    .bookings-container {
+        max-width: 1200px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+    }
+
+    .bookings-header {
+        background: linear-gradient(135deg, var(--packages-primary), var(--packages-secondary));
+        padding: 3rem 2rem;
+        border-radius: 20px;
+        margin-bottom: 3rem;
+        text-align: center;
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .bookings-header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .bookings-filters {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 2rem;
+    }
+
+    .filter-btn {
+        padding: 0.75rem 1.5rem;
+        border-radius: 25px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+        background: white;
+        color: var(--packages-primary);
+        transform: translateY(-2px);
+    }
+
+    .bookings-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 2rem;
+    }
+
+    .booking-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+    }
+
+    .booking-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .booking-card-header {
+        padding: 1.5rem;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .booking-card-header h3 {
+        font-size: 1.2rem;
+        color: var(--packages-dark);
+        margin: 0;
+    }
+
+    .booking-status {
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    .booking-status.pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .booking-status.confirmed {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .booking-status.paid {
+        background: #cce5ff;
+        color: #004085;
+    }
+
+    .booking-status.cancelled {
+        background: #f8d7da;
+        color: #721c24;
+    }
+
+    .booking-card-body {
+        padding: 1.5rem;
+    }
+
+    .booking-info {
+        display: grid;
+        gap: 1rem;
+    }
+
+    .booking-info p {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        color: var(--packages-secondary);
+        margin: 0;
+    }
+
+    .booking-info i {
+        color: var(--packages-primary);
+        width: 20px;
+        text-align: center;
+    }
+
+    .booking-card-footer {
+        padding: 1.5rem;
+        border-top: 1px solid #eee;
+        display: flex;
+        justify-content: flex-end;
+        gap: 1rem;
+    }
+
+    .booking-btn {
+        padding: 0.75rem 1.5rem;
+        border-radius: 25px;
+        font-weight: 600;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .booking-btn.primary {
+        background: var(--packages-primary);
+        color: white;
+    }
+
+    .booking-btn.primary:hover {
+        background: var(--packages-secondary);
+        transform: translateY(-2px);
+    }
+
+    .bookings-empty {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        grid-column: 1 / -1;
+    }
+
+    .bookings-empty i {
+        font-size: 4rem;
+        color: var(--packages-secondary);
+        margin-bottom: 1.5rem;
+    }
+
+    .bookings-empty h2 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: var(--packages-dark);
+    }
+
+    .bookings-empty p {
+        color: var(--packages-secondary);
+        margin-bottom: 2rem;
+    }
+
+    @media (max-width: 768px) {
+        .bookings-filters {
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            width: calc(50% - 0.5rem);
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="bookings-container">
+    <div class="bookings-header">
+        <h1>{% if user.is_staff %}Gestion des Réservations{% else %}Mes Réservations{% endif %}</h1>
+        
+        <div class="bookings-filters">
+            <a href="{% url 'make_packages:booking-list' %}" 
+               class="filter-btn {% if not current_status %}active{% endif %}">
+                <i class="fas fa-list"></i> Toutes
+            </a>
+            <a href="{% url 'make_packages:booking-list' %}?status=pending" 
+               class="filter-btn {% if current_status == 'pending' %}active{% endif %}">
+                <i class="fas fa-clock"></i> En attente
+            </a>
+            <a href="{% url 'make_packages:booking-list' %}?status=confirmed" 
+               class="filter-btn {% if current_status == 'confirmed' %}active{% endif %}">
+                <i class="fas fa-check"></i> Confirmées
+            </a>
+            <a href="{% url 'make_packages:booking-list' %}?status=paid" 
+               class="filter-btn {% if current_status == 'paid' %}active{% endif %}">
+                <i class="fas fa-money-bill-wave"></i> Payées
+            </a>
+            <a href="{% url 'make_packages:booking-list' %}?status=cancelled" 
+               class="filter-btn {% if current_status == 'cancelled' %}active{% endif %}">
+                <i class="fas fa-times"></i> Annulées
+            </a>
+        </div>
+    </div>
+
+    <div class="bookings-grid">
+        {% for booking in bookings %}
+        <div class="booking-card">
+            <div class="booking-card-header">
+                <h3>{{ booking.package.title }}</h3>
+                <span class="booking-status {{ booking.status }}">
+                    {{ booking.get_status_display }}
+                </span>
+            </div>
+            
+            <div class="booking-card-body">
+                <div class="booking-info">
+                    <p>
+                        <i class="fas fa-calendar-alt"></i>
+                        Date de voyage : {{ booking.travel_date|date:"d/m/Y" }}
+                    </p>
+                    <p>
+                        <i class="fas fa-users"></i>
+                        Voyageurs : {{ booking.number_of_travelers }}
+                    </p>
+                    <p>
+                        <i class="fas fa-money-bill-wave"></i>
+                        Prix total : {{ booking.total_price|intcomma }} FCFA
+                    </p>
+                    <p>
+                        <i class="fas fa-clock"></i>
+                        Réservé le : {{ booking.booking_date|date:"d/m/Y H:i" }}
+                    </p>
+                </div>
+            </div>
+            
+            <div class="booking-card-footer">
+                <a href="{% url 'make_packages:booking-detail' booking.pk %}" class="booking-btn primary">
+                    <i class="fas fa-info-circle"></i> Détails
+                </a>
+            </div>
+        </div>
+        {% empty %}
+        <div class="bookings-empty">
+            <i class="fas fa-calendar-times"></i>
+            <h2>Aucune réservation trouvée</h2>
+            <p>{% if current_status %}Aucune réservation avec ce statut{% else %}Vous n'avez pas encore de réservation{% endif %}</p>
+            <a href="{% url 'make_packages:package-list' %}" class="booking-btn primary">
+                <i class="fas fa-search"></i> Découvrir nos packages
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% if is_paginated %}
+    <div class="packages-pagination">
+        {% include "make_packages/includes/pagination.html" %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

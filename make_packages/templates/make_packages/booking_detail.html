@@ -1,0 +1,711 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/make_packages.css' %}">
+<style>
+    .booking-detail-container {
+        max-width: 1000px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+    }
+
+    .booking-detail-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .booking-detail-header {
+        background: linear-gradient(135deg, var(--packages-primary), var(--packages-secondary));
+        padding: 2rem;
+        color: white;
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .booking-detail-header h2 {
+        font-size: 1.8rem;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .booking-status {
+        padding: 0.75rem 1.5rem;
+        border-radius: 25px;
+        font-size: 1rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .booking-status.pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .booking-status.confirmed {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .booking-status.paid {
+        background: #cce5ff;
+        color: #004085;
+    }
+
+    .booking-status.cancelled {
+        background: #f8d7da;
+        color: #721c24;
+    }
+
+    .booking-detail-body {
+        padding: 2rem;
+    }
+
+    .booking-section {
+        margin-bottom: 2.5rem;
+    }
+
+    .booking-section:last-child {
+        margin-bottom: 0;
+    }
+
+    .booking-section h3 {
+        font-size: 1.3rem;
+        color: var(--packages-dark);
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid var(--packages-light);
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .booking-info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .info-item {
+        background: var(--packages-light);
+        padding: 1.5rem;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .info-label {
+        color: var(--packages-secondary);
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .info-label i {
+        color: var(--packages-primary);
+    }
+
+    .info-value {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--packages-dark);
+    }
+
+    .package-preview {
+        background: var(--packages-light);
+        border-radius: 12px;
+        padding: 1.5rem;
+        display: flex;
+        gap: 1.5rem;
+        align-items: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .package-preview-image {
+        width: 120px;
+        height: 120px;
+        border-radius: 12px;
+        overflow: hidden;
+        flex-shrink: 0;
+    }
+
+    .package-preview-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .package-preview-content {
+        flex: 1;
+    }
+
+    .package-preview-title {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+        color: var(--packages-dark);
+    }
+
+    .package-preview-info {
+        display: flex;
+        gap: 1.5rem;
+        color: var(--packages-secondary);
+        font-size: 0.9rem;
+    }
+
+    .total-price {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--packages-primary);
+    }
+
+    .booking-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--packages-light);
+    }
+
+    .booking-btn {
+        padding: 0.75rem 1.5rem;
+        border-radius: 25px;
+        font-weight: 600;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .booking-btn.primary {
+        background: var(--packages-primary);
+        color: white;
+    }
+
+    .booking-btn.secondary {
+        background: var(--packages-light);
+        color: var(--packages-dark);
+    }
+
+    .booking-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Pour les administrateurs */
+    .admin-actions {
+        margin-top: 2rem;
+        padding: 1.5rem;
+        background: #f8f9fa;
+        border-radius: 12px;
+        border: 1px solid #e9ecef;
+    }
+
+    .admin-actions h4 {
+        margin-bottom: 1rem;
+        color: var(--packages-dark);
+        font-size: 1.1rem;
+    }
+
+    .status-buttons {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .status-btn {
+        padding: 0.5rem 1rem;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .status-btn.confirm {
+        background: #28a745;
+        color: white;
+    }
+
+    .status-btn.cancel {
+        background: #dc3545;
+        color: white;
+    }
+
+    .status-btn.paid {
+        background: #007bff;
+        color: white;
+    }
+
+    .status-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Modal de paiement */
+    .payment-modal {
+        display: none;
+        position: fixed;
+        z-index: 10000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        animation: fadeIn 0.3s ease;
+    }
+
+    .payment-modal-content {
+        background-color: white;
+        margin: 10% auto;
+        padding: 0;
+        border-radius: 15px;
+        width: 90%;
+        max-width: 500px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        animation: slideDown 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes slideDown {
+        from {
+            transform: translateY(-50px);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    .payment-modal-header {
+        background: linear-gradient(135deg, var(--packages-primary), var(--packages-secondary));
+        color: white;
+        padding: 1.5rem;
+        border-radius: 15px 15px 0 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .payment-modal-header h3 {
+        margin: 0;
+        font-size: 1.3rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .payment-modal-close {
+        color: white;
+        font-size: 1.5rem;
+        font-weight: bold;
+        cursor: pointer;
+        background: rgba(255, 255, 255, 0.2);
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+    }
+
+    .payment-modal-close:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: rotate(90deg);
+    }
+
+    .payment-modal-body {
+        padding: 2rem;
+        text-align: center;
+    }
+
+    .payment-icon {
+        font-size: 4rem;
+        color: #ffc107;
+        margin-bottom: 1rem;
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.1);
+        }
+    }
+
+    .payment-modal-body h4 {
+        color: var(--packages-dark);
+        margin-bottom: 1rem;
+        font-size: 1.2rem;
+    }
+
+    .payment-modal-body p {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+    }
+
+    .payment-info-box {
+        background: #f8f9fa;
+        padding: 1rem;
+        border-radius: 8px;
+        margin: 1.5rem 0;
+        border-left: 4px solid var(--packages-primary);
+    }
+
+    .payment-info-box p {
+        margin: 0.5rem 0;
+        color: var(--packages-dark);
+    }
+
+    .payment-modal-footer {
+        padding: 1.5rem;
+        border-top: 1px solid #eee;
+        display: flex;
+        gap: 1rem;
+        justify-content: flex-end;
+    }
+
+    .payment-btn {
+        padding: 0.75rem 1.5rem;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .payment-btn-primary {
+        background: var(--packages-primary);
+        color: white;
+    }
+
+    .payment-btn-primary:hover {
+        background: var(--packages-secondary);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .payment-btn-secondary {
+        background: #f8f9fa;
+        color: var(--packages-dark);
+        border: 1px solid #dee2e6;
+    }
+
+    .payment-btn-secondary:hover {
+        background: #e9ecef;
+    }
+
+    @media (max-width: 768px) {
+        .booking-info-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .package-preview {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .package-preview-image {
+            margin: 0 auto;
+        }
+
+        .package-preview-info {
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .booking-actions {
+            flex-direction: column;
+        }
+
+        .booking-btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .payment-modal-content {
+            width: 95%;
+            margin: 20% auto;
+        }
+
+        .payment-modal-footer {
+            flex-direction: column;
+        }
+
+        .payment-btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Déplacer le CSRF token ici, au début du contenu -->
+{% csrf_token %}
+
+<div class="booking-detail-container">
+    <div class="booking-detail-card">
+        <div class="booking-detail-header">
+            <h2>
+                <i class="fas fa-ticket-alt"></i>
+                Réservation #{{ object.pk }}
+            </h2>
+            <span class="booking-status {{ object.status }}">
+                {% if object.status == 'pending' %}
+                    <i class="fas fa-clock"></i>
+                {% elif object.status == 'confirmed' %}
+                    <i class="fas fa-check"></i>
+                {% elif object.status == 'paid' %}
+                    <i class="fas fa-money-bill-wave"></i>
+                {% else %}
+                    <i class="fas fa-times"></i>
+                {% endif %}
+                {{ object.get_status_display }}
+            </span>
+        </div>
+
+        <div class="booking-detail-body">
+            <!-- Aperçu du package -->
+            <div class="booking-section">
+                <h3><i class="fas fa-suitcase"></i> Package réservé</h3>
+                <div class="package-preview">
+                    <div class="package-preview-image">
+                        {% if object.package.image %}
+                            <img src="{{ object.package.image.url }}" alt="{{ object.package.title }}">
+                        {% endif %}
+                    </div>
+                    <div class="package-preview-content">
+                        <h4 class="package-preview-title">{{ object.package.title }}</h4>
+                        <div class="package-preview-info">
+                            <span><i class="fas fa-map-marker-alt"></i> {{ object.package.destination }}</span>
+                            <span><i class="fas fa-clock"></i> {{ object.package.duration }} jours</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Informations du client -->
+            <div class="booking-section">
+                <h3><i class="fas fa-user"></i> Informations du client</h3>
+                <div class="booking-info-grid">
+                    <div class="info-item">
+                        <span class="info-label">
+                            <i class="fas fa-user-circle"></i> Nom complet
+                        </span>
+                        <span class="info-value">{{ object.user.get_full_name|default:object.user.email }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">
+                            <i class="fas fa-envelope"></i> Email
+                        </span>
+                        <span class="info-value">{{ object.user.email }}</span>
+                    </div>
+                    {% if object.user.phone_number %}
+                    <div class="info-item">
+                        <span class="info-label">
+                            <i class="fas fa-phone"></i> Téléphone
+                        </span>
+                        <span class="info-value">{{ object.user.phone_number }}</span>
+                    </div>
+                    {% endif %}
+                    <div class="info-item">
+                        <span class="info-label">
+                            <i class="fas fa-credit-card"></i> Statut de paiement
+                        </span>
+                        <span class="info-value">
+                            {% if object.status == 'paid' %}
+                                <span style="color: #28a745; font-weight: bold;">
+                                    <i class="fas fa-check-circle"></i> Payé
+                                </span>
+                            {% elif object.status == 'confirmed' %}
+                                <span style="color: #ffc107; font-weight: bold;">
+                                    <i class="fas fa-clock"></i> En attente de paiement
+                                </span>
+                            {% elif object.status == 'pending' %}
+                                <span style="color: #17a2b8; font-weight: bold;">
+                                    <i class="fas fa-hourglass-half"></i> En attente de confirmation
+                                </span>
+                            {% else %}
+                                <span style="color: #dc3545; font-weight: bold;">
+                                    <i class="fas fa-times-circle"></i> Annulé
+                                </span>
+                            {% endif %}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Détails de la réservation -->
+            <div class="booking-section">
+                <h3><i class="fas fa-info-circle"></i> Détails de la réservation</h3>
+                <div class="booking-info-grid">
+                    <div class="info-item">
+                        <span class="info-label">
+                            <i class="fas fa-calendar-alt"></i> Date de voyage
+                        </span>
+                        <span class="info-value">{{ object.travel_date|date:"d/m/Y" }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">
+                            <i class="fas fa-users"></i> Nombre de voyageurs
+                        </span>
+                        <span class="info-value">{{ object.number_of_travelers }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">
+                            <i class="fas fa-clock"></i> Date de réservation
+                        </span>
+                        <span class="info-value">{{ object.booking_date|date:"d/m/Y H:i" }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">
+                            <i class="fas fa-money-bill-wave"></i> Prix total
+                        </span>
+                        <span class="info-value total-price">{{ object.total_price|intcomma }} FCFA</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section des boutons de statut -->
+            {% if user.is_staff or user == object.user %}
+                <div class="booking-status-actions" data-update-url="{% url 'make_packages:booking-status-update' object.pk %}">
+                    <div class="status-buttons">
+                        {% if user.is_staff %}
+                            {% if object.status == 'pending' %}
+                                <button class="status-btn confirm" data-action="confirm" data-status-target="confirmed">
+                                    <i class="fas fa-check"></i> Confirmer la réservation
+                                </button>
+                            {% endif %}
+                            {% if object.status == 'confirmed' %}
+                                <button class="status-btn paid" data-action="mark_paid" data-status-target="paid">
+                                    <i class="fas fa-money-bill-wave"></i> Marquer comme payée
+                                </button>
+                            {% endif %}
+                        {% endif %}
+                        
+                        {% if object.status != 'cancelled' and object.status != 'paid' %}
+                            <button class="status-btn cancel" data-action="cancel" data-status-target="cancelled">
+                                <i class="fas fa-times"></i> Annuler la réservation
+                            </button>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endif %}
+
+            <!-- Actions -->
+            <div class="booking-actions">
+                <a href="{% url 'make_packages:booking-list' %}" class="booking-btn secondary">
+                    <i class="fas fa-arrow-left"></i> Retour aux réservations
+                </a>
+                <a href="{% url 'make_packages:booking-invoice' object.pk %}" class="booking-btn primary" target="_blank">
+                    <i class="fas fa-file-pdf"></i> Télécharger la facture
+                </a>
+                {% if object.status == 'confirmed' and user == object.user %}
+                    <button type="button" class="booking-btn primary" id="payment-btn" onclick="showPaymentModal()">
+                        <i class="fas fa-credit-card"></i> Procéder au paiement
+                    </button>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de paiement -->
+<div id="paymentModal" class="payment-modal">
+    <div class="payment-modal-content">
+        <div class="payment-modal-header">
+            <h3>
+                <i class="fas fa-credit-card"></i>
+                Paiement de la réservation
+            </h3>
+            <span class="payment-modal-close" onclick="closePaymentModal()">&times;</span>
+        </div>
+        <div class="payment-modal-body">
+            <div class="payment-icon">
+                <i class="fas fa-tools"></i>
+            </div>
+            <h4>Fonctionnalité en cours de développement</h4>
+            <p>
+                Le système de paiement en ligne via un agrégateur de paiement est actuellement en cours de développement.
+                Un administrateur vous contactera prochainement pour vous guider dans le processus de paiement.
+            </p>
+            <div class="payment-info-box">
+                <p><strong><i class="fas fa-info-circle"></i> Informations importantes :</strong></p>
+                <p><strong>Montant à payer :</strong> {{ object.total_price|intcomma }} FCFA</p>
+                <p><strong>Réservation :</strong> #{{ object.pk }}</p>
+                <p><strong>Contact :</strong> +237 694 82 78 81 ou info@bibitravels.net</p>
+            </div>
+        </div>
+        <div class="payment-modal-footer">
+            <button type="button" class="payment-btn payment-btn-secondary" onclick="closePaymentModal()">
+                <i class="fas fa-times"></i> Fermer
+            </button>
+            <a href="mailto:info@bibitravels.net?subject=Paiement réservation #{{ object.pk }}&body=Bonjour, je souhaite effectuer le paiement pour ma réservation #{{ object.pk }} d'un montant de {{ object.total_price|intcomma }} FCFA." 
+               class="payment-btn payment-btn-primary">
+                <i class="fas fa-envelope"></i> Contacter l'administrateur
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+function showPaymentModal() {
+    document.getElementById('paymentModal').style.display = 'block';
+    document.body.style.overflow = 'hidden';
+}
+
+function closePaymentModal() {
+    document.getElementById('paymentModal').style.display = 'none';
+    document.body.style.overflow = 'auto';
+}
+
+// Fermer le modal en cliquant en dehors
+window.onclick = function(event) {
+    const modal = document.getElementById('paymentModal');
+    if (event.target == modal) {
+        closePaymentModal();
+    }
+}
+
+// Fermer avec la touche Escape
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        closePaymentModal();
+    }
+});
+</script>
+
+{% endblock %}
+
+{% block extra_js %}
+<!-- Assurez-vous que le JavaScript est chargé après jQuery -->
+{{ block.super }}
+<script src="{% static 'js/booking_detail.js' %}"></script>
+{% endblock %}

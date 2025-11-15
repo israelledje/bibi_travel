@@ -1,0 +1,223 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% load crispy_forms_tags %}
+
+{% block title %}{% trans "Nouvelle demande de service" %}{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Variables */
+    :root {
+        --services-primary: #3498db;
+        --services-secondary: #2980b9;
+        --services-light: #f8f9fa;
+        --services-dark: #2c3e50;
+    }
+
+    /* Structure générale du formulaire */
+    .service-form-wrapper {
+        max-width: 900px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        padding: 2rem;
+    }
+
+    /* Style du header */
+    .form-main-title {
+        font-size: 2.2rem;
+        color: var(--services-dark);
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .title-icon {
+        color: var(--services-primary);
+    }
+
+    .form-subtitle {
+        color: #7f8c8d;
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+    }
+
+    /* Sections du formulaire */
+    .form-section {
+        background: var(--services-light);
+        border: 1px solid #e0e0e0;
+        border-radius: 10px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .form-section h2 {
+        font-size: 1.4rem;
+        color: var(--services-dark);
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid #f0f0f0;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .form-section h2 i {
+        color: var(--services-primary);
+    }
+
+    /* Style des champs */
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+        font-weight: 500;
+        color: var(--services-dark);
+        margin-bottom: 0.5rem;
+    }
+
+    .form-label i {
+        color: var(--services-primary);
+        margin-right: 0.5rem;
+    }
+
+    /* Style des champs conditionnels */
+    .conditional-field {
+        display: none;
+        background: white;
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin-top: 1rem;
+        border: 1px solid #e0e0e0;
+    }
+
+    .conditional-field.active {
+        display: block;
+        animation: fadeIn 0.3s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Style du bouton de soumission */
+    .submit-button {
+        background: linear-gradient(135deg, var(--services-primary) 0%, var(--services-secondary) 100%);
+        color: white;
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .submit-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
+    }
+
+    .submit-button i {
+        font-size: 1.2rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="service-form-wrapper">
+        <h1 class="form-main-title">
+            <i class="fas fa-paper-plane title-icon"></i>
+            {% trans "Nouvelle demande de service" %}
+        </h1>
+        <p class="form-subtitle">
+            {% trans "Remplissez le formulaire ci-dessous pour soumettre votre demande de service. Notre équipe vous répondra dans les plus brefs délais." %}
+        </p>
+
+        <form method="post" id="serviceRequestForm">
+            {% csrf_token %}
+
+            <!-- Section Service -->
+            <div class="form-section">
+                <h2><i class="fas fa-concierge-bell"></i> {% trans "Service demandé" %}</h2>
+                {{ form.service|as_crispy_field }}
+            </div>
+
+            <!-- Section Description -->
+            <div class="form-section">
+                <h2><i class="fas fa-align-left"></i> {% trans "Description de votre demande" %}</h2>
+                {{ form.description|as_crispy_field }}
+                {{ form.preferred_contact_method|as_crispy_field }}
+            </div>
+
+            <!-- Champs conditionnels pour Visa -->
+            <div class="conditional-field visa-fields">
+                <h2><i class="fas fa-passport"></i> {% trans "Informations pour le visa" %}</h2>
+                {{ form.passport_number|as_crispy_field }}
+                {{ form.travel_dates|as_crispy_field }}
+            </div>
+
+            <!-- Champs conditionnels pour Billets d'avion -->
+            <div class="conditional-field flight-fields">
+                <h2><i class="fas fa-plane"></i> {% trans "Informations de vol" %}</h2>
+                {{ form.departure_city|as_crispy_field }}
+                {{ form.arrival_city|as_crispy_field }}
+                {{ form.travel_class|as_crispy_field }}
+            </div>
+
+            <!-- Champs conditionnels pour Transport de marchandises -->
+            <div class="conditional-field cargo-fields">
+                <h2><i class="fas fa-truck"></i> {% trans "Informations de transport" %}</h2>
+                {{ form.goods_description|as_crispy_field }}
+                {{ form.weight|as_crispy_field }}
+                {{ form.dimensions|as_crispy_field }}
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="submit-button">
+                    <i class="fas fa-paper-plane"></i>
+                    {% trans "Soumettre la demande" %}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const serviceSelect = document.querySelector('#id_service');
+    const visaFields = document.querySelector('.visa-fields');
+    const flightFields = document.querySelector('.flight-fields');
+    const cargoFields = document.querySelector('.cargo-fields');
+
+    function updateFields() {
+        const selectedOption = serviceSelect.options[serviceSelect.selectedIndex];
+        const serviceName = selectedOption.text.toLowerCase();
+
+        visaFields.classList.remove('active');
+        flightFields.classList.remove('active');
+        cargoFields.classList.remove('active');
+
+        if (serviceName.includes('visa')) {
+            visaFields.classList.add('active');
+        } else if (serviceName.includes('billet') || serviceName.includes('vol')) {
+            flightFields.classList.add('active');
+        } else if (serviceName.includes('transport') || serviceName.includes('marchandise')) {
+            cargoFields.classList.add('active');
+        }
+    }
+
+    serviceSelect.addEventListener('change', updateFields);
+    updateFields(); // État initial
+});
+</script>
+{% endblock %} 

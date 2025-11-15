@@ -1,0 +1,16 @@
+{% load i18n %}
+
+<div id="notifications-container" class="position-fixed bottom-0 end-0 p-3" style="z-index: 1050">
+    <!-- Les notifications seront injectées ici dynamiquement -->
+</div>
+
+<template id="notification-template">
+    <div class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header">
+            <strong class="me-auto notification-title"></strong>
+            <small class="text-muted notification-time"></small>
+            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body notification-message"></div>
+    </div>
+</template> 

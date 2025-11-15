@@ -1,0 +1,192 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+{% endblock %}
+
+{% block title %}{% trans "Mon Profil" %} - {{ user.get_full_name|default:user.email }}{% endblock %}
+
+{% block content %}
+<div class="profile-container" data-select-avatar-url="{% url 'users:select_avatar' %}">
+    <div class="profile-nav">
+        <button class="profile-nav-item active" data-tab="personal">
+            <i class="fas fa-user"></i> {% trans "Informations personnelles" %}
+        </button>
+        <button class="profile-nav-item" data-tab="security">
+            <i class="fas fa-lock"></i> {% trans "Sécurité" %}
+        </button>
+        {% if is_admin %}
+        <button class="profile-nav-item" data-tab="admin">
+            <i class="fas fa-shield-alt"></i> {% trans "Administration" %}
+        </button>
+        {% endif %}
+    </div>
+
+    <div class="profile-header">
+        <div class="profile-cover"></div>
+        <div class="profile-info">
+            <h1>{{ user.get_full_name|default:user.email }}</h1>
+            <p class="profile-meta">
+                <span><i class="fas fa-map-marker-alt"></i> {{ user.ville_display|default:_("Ville non définie") }}</span>
+                <span><i class="fas fa-globe"></i> {{ user.pays_display|default:_("Pays non défini") }}</span>
+                {% if user.date_joined %}
+                    <span><i class="fas fa-calendar"></i> {% trans "Membre depuis" %} {{ user.date_joined|date:"F Y" }}</span>
+                {% endif %}
+            </p>
+        </div>
+        <div class="profile-avatar">
+            {% if user.profile_picture %}
+                <img src="{{ user.profile_picture.url }}" alt="{% trans 'Photo de profil' %}" class="profile-picture">
+            {% else %}
+                <img src="{% static 'images/avatars/default-avatar.jpg' %}" alt="{% trans 'Photo de profil par défaut' %}" class="profile-picture">
+            {% endif %}
+            <button type="button" class="profile-picture-edit" onclick="openAvatarModal()">
+                <i class="fas fa-camera"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="profile-content">
+        <div class="profile-sections-nav">
+            <button class="btn active" data-section="info">
+                <i class="fas fa-info-circle"></i>
+                {% trans "Informations de base" %}
+            </button>
+            <button class="btn" data-section="contact">
+                <i class="fas fa-address-card"></i>
+                {% trans "Coordonnées" %}
+            </button>
+            <button class="btn" data-section="preferences">
+                <i class="fas fa-cog"></i>
+                {% trans "Préférences" %}
+            </button>
+        </div>
+
+        <div class="profile-sections">
+            <form method="post" enctype="multipart/form-data" class="profile-form" id="profileForm">
+                {% csrf_token %}
+                <div class="profile-section active" id="info">
+                    <div class="form-grid">
+                        {% for field in form %}
+                            {% if field.name in 'email,first_name,last_name,date_of_birth' %}
+                                <div class="form-group">
+                                    <label for="{{ field.id_for_label }}" class="form-label">
+                                        <i class="fas {% if field.name == 'email' %}fa-envelope
+                                                    {% elif field.name == 'date_of_birth' %}fa-birthday-cake
+                                                    {% else %}fa-user{% endif %}">
+                                        </i>
+                                        {{ field.label }}
+                                    </label>
+                                    {{ field }}
+                                    {% if field.help_text %}
+                                        <small class="form-text">{{ field.help_text }}</small>
+                                    {% endif %}
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="profile-section" id="contact">
+                    <div class="form-grid">
+                        {% for field in form %}
+                            {% if field.name in 'phone_number,adresse,code_postal,ville,pays' %}
+                                <div class="form-group">
+                                    <label for="{{ field.id_for_label }}" class="form-label">
+                                        <i class="fas {% if field.name == 'phone_number' %}fa-phone
+                                                    {% elif field.name == 'adresse' %}fa-home
+                                                    {% elif field.name == 'code_postal' %}fa-map-pin
+                                                    {% elif field.name == 'ville' %}fa-city
+                                                    {% elif field.name == 'pays' %}fa-flag{% endif %}">
+                                    </i>
+                                    {{ field.label }}
+                                </label>
+                                {{ field }}
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                    </div>
+                </div>
+
+                <div class="profile-section" id="preferences">
+                    <div class="form-grid">
+                        <h3>{% trans "Préférences de notification" %}</h3>
+                        <!-- Ajoutez ici les préférences de l'utilisateur -->
+                    </div>
+                </div>
+
+                <input type="file" name="profile_picture" id="profile_picture" class="hidden" accept="image/*">
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        {% trans "Enregistrer les modifications" %}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal pour la gestion des avatars -->
+<div id="avatarModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeAvatarModal()">&times;</span>
+        <h3>{% trans "Choisir votre photo de profil" %}</h3>
+        
+        <div class="avatar-options">
+            <div class="avatar-section">
+                <h4>{% trans "Télécharger une photo" %}</h4>
+                <div class="upload-zone" id="uploadZone">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>{% trans "Glissez votre photo ici ou" %}</p>
+                    <label for="profile_picture" class="btn btn-outline">
+                        {% trans "Parcourir" %}
+                    </label>
+                    <input type="file" name="profile_picture" id="profile_picture" class="hidden" accept="image/*">
+                    <div id="preview-container" class="preview-container hidden">
+                        <img id="image-preview" src="" alt="Aperçu">
+                        <button type="button" class="btn btn-danger" onclick="cancelUpload()">
+                            <i class="fas fa-times"></i> {% trans "Annuler" %}
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="avatar-separator">
+                <span>{% trans "ou" %}</span>
+            </div>
+
+            <div class="avatar-section">
+                <h4>{% trans "Choisir un avatar" %}</h4>
+                <div class="avatar-grid">
+                    {% for i in "123" %}
+                        <div class="avatar-choice-container">
+                            <img src="{% static 'images/avatars/avatar'|add:i|add:'.png' %}" 
+                                 alt="Avatar {{i}}" 
+                                 class="avatar-choice"
+                                 onclick="previewAvatar(this, 'avatar{{i}}.png')"
+                                 onerror="this.style.display='none'">
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" onclick="closeAvatarModal()">
+                {% trans "Annuler" %}
+            </button>
+            <button type="button" class="btn btn-primary" id="confirmAvatar" disabled>
+                {% trans "Confirmer" %}
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/profile.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+{% endblock %}
+
+{% block title %}{% trans "Inscription" %}{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-image">
+        <h1>{% trans "Rejoignez BibiTravels" %}</h1>
+        <p>{% trans "Créez votre compte pour profiter de toutes nos offres de voyage et services personnalisés." %}</p>
+    </div>
+    <div class="auth-form">
+        <h2>{% trans "Inscription" %}</h2>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">
+                        <i class="fas {% if field.name == 'email' %}fa-envelope{% elif 'password' in field.name %}fa-lock{% else %}fa-user{% endif %}"></i>
+                        {{ field.label }}
+                    </label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <small class="form-text text-muted">{{ field.help_text }}</small>
+                    {% endif %}
+                    {% if field.errors %}
+                        <div class="alert alert-danger">
+                            {{ field.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <input type="hidden" name="next" value="{{ next }}">
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-user-plus"></i>
+                {% trans "S'inscrire" %}
+            </button>
+        </form>
+        <div class="auth-separator">
+            <span>{% trans "ou" %}</span>
+        </div>
+        <div class="auth-links">
+            <p>{% trans "Déjà un compte ?" %} 
+                <a href="{% url 'users:login' %}?next={{ next }}">{% trans "Connectez-vous" %}</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

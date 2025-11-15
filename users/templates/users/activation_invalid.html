@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Activation invalide" %}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>{% trans "Activation du compte invalide" %}</h2>
+    <p>{% trans "Désolé, le lien d'activation que vous avez utilisé n'est pas valide ou a expiré." %}</p>
+    <p>{% trans "Veuillez contacter l'administrateur du site pour obtenir de l'aide." %}</p>
+    <a href="{% url 'home' %}" class="btn">{% trans "Retour à l'accueil" %}</a>
+</div>
+{% endblock %}

@@ -1,0 +1,110 @@
+/* Style pour le menu principal */
+.nav-links .dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.nav-links .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    background: var(--white);
+    min-width: 220px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    border-radius: 12px;
+    z-index: 1000;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 0.5rem 0;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    list-style: none;
+    margin: 0;
+}
+
+.nav-links .dropdown:hover .dropdown-menu {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.nav-links .dropdown-menu li {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    color: var(--text-color);
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border-radius: 0;
+    font-size: 0.95rem;
+    position: relative;
+}
+
+.nav-links .dropdown-item:first-child {
+    border-radius: 12px 12px 0 0;
+}
+
+.nav-links .dropdown-item:last-child {
+    border-radius: 0 0 12px 12px;
+}
+
+.nav-links .dropdown-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--primary-color);
+    transform: scaleY(0);
+    transition: transform 0.2s ease;
+}
+
+.nav-links .dropdown-item:hover {
+    background: linear-gradient(90deg, rgba(30, 136, 229, 0.08) 0%, rgba(30, 136, 229, 0.03) 100%);
+    color: var(--primary-color);
+    padding-left: 1.5rem;
+    transform: translateX(4px);
+}
+
+.nav-links .dropdown-item:hover::before {
+    transform: scaleY(1);
+}
+
+.nav-links .dropdown-item i {
+    font-size: 0.9rem;
+    width: 18px;
+    text-align: center;
+    color: var(--primary-color);
+    opacity: 0.7;
+    transition: all 0.2s ease;
+}
+
+.nav-links .dropdown-item:hover i {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.nav-links .dropdown-toggle::after {
+    display: inline-block;
+    margin-left: 0.5em;
+    vertical-align: 0.255em;
+    content: "";
+    border-top: 0.35em solid;
+    border-right: 0.35em solid transparent;
+    border-bottom: 0;
+    border-left: 0.35em solid transparent;
+    transition: transform 0.3s ease;
+}
+
+.nav-links .dropdown:hover .dropdown-toggle::after {
+    transform: rotate(180deg);
+} 

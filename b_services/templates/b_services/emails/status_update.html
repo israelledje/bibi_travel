@@ -1,0 +1,41 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .status-update { background-color: #f8f9fa; padding: 15px; margin: 20px 0; }
+        .footer { text-align: center; margin-top: 30px; font-size: 12px; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>{% trans "Mise à jour de votre demande" %}</h2>
+        </div>
+
+        <p>{% trans "Bonjour" %} {{ service_request.client.get_full_name|default:service_request.client.email }},</p>
+
+        <p>{% trans "Le statut de votre demande a été mis à jour :" %}</p>
+
+        <div class="status-update">
+            <p><strong>{% trans "Service" %}</strong>: {{ service_request.service.name }}</p>
+            <p><strong>{% trans "Ancien statut" %}</strong>: {{ old_status }}</p>
+            <p><strong>{% trans "Nouveau statut" %}</strong>: {{ new_status }}</p>
+        </div>
+
+        <a href="{{ request.scheme }}://{{ request.get_host }}{% url 'b_services:request_detail' service_request.pk %}" 
+           style="display: inline-block; padding: 10px 20px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px;">
+            {% trans "Voir les détails" %}
+        </a>
+
+        <p>{% trans "Cordialement," %}<br>{% trans "L'équipe BibiTravels" %}</p>
+
+        <div class="footer">
+            <p>© {% now "Y" %} BibiTravels - {% trans "Tous droits réservés" %}</p>
+        </div>
+    </div>
+</body>
+</html> 

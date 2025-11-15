@@ -1,0 +1,42 @@
+[
+    {
+        "model": "make_packages.packageimage",
+        "pk": 1,
+        "fields": {
+            "package": 1,
+            "image": "packages/gallery/dubai-new-year-1.jpg",
+            "is_main": true,
+            "caption": "Vue panoramique sur le Burj Khalifa"
+        }
+    },
+    {
+        "model": "make_packages.packageimage",
+        "pk": 2,
+        "fields": {
+            "package": 1,
+            "image": "packages/gallery/dubai-new-year-2.jpg",
+            "is_main": false,
+            "caption": "Suite luxueuse avec vue sur la ville"
+        }
+    },
+    {
+        "model": "make_packages.packageimage",
+        "pk": 3,
+        "fields": {
+            "package": 2,
+            "image": "packages/gallery/dubai-shopping-1.jpg",
+            "is_main": true,
+            "caption": "Dubai Mall"
+        }
+    },
+    {
+        "model": "make_packages.packageimage",
+        "pk": 4,
+        "fields": {
+            "package": 3,
+            "image": "packages/gallery/dubai-desert-1.jpg",
+            "is_main": true,
+            "caption": "Camp de luxe dans le désert"
+        }
+    }
+]

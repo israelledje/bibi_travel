@@ -1,0 +1,35 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .details { background-color: #f8f9fa; padding: 15px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>{% trans "Nouvelle demande de service" %}</h2>
+        </div>
+
+        <p>{% trans "Une nouvelle demande de service a été soumise :" %}</p>
+
+        <div class="details">
+            <p><strong>{% trans "Client" %}</strong>: {{ service_request.client.get_full_name|default:service_request.client.email }}</p>
+            <p><strong>{% trans "Service" %}</strong>: {{ service_request.service.name }}</p>
+            <p><strong>{% trans "Description" %}</strong>: {{ service_request.description }}</p>
+            <p><strong>{% trans "Date de soumission" %}</strong>: {{ service_request.created_at|date:"d/m/Y H:i" }}</p>
+        </div>
+
+        <p>{% trans "Veuillez traiter cette demande dès que possible." %}</p>
+
+        <a href="{{ request.scheme }}://{{ request.get_host }}{% url 'b_services:request_detail' service_request.pk %}" 
+           style="display: inline-block; padding: 10px 20px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px;">
+            {% trans "Voir les détails" %}
+        </a>
+    </div>
+</body>
+</html> 

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/make_packages.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="packages-container">
+    <div class="packages-delete-container">
+        <div class="packages-delete-card">
+            <div class="packages-delete-header">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h2>Confirmer la suppression</h2>
+            </div>
+            <div class="packages-delete-body">
+                <p>Êtes-vous sûr de vouloir supprimer le service "{{ object.name }}" ?</p>
+                <p class="packages-delete-warning">Cette action est irréversible !</p>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="packages-delete-actions">
+                        <a href="{% url 'make_packages:service-list' %}" class="packages-btn packages-btn-secondary">
+                            <i class="fas fa-times"></i> Annuler
+                        </a>
+                        <button type="submit" class="packages-btn packages-btn-danger">
+                            <i class="fas fa-trash"></i> Confirmer la suppression
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

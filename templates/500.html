@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% load static %}
+
+{% block title %}{% trans "Erreur serveur" %}{% endblock %}
+
+{% block content %}
+<div class="error-container">
+    <div class="error-content">
+        <div class="error-icon">
+            <i class="fas fa-wrench"></i>
+        </div>
+        <h1>{% trans "Oups ! Quelque chose s'est mal passé" %}</h1>
+        <p class="error-message">{% trans "Nos équipes techniques ont été notifiées et travaillent à résoudre le problème." %}</p>
+        <div class="error-actions">
+            <a href="{% url 'home' %}" class="error-btn primary">
+                <i class="fas fa-home"></i> {% trans "Retour à l'accueil" %}
+            </a>
+            <a href="mailto:support@bibitravels.com" class="error-btn secondary">
+                <i class="fas fa-envelope"></i> {% trans "Contactez-nous" %}
+            </a>
+        </div>
+    </div>
+    <div class="error-illustration">
+        <img src="{% static 'images/500.svg' %}" alt="500 Illustration">
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/error-pages.css' %}">
+{% endblock %}

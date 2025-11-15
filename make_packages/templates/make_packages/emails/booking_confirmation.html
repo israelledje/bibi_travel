@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmation de réservation - BibiTravels</title>
+    <style>
+        /* Reset styles */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333333;
+            background-color: #f5f5f5;
+        }
+
+        /* Container */
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #ffffff;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Content */
+        .content {
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Booking Details */
+        .booking-details {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .booking-details h2 {
+            color: #2c3e50;
+            margin-top: 0;
+            font-size: 20px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: bold;
+            color: #666;
+        }
+
+        .detail-value {
+            color: #333;
+        }
+
+        /* Price Box */
+        .price-box {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .price-label {
+            font-size: 16px;
+            color: #2c3e50;
+        }
+
+        .price-amount {
+            font-size: 24px;
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            background: #ffd700;
+            color: #333;
+            margin: 10px 0;
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .social-links {
+            margin: 20px 0;
+        }
+
+        .social-links a {
+            color: #3498db;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media only screen and (max-width: 600px) {
+            .email-container {
+                width: 100% !important;
+            }
+            
+            .content {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="header">
+            <h1>Confirmation de Réservation</h1>
+        </div>
+
+        <div class="content">
+            <p>Bonjour {{ user.get_full_name|default:user.username }},</p>
+            
+            <p>Nous sommes ravis de confirmer votre réservation pour le package "{{ package.title }}".</p>
+
+            <div class="booking-details">
+                <h2>Détails de votre réservation</h2>
+                
+                <div class="detail-item">
+                    <span class="detail-label">Référence</span>
+                    <span class="detail-value">#{{ booking.id }}</span>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">Date de voyage</span>
+                    <span class="detail-value">{{ booking.travel_date|date:"d/m/Y" }}</span>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">Nombre de voyageurs</span>
+                    <span class="detail-value">{{ booking.number_of_travelers }}</span>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">Destination</span>
+                    <span class="detail-value">{{ package.destination }}</span>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">Durée</span>
+                    <span class="detail-value">{{ package.duration }} jours</span>
+                </div>
+            </div>
+
+            <div class="price-box">
+                <div class="price-label">Prix total</div>
+                <div class="price-amount">{{ booking.total_price|floatformat:2 }} FCFA</div>
+            </div>
+
+            <div style="text-align: center;">
+                <div class="status-badge">
+                    {{ booking.get_status_display }}
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <a href="{{ site_url }}{% url 'make_packages:booking-detail' booking.pk %}" class="cta-button">
+                    Voir ma réservation
+                </a>
+            </div>
+
+            <p>Pour toute question concernant votre réservation, n'hésitez pas à nous contacter :</p>
+            <ul>
+                <li>Par email : support@bibitravels.com</li>
+                <li>Par téléphone : +237 XXX XXX XXX</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <div class="social-links">
+                <a href="#">Facebook</a> |
+                <a href="#">Instagram</a> |
+                <a href="#">Twitter</a>
+            </div>
+            <p>© {{ "now"|date:"Y" }} BibiTravels. Tous droits réservés.</p>
+            <p>Vous recevez cet email car vous avez effectué une réservation sur BibiTravels.</p>
+        </div>
+    </div>
+</body>
+</html> 

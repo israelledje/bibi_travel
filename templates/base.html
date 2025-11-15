@@ -1,0 +1,226 @@
+{% load static %}
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}BibiTravels{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/main-nav.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <a href="{% url 'home' %}" class="logo">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>BibiTravels</span>
+                </a>
+            </div>
+
+            <button class="menu-toggle" aria-label="{% trans 'Menu' %}">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="nav-links">
+                <a href="{% url 'home' %}" class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+                    {% trans "Accueil" %}
+                </a>
+                <a href="{% url 'make_packages:package-list' %}" class="nav-link {% if request.resolver_match.namespace == 'make_packages' %}active{% endif %}">
+                    {% if LANGUAGE_CODE == 'fr' %}
+                        Nos packages
+                    {% else %}
+                        {% trans "Travel Packages" %}
+                    {% endif %}
+                    {% if packages_count %}
+                        <span class="nav-badge">{{ packages_count }}</span>
+                    {% endif %}
+                </a>
+                <div class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        {% trans "Services" %}
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'b_services:service_list' %}">
+                            <i class="fas fa-concierge-bell"></i>
+                            {% trans "Nos Services" %}
+                        </a></li>
+                        {% if user.is_authenticated %}
+                            <li><a class="dropdown-item" href="{% url 'b_services:my_requests' %}">
+                                <i class="fas fa-clipboard-list"></i>
+                                {% trans "Mes Demandes" %}
+                            </a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+                <a href="{% url 'about' %}" class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}">
+                    {% trans "À propos" %}
+                </a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'make_packages:booking-list' %}" class="nav-link {% if request.resolver_match.url_name == 'booking-list' %}active{% endif %}">
+                        {% trans "Mes Réservations" %}
+                    </a>
+                    {% if user.is_staff %}
+                        <a href="{% url 'b_services:dashboard' %}" class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                            <i class="fas fa-chart-line"></i> {% trans "Administration" %}
+                        </a>
+                    {% endif %}
+                    <a href="{% url 'users:profile' %}" class="nav-link nav-link-profile">
+                        {% if user.profile_picture %}
+                            <img src="{{ user.profile_picture.url }}" alt="{% trans 'Avatar' %}" class="nav-avatar">
+                        {% else %}
+                            <img src="{% static 'images/avatars/default-avatar.png' %}" alt="{% trans 'Avatar' %}" class="nav-avatar">
+                        {% endif %}
+                        <span>{% trans "Mon Profil" %}</span>
+                    </a>
+                    <a href="{% url 'users:logout' %}" class="nav-link">
+                        {% trans "Déconnexion" %}
+                    </a>
+                {% else %}
+                    <a href="{% url 'users:login' %}" class="nav-link">
+                        {% trans "Connexion" %}
+                    </a>
+                    <a href="{% url 'users:register' %}" class="nav-link highlight">
+                        {% trans "Inscription" %}
+                    </a>
+                {% endif %}
+            </div>
+
+            <div class="nav-right">
+                <div class="language-selector">
+                    <form action="{% url 'set_language' %}" method="post" class="language-form">
+                        {% csrf_token %}
+                        <input name="next" type="hidden" value="{{ request.path }}">
+                        <div class="select-wrapper">
+                            <select name="language" onchange="this.form.submit()" class="language-select">
+                                {% get_current_language as CURRENT_LANGUAGE %}
+                                {% get_available_languages as LANGUAGES %}
+                                {% for lang_code, lang_name in LANGUAGES %}
+                                    <option value="{{ lang_code }}" {% if lang_code == CURRENT_LANGUAGE %}selected{% endif %}>
+                                        {% if lang_code == 'fr' %}
+                                            🇫🇷
+                                        {% elif lang_code == 'en' %}
+                                            🇬🇧
+                                        {% endif %}
+                                        {{ lang_name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                            <i class="fas fa-globe"></i>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} fade-out">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <h3>
+                        <i class="fas fa-paper-plane"></i>
+                        BIBI TRAVELS
+                    </h3>
+                </div>
+                <p class="footer-description">
+                    {% trans "Votre partenaire de confiance pour des voyages inoubliables à Dubaï." %} 
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="Facebook">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>{% trans "Liens rapides" %}</h3>
+                <ul class="footer-links">
+                    <li><a href="{% url 'home' %}">{% trans "Accueil" %}</a></li>
+                    <li><a href="{% url 'make_packages:package-list' %}">{% if LANGUAGE_CODE == 'fr' %}Nos packages{% else %}{% trans "Travel Packages" %}{% endif %}</a></li>
+                    <li><a href="{% url 'b_services:service_list' %}">{% trans "Services" %}</a></li>
+                    <li><a href="{% url 'about' %}">{% trans "À propos" %}</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>{% trans "Contactez-nous" %}</h3>
+                <ul class="footer-contact">
+                    <li>
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:+237694827881">+237 694 82 78 81</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:info@bibitravels.ne">info@bibitravels.net</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>{% trans "Yaoundé, Rond point Nlongkak, Cameroun" %}</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>{% trans "Services" %}</h3>
+                <ul class="footer-links">
+                    <li><a href="{% url 'b_services:service_list' %}">{% trans "Demande de visa" %}</a></li>
+                    <li><a href="{% url 'b_services:service_list' %}">{% trans "Réservation de vol" %}</a></li>
+                    <li><a href="{% url 'b_services:service_list' %}">{% trans "Transport de marchandises" %}</a></li>
+                    <li><a href="{% url 'make_packages:package-list' %}">{% trans "Packages personnalisés" %}</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; {% now "Y" %} BIBI TRAVELS. {% trans "Tous droits réservés." %}</p>
+        </div>
+    </footer>
+
+    {% include 'cookie_consent.html' %}
+    <script src="{% static 'js/nav.js' %}"></script>
+    <script src="{% static 'js/i18n.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+    <script>
+        // Faire disparaître les messages après 5 secondes
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+                const messages = document.querySelectorAll('.fade-out');
+                messages.forEach(function(message) {
+                    message.style.opacity = '0';
+                    setTimeout(function() {
+                        message.style.display = 'none';
+                    }, 500);
+                });
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

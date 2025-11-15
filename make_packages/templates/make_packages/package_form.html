@@ -1,0 +1,759 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block extra_css %}
+<style>
+    /* Variables */
+    :root {
+        --packages-primary: #2c3e50;
+        --packages-secondary: #34495e;
+        --packages-danger: #e74c3c;
+        --packages-dark: #2c3e50;
+    }
+
+    /* Structure générale du formulaire */
+    .package-form-wrapper {
+        max-width: 1000px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        padding: 2rem;
+    }
+
+    /* Style du header */
+    .form-main-title {
+        font-size: 2.2rem;
+        color: #2c3e50;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .title-icon {
+        color: #3498db;
+    }
+
+    .form-subtitle {
+        color: #7f8c8d;
+        font-size: 1.1rem;
+    }
+
+    .package-title {
+        color: #3498db;
+        font-weight: 600;
+    }
+
+    /* Sections du formulaire */
+    .form-section {
+        background: #ffffff;
+        border: 1px solid #e0e0e0;
+        border-radius: 10px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .form-section h2 {
+        font-size: 1.4rem;
+        color: var(--packages-primary);
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid #f0f0f0;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .form-section h2 i {
+        color: #3498db;
+    }
+
+    /* Grille pour les champs */
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group.full-width {
+        grid-column: 1 / -1;
+    }
+
+    /* Style des labels */
+    .form-label {
+        display: block;
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+        color: var(--packages-dark);
+    }
+
+    .form-label i {
+        color: #3498db;
+        margin-right: 0.5rem;
+    }
+
+    .form-label.required::after {
+        content: '*';
+        color: var(--packages-danger);
+        margin-left: 0.25rem;
+    }
+
+    /* Style des inputs */
+    .package-form input[type="text"],
+    .package-form input[type="number"],
+    .package-form input[type="date"],
+    .package-form select,
+    .package-form textarea {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background-color: #f8f9fa;
+    }
+
+    .package-form input:focus,
+    .package-form select:focus,
+    .package-form textarea:focus {
+        outline: none;
+        border-color: #3498db;
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        background-color: #ffffff;
+    }
+
+    /* Zone d'upload d'image */
+    .image-upload-zone {
+        border: 2px dashed #e0e0e0;
+        border-radius: 10px;
+        padding: 2rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .image-upload-zone:hover,
+    .image-upload-zone.highlight {
+        border-color: #3498db;
+        background-color: rgba(52, 152, 219, 0.05);
+    }
+
+    .upload-placeholder {
+        color: #7f8c8d;
+    }
+
+    .upload-placeholder i {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        color: #3498db;
+    }
+
+    /* Style des services */
+    .services-section {
+        background-color: #f8f9fa;
+    }
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+    }
+
+    .service-card {
+        background: white;
+        border-radius: 8px;
+        padding: 1rem;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .service-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+
+    .service-checkbox-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .service-icon {
+        color: #2ecc71;
+        margin-right: 0.5rem;
+    }
+
+    .service-description {
+        margin-top: 0.5rem;
+        font-size: 0.9rem;
+        color: #7f8c8d;
+    }
+
+    /* Style des boutons d'action */
+    .form-actions {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid #e0e0e0;
+    }
+
+    .packages-btn {
+        padding: 0.8rem 1.5rem;
+        border-radius: 8px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.2s ease;
+        text-decoration: none;
+    }
+
+    .packages-btn-primary {
+        background-color: #3498db;
+        color: white;
+        border: none;
+    }
+
+    .packages-btn-primary:hover {
+        background-color: #2980b9;
+        transform: translateY(-1px);
+    }
+
+    .packages-btn-secondary {
+        background-color: #f8f9fa;
+        color: #2c3e50;
+        border: 1px solid #e0e0e0;
+    }
+
+    .packages-btn-secondary:hover {
+        background-color: #e9ecef;
+        transform: translateY(-1px);
+    }
+
+    /* Messages d'erreur */
+    .form-errors {
+        margin-top: 0.5rem;
+        color: var(--packages-danger);
+        font-size: 0.9rem;
+    }
+
+    /* Image preview */
+    .current-image {
+        margin-bottom: 1rem;
+    }
+
+    .current-image img {
+        max-width: 200px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .image-caption {
+        margin-top: 0.5rem;
+        font-size: 0.9rem;
+        color: #7f8c8d;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .package-form-wrapper {
+            padding: 1rem;
+        }
+
+        .form-section {
+            padding: 1rem;
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .form-actions {
+            flex-direction: column-reverse;
+        }
+
+        .packages-btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+
+
+
+<div class="packages-container">
+    <div class="package-form-wrapper">
+        <!-- En-tête du formulaire -->
+        <div class="package-form-header">
+            <div class="form-header-content">
+                <h1 class="form-main-title">
+                    {% if object %}
+                        <i class="fas fa-edit title-icon"></i> {% trans "Modifier le package" %}
+                    {% else %}
+                        <i class="fas fa-plus-circle title-icon"></i> {% trans "Nouveau package" %}
+                    {% endif %}
+                </h1>
+                <p class="form-subtitle">
+                    {% if object %}
+                        {% trans "Modifiez les informations du package" %} "<span class="package-title">{{ object.title }}</span>"
+                    {% else %}
+                        {% trans "Créez un nouveau package en remplissant le formulaire ci-dessous" %}
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+
+        <!-- Formulaire -->
+        <div class="package-form-container">
+            <form method="post" enctype="multipart/form-data" class="package-form" id="packageForm">
+                {% csrf_token %}
+
+                <!-- Section Image -->
+                <div class="form-section">
+                    <h2><i class="fas fa-image"></i> {% trans "Image du package" %}</h2>
+                    <div class="image-upload-zone" id="imageUploadZone">
+                        {% if object.image %}
+                            <div class="current-image">
+                                <img src="{{ object.image.url }}" alt="{{ object.title }}">
+                            </div>
+                        {% endif %}
+                        <div class="upload-placeholder">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>{% trans "Glissez une image ici ou cliquez pour sélectionner" %}</p>
+                        </div>
+                        {{ form.image }}
+                    </div>
+                </div>
+
+                <!-- Section Informations Principales -->
+                <div class="form-section">
+                    <h2><i class="fas fa-info-circle"></i> {% trans "Informations générales" %}</h2>
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label for="{{ form.title.id_for_label }}" class="form-label required">
+                                <i class="fas fa-heading"></i> {{ form.title.label }}
+                            </label>
+                            {{ form.title }}
+                            {% include "make_packages/includes/field_errors.html" with field=form.title %}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ form.destination.id_for_label }}" class="form-label required">
+                                <i class="fas fa-map-marker-alt"></i> {{ form.destination.label }}
+                            </label>
+                            {{ form.destination }}
+                            {% include "make_packages/includes/field_errors.html" with field=form.destination %}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ form.category.id_for_label }}" class="form-label required">
+                                <i class="fas fa-tag"></i> {{ form.category.label }}
+                            </label>
+                            {{ form.category }}
+                            {% include "make_packages/includes/field_errors.html" with field=form.category %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Prix -->
+                <div class="form-section">
+                    <h2><i class="fas fa-dollar-sign"></i> {% trans "Prix et disponibilité" %}</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="{{ form.price.id_for_label }}" class="form-label required">
+                                <i class="fas fa-tag"></i> {{ form.price.label }}
+                            </label>
+                            {{ form.price }}
+                            {% include "make_packages/includes/field_errors.html" with field=form.price %}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ form.available.id_for_label }}" class="form-label">
+                                <i class="fas fa-toggle-on"></i> {{ form.available.label }}
+                            </label>
+                            {{ form.available }}
+                            <small class="form-help">{{ form.available.help_text }}</small>
+                            {% include "make_packages/includes/field_errors.html" with field=form.available %}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ form.has_promotion.id_for_label }}" class="form-label">
+                                <i class="fas fa-percent"></i> {{ form.has_promotion.label }}
+                            </label>
+                            {{ form.has_promotion }}
+                        </div>
+
+                        <div class="form-group promotion-fields">
+                            <label for="{{ form.promotion_percentage.id_for_label }}" class="form-label">
+                                <i class="fas fa-bullseye"></i> {{ form.promotion_percentage.label }}
+                            </label>
+                            {{ form.promotion_percentage }}
+                            <small class="form-help">{% trans "Saisissez un pourcentage pour calculer automatiquement le prix promotionnel." %}</small>
+                            {% include "make_packages/includes/field_errors.html" with field=form.promotion_percentage %}
+                        </div>
+
+                        <div class="form-group promotion-fields">
+                            <label for="{{ form.promotion_price.id_for_label }}" class="form-label">
+                                <i class="fas fa-tags"></i> {{ form.promotion_price.label }}
+                            </label>
+                            {{ form.promotion_price }}
+                            {% include "make_packages/includes/field_errors.html" with field=form.promotion_price %}
+                        </div>
+
+                        <div class="form-group promotion-fields">
+                            <label for="{{ form.promotion_text.id_for_label }}" class="form-label">
+                                <i class="fas fa-comment-dollar"></i> {{ form.promotion_text.label }}
+                            </label>
+                            {{ form.promotion_text }}
+                            <small class="form-help">{{ form.promotion_text.help_text }}</small>
+                            {% include "make_packages/includes/field_errors.html" with field=form.promotion_text %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Description -->
+                <div class="form-section">
+                    <h2><i class="fas fa-align-left"></i> {% trans "Description" %}</h2>
+                    <div class="form-group full-width">
+                        {{ form.description }}
+                        {% include "make_packages/includes/field_errors.html" with field=form.description %}
+                    </div>
+                </div>
+
+                <!-- Section Services -->
+                <div class="form-section services-section">
+                    <h2><i class="fas fa-concierge-bell"></i> {% trans "Services inclus" %}</h2>
+                    <div class="services-grid">
+                        {% for service in form.services.field.queryset %}
+                        <div class="service-card">
+                            <div class="service-checkbox-item">
+                                <input type="checkbox" 
+                                       name="services" 
+                                       value="{{ service.id }}" 
+                                       id="service_{{ service.id }}"
+                                       {% if service in form.services.value %}checked{% endif %}>
+                                <div class="service-checkbox-content">
+                                    <label for="service_{{ service.id }}">
+                                        <i class="fas fa-check-circle service-icon"></i>
+                                        {{ service.name }}
+                                    </label>
+                                    {% if service.description %}
+                                        <p class="service-description">{{ service.description }}</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Section Dates et Capacité -->
+                <div class="form-section">
+                    <h2><i class="fas fa-calendar-alt"></i> {% trans "Dates et capacité" %}</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="{{ form.validity_start.id_for_label }}" class="form-label required">
+                                <i class="fas fa-calendar-plus"></i> {{ form.validity_start.label }}
+                            </label>
+                            {{ form.validity_start }}
+                            {% include "make_packages/includes/field_errors.html" with field=form.validity_start %}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ form.validity_end.id_for_label }}" class="form-label required">
+                                <i class="fas fa-calendar-minus"></i> {{ form.validity_end.label }}
+                            </label>
+                            {{ form.validity_end }}
+                            {% include "make_packages/includes/field_errors.html" with field=form.validity_end %}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ form.duration.id_for_label }}" class="form-label required">
+                                <i class="fas fa-clock"></i> {{ form.duration.label }}
+                            </label>
+                            {{ form.duration }}
+                            <small class="form-help">{{ form.duration.help_text }}</small>
+                            {% include "make_packages/includes/field_errors.html" with field=form.duration %}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ form.max_travelers.id_for_label }}" class="form-label required">
+                                <i class="fas fa-users"></i> {{ form.max_travelers.label }}
+                            </label>
+                            {{ form.max_travelers }}
+                            {% include "make_packages/includes/field_errors.html" with field=form.max_travelers %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Options supplémentaires -->
+                <div class="form-section">
+                    <h2><i class="fas fa-cog"></i> {% trans "Options supplémentaires" %}</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="{{ form.featured.id_for_label }}" class="form-label">
+                                <i class="fas fa-star"></i> {{ form.featured.label }}
+                            </label>
+                            {{ form.featured }}
+                            {% include "make_packages/includes/field_errors.html" with field=form.featured %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions du formulaire -->
+                <div class="form-actions">
+                    <a href="{% url 'make_packages:package-list' %}" class="packages-btn packages-btn-secondary">
+                        <i class="fas fa-arrow-left"></i> {% trans "Retour à la liste" %}
+                    </a>
+                    <button type="submit" class="packages-btn packages-btn-primary">
+                        <i class="fas fa-save"></i> 
+                        {% if object %}
+                            {% trans "Enregistrer les modifications" %}
+                        {% else %}
+                            {% trans "Créer le package" %}
+                        {% endif %}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Gestion des champs de promotion
+    const hasPromotionCheckbox = document.querySelector('#id_has_promotion');
+    const promotionFields = document.querySelectorAll('.promotion-fields');
+    const promotionPrice = document.querySelector('#id_promotion_price');
+    const promotionText = document.querySelector('#id_promotion_text');
+    const promotionPercentage = document.querySelector('#id_promotion_percentage');
+    const basePriceInput = document.querySelector('#id_price');
+
+    function togglePromotionFields() {
+        const isChecked = hasPromotionCheckbox.checked;
+        promotionFields.forEach(field => {
+            field.style.display = isChecked ? 'block' : 'none';
+        });
+        
+        if (!isChecked) {
+            if (promotionPrice) {
+                promotionPrice.value = '';
+            }
+            if (promotionText) {
+                promotionText.value = '';
+                promotionText.dataset.userEdited = 'false';
+            }
+            if (promotionPercentage) {
+                promotionPercentage.value = '';
+            }
+        }
+    }
+
+    if (hasPromotionCheckbox) {
+        togglePromotionFields(); // État initial
+        hasPromotionCheckbox.addEventListener('change', togglePromotionFields);
+    }
+
+    // Synchronisation entre prix, pourcentage et texte
+    if (promotionText) {
+        promotionText.dataset.userEdited = promotionText.value ? 'true' : 'false';
+        promotionText.addEventListener('input', () => {
+            promotionText.dataset.userEdited = 'true';
+        });
+    }
+
+    function toFloat(value) {
+        if (typeof value === 'number') {
+            return value;
+        }
+        const normalized = (value || '').toString().replace(',', '.');
+        const parsed = parseFloat(normalized);
+        return Number.isFinite(parsed) ? parsed : NaN;
+    }
+
+    function formatPercentage(value) {
+        if (!Number.isFinite(value)) {
+            return '';
+        }
+        return Number.isInteger(value) ? value.toString() : value.toFixed(2);
+    }
+
+    function updatePromotionPriceFromPercentage() {
+        if (!promotionPercentage || !promotionPrice || !basePriceInput) {
+            return;
+        }
+        const basePrice = toFloat(basePriceInput.value);
+        const percentage = toFloat(promotionPercentage.value);
+        if (!Number.isFinite(basePrice) || basePrice <= 0 || !Number.isFinite(percentage)) {
+            return;
+        }
+        const discountedPrice = basePrice - (basePrice * (percentage / 100));
+        if (discountedPrice < 0) {
+            return;
+        }
+        promotionPrice.value = discountedPrice.toFixed(2);
+        if (promotionText && promotionText.dataset.userEdited === 'false') {
+            promotionText.value = `-${formatPercentage(percentage)}%`;
+        }
+    }
+
+    function updatePercentageFromPromotionPrice() {
+        if (!promotionPercentage || !promotionPrice || !basePriceInput) {
+            return;
+        }
+        const basePrice = toFloat(basePriceInput.value);
+        const promoPrice = toFloat(promotionPrice.value);
+        if (!Number.isFinite(basePrice) || basePrice <= 0 || !Number.isFinite(promoPrice) || promoPrice < 0) {
+            return;
+        }
+        const reduction = ((basePrice - promoPrice) / basePrice) * 100;
+        if (reduction < 0) {
+            return;
+        }
+        promotionPercentage.value = reduction.toFixed(2);
+        if (promotionText && promotionText.dataset.userEdited === 'false') {
+            promotionText.value = `-${formatPercentage(reduction)}%`;
+        }
+    }
+
+    if (promotionPercentage && promotionPrice && basePriceInput) {
+        promotionPercentage.addEventListener('input', updatePromotionPriceFromPercentage);
+        promotionPrice.addEventListener('input', updatePercentageFromPromotionPrice);
+        basePriceInput.addEventListener('input', () => {
+            if (promotionPercentage.value) {
+                updatePromotionPriceFromPercentage();
+            } else {
+                updatePercentageFromPromotionPrice();
+            }
+        });
+
+        // Initial synchronisation
+        if (promotionPercentage.value) {
+            if (promotionText) {
+                promotionText.dataset.userEdited = promotionText.value ? 'true' : 'false';
+            }
+            updatePromotionPriceFromPercentage();
+        } else if (promotionPrice.value) {
+            updatePercentageFromPromotionPrice();
+        }
+    }
+
+    // Gestion du drag & drop pour l'upload d'image
+    const imageUploadZone = document.getElementById('imageUploadZone');
+    const imageInput = document.querySelector('input[type="file"]');
+
+    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+        imageUploadZone.addEventListener(eventName, preventDefaults, false);
+    });
+
+    function preventDefaults(e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+
+    ['dragenter', 'dragover'].forEach(eventName => {
+        imageUploadZone.addEventListener(eventName, highlight, false);
+    });
+
+    ['dragleave', 'drop'].forEach(eventName => {
+        imageUploadZone.addEventListener(eventName, unhighlight, false);
+    });
+
+    function highlight(e) {
+        imageUploadZone.classList.add('highlight');
+    }
+
+    function unhighlight(e) {
+        imageUploadZone.classList.remove('highlight');
+    }
+
+    imageUploadZone.addEventListener('drop', handleDrop, false);
+
+    function handleDrop(e) {
+        const dt = e.dataTransfer;
+        const files = dt.files;
+        imageInput.files = files;
+        
+        // Prévisualisation de l'image
+        if (files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const preview = document.createElement('div');
+                preview.className = 'current-image';
+                preview.innerHTML = `
+                    <img src="${e.target.result}" alt="Aperçu">
+                    <p class="image-caption">Nouvelle image</p>
+                `;
+                
+                const currentPreview = imageUploadZone.querySelector('.current-image');
+                if (currentPreview) {
+                    currentPreview.remove();
+                }
+                
+                imageUploadZone.insertBefore(preview, imageUploadZone.firstChild);
+            }
+            reader.readAsDataURL(files[0]);
+        }
+    }
+
+    // Validation de la date de début
+    const validityStartInput = document.querySelector('#id_validity_start');
+    
+    function validateStartDate() {
+        const today = new Date();
+        const minDate = new Date(today);
+        minDate.setDate(today.getDate() + 15);
+        
+        const startDate = new Date(validityStartInput.value);
+        
+        if (startDate < minDate) {
+            validityStartInput.setCustomValidity('La date de début doit être à plus de 15 jours de la date actuelle');
+        } else {
+            validityStartInput.setCustomValidity('');
+        }
+    }
+
+    if (validityStartInput) {
+        validityStartInput.addEventListener('change', validateStartDate);
+        validateStartDate(); // Validation initiale
+    }
+
+    // Validation de la date de fin
+    function validateEndDate() {
+        const today = new Date();
+        const minEndDate = new Date(today);
+        minEndDate.setDate(today.getDate() + 15);
+        
+        const endDate = new Date(validityEndInput.value);
+        
+        if (endDate < minEndDate) {
+            validityEndInput.setCustomValidity('La date de fin doit être à plus de 15 jours de la date actuelle');
+        } else {
+            validityEndInput.setCustomValidity('');
+        }
+    }
+
+    const validityEndInput = document.querySelector('#id_validity_end');
+    if (validityEndInput) {
+        validityEndInput.addEventListener('change', validateEndDate);
+        validateEndDate(); // Validation initiale
+    }
+});
+</script>
+{% endblock %}
+

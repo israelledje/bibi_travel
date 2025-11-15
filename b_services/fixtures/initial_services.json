@@ -1,0 +1,47 @@
+[
+    {
+        "model": "b_services.service",
+        "pk": 1,
+        "fields": {
+            "name": "Visa Dubai",
+            "description": "Facilitez votre voyage à Dubai avec notre service d'assistance visa complet. Notre équipe expérimentée vous accompagne dans toutes les démarches administratives, de la préparation du dossier jusqu'à l'obtention de votre visa.",
+            "image": "services/images/visa-dubai.jpg",
+            "is_active": true,
+            "created_at": "2024-01-01T00:00:00Z",
+            "updated_at": "2024-01-01T00:00:00Z",
+            "requirements": "Passeport valide, Photos d'identité, Justificatifs de ressources",
+            "processing_time": "5-7 jours ouvrables",
+            "price_range": "À partir de 350 000 FCFA"
+        }
+    },
+    {
+        "model": "b_services.service",
+        "pk": 2,
+        "fields": {
+            "name": "Billets d'avion",
+            "description": "Trouvez les meilleurs tarifs pour vos vols vers toutes les destinations. Nous collaborons avec les principales compagnies aériennes pour vous offrir des options flexibles et économiques.",
+            "image": "services/images/flight-tickets.jpg",
+            "is_active": true,
+            "created_at": "2024-01-01T00:00:00Z",
+            "updated_at": "2024-01-01T00:00:00Z",
+            "requirements": "Passeport valide, Préférences de vol",
+            "processing_time": "24-48 heures",
+            "price_range": "Selon la destination"
+        }
+    },
+    {
+        "model": "b_services.service",
+        "pk": 3,
+        "fields": {
+            "name": "Transport de marchandises",
+            "description": "Service logistique fiable pour l'expédition de vos marchandises. Nous assurons le transport sécurisé de vos colis avec suivi en temps réel et assurance incluse.",
+            "image": "services/images/@.jpg",
+            "is_active": true,
+            "created_at": "2024-01-01T00:00:00Z",
+            "updated_at": "2024-01-01T00:00:00Z",
+            "requirements": "Liste détaillée des marchandises, Dimensions et poids",
+            "processing_time": "3-15 jours selon la destination",
+            "price_range": "Selon le poids et la destination"
+        }
+    }
+] 

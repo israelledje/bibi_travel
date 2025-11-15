@@ -1,0 +1,800 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+{% load i18n %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/make_packages.css' %}">
+<style>
+    /* Styles spécifiques pour les cards de packages */
+    .packages-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 2rem;
+        padding: 2rem 0;
+    }
+
+    .package-card {
+        background: var(--white);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+    }
+
+    .package-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .package-card-image {
+        position: relative;
+        height: 250px;
+        overflow: hidden;
+    }
+
+    .package-card-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .package-card:hover .package-card-image img {
+        transform: scale(1.1);
+    }
+
+    .package-card-badges {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        z-index: 2;
+    }
+
+    .package-badge {
+        padding: 0.5rem 1rem;
+        border-radius: 25px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .package-badge.success {
+        background: rgba(39, 174, 96, 0.9);
+        color: white;
+    }
+
+    .package-badge.danger {
+        background: rgba(231, 76, 60, 0.9);
+        color: white;
+    }
+
+    .promotion-badge {
+        background: linear-gradient(135deg, #e74c3c, #c0392b);
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 25px;
+        font-weight: 700;
+        font-size: 1rem;
+        transform: rotate(-3deg);
+        box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        animation: pulse 2s infinite;
+    }
+
+    .package-card-content {
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        flex: 1;
+    }
+
+    .package-card-title {
+        font-size: 1.5rem;
+        color: var(--packages-dark);
+        margin: 0;
+        line-height: 1.3;
+    }
+
+    .package-card-description {
+        color: var(--packages-secondary);
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    .package-info {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        padding: 1rem;
+        background: var(--packages-light);
+        border-radius: 12px;
+        margin-top: auto;
+    }
+
+    .info-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.9rem;
+        color: var(--packages-secondary);
+    }
+
+    .info-item i {
+        color: var(--packages-primary);
+        font-size: 1.1rem;
+    }
+
+    .package-price {
+        text-align: right;
+        margin-top: 1rem;
+    }
+
+    .original-price {
+        text-decoration: line-through;
+        color: var(--packages-secondary);
+        font-size: 0.9rem;
+        opacity: 0.7;
+    }
+
+    .promotion-price {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--packages-primary);
+        margin-left: 0.5rem;
+    }
+
+    .package-card-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.5rem;
+    }
+
+    .packages-btn {
+        padding: 0.75rem 1.5rem;
+        border-radius: 30px;
+        font-weight: 600;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .packages-btn.primary {
+        background: var(--packages-primary);
+        color: white;
+        flex: 1;
+    }
+
+    .packages-btn.primary:hover {
+        background: var(--packages-secondary);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    @keyframes pulse {
+        0% {
+            transform: rotate(-3deg) scale(1);
+        }
+        50% {
+            transform: rotate(-3deg) scale(1.05);
+        }
+        100% {
+            transform: rotate(-3deg) scale(1);
+        }
+    }
+
+    /* Style pour le header des packages */
+    .packages-header {
+        background: linear-gradient(135deg, var(--packages-primary), var(--packages-secondary));
+        padding: 4rem 2rem;
+        border-radius: 20px;
+        margin-bottom: 3rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .packages-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('{% static "images/pattern.png" %}') repeat;
+        opacity: 0.1;
+    }
+
+    .packages-header-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    .packages-header h1 {
+        font-size: 3rem;
+        color: white;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .packages-subtitle {
+        font-size: 1.2rem;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 2rem;
+    }
+
+    .packages-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 2rem;
+    }
+
+    .stat-card {
+        background: rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 16px;
+        padding: 1rem 1.5rem;
+        min-width: 160px;
+        color: #ffffff;
+        display: grid;
+        gap: 0.3rem;
+        text-align: left;
+        backdrop-filter: blur(8px);
+    }
+
+    .stat-card span {
+        font-size: 0.85rem;
+        opacity: 0.85;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .stat-card strong {
+        font-size: 1.4rem;
+        font-weight: 700;
+    }
+
+    .packages-toolbar {
+        margin-top: -2.5rem;
+        background: var(--white);
+        border-radius: 18px;
+        box-shadow: 0 18px 40px rgba(13, 33, 54, 0.12);
+        padding: 2rem;
+        position: relative;
+        z-index: 2;
+    }
+
+    .packages-filter-form {
+        display: grid;
+        gap: 1.5rem;
+    }
+
+    .filter-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(200px, 1fr));
+        gap: 1.25rem;
+    }
+
+    .filter-field label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: var(--packages-secondary);
+    }
+
+    .filter-input-icon {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+        border-radius: 12px;
+        border: 1px solid var(--packages-border);
+        background: var(--packages-light);
+    }
+
+    .filter-input-icon i {
+        color: var(--packages-primary);
+    }
+
+    .filter-input-icon input {
+        border: none;
+        background: transparent;
+        width: 100%;
+        outline: none;
+        font-size: 0.95rem;
+        color: var(--packages-dark);
+    }
+
+    .filter-field select {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border-radius: 12px;
+        border: 1px solid var(--packages-border);
+        background: var(--white);
+        font-size: 0.95rem;
+        color: var(--packages-secondary);
+    }
+
+    .filter-checkbox {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.9rem 1rem;
+        border-radius: 12px;
+        border: 1px dashed var(--packages-border);
+        background: rgba(236, 240, 241, 0.6);
+        font-size: 0.95rem;
+        color: var(--packages-secondary);
+    }
+
+    .filter-checkbox input {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--packages-primary);
+    }
+
+    .filter-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 1rem;
+        align-items: center;
+    }
+
+    .sort-field {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.95rem;
+        color: var(--packages-secondary);
+    }
+
+    .sort-field select {
+        border-radius: 12px;
+        border: 1px solid var(--packages-border);
+        padding: 0.6rem 1rem;
+        background: var(--white);
+    }
+
+    .filter-buttons {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .filter-submit {
+        padding: 0.75rem 1.5rem;
+        border-radius: 999px;
+        border: none;
+        background: var(--packages-primary);
+        color: var(--white);
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .filter-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(44, 62, 80, 0.25);
+    }
+
+    .filter-reset {
+        background: transparent;
+        border: none;
+        color: var(--packages-primary);
+        font-weight: 600;
+        text-decoration: underline;
+        cursor: pointer;
+    }
+
+    .active-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        align-items: center;
+    }
+
+    .active-filters-label {
+        font-weight: 600;
+        color: var(--packages-secondary);
+    }
+
+    .filter-pill {
+        padding: 0.4rem 0.85rem;
+        border-radius: 999px;
+        background: var(--packages-light);
+        color: var(--packages-secondary);
+        font-size: 0.85rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+    }
+
+    .package-card-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        color: var(--packages-secondary);
+    }
+
+    .package-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.35rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        background: var(--packages-light);
+        color: var(--packages-secondary);
+    }
+
+    .package-chip i {
+        color: var(--packages-primary);
+    }
+
+    .package-chip.accent {
+        background: rgba(39, 174, 96, 0.15);
+        color: var(--packages-success);
+    }
+
+    .package-card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-top: auto;
+    }
+
+    .package-price {
+        text-align: left;
+        margin-top: 0;
+    }
+
+    .packages-header-actions {
+        margin-top: 2rem;
+    }
+
+    .packages-header-actions .packages-btn.primary {
+        background: white;
+        color: var(--packages-primary);
+        padding: 1rem 2rem;
+        font-size: 1.1rem;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .packages-header-actions .packages-btn.primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        background: var(--packages-light);
+    }
+
+    @media (max-width: 768px) {
+        .packages-header {
+            padding: 3rem 1.5rem;
+            margin: 1rem;
+        }
+
+        .packages-header h1 {
+            font-size: 2rem;
+        }
+
+        .packages-subtitle {
+            font-size: 1rem;
+        }
+
+        .packages-toolbar {
+            margin-top: 1rem;
+            padding: 1.5rem;
+        }
+
+        .packages-stats {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .filter-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .filter-actions {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1.25rem;
+        }
+
+        .filter-buttons {
+            width: 100%;
+            justify-content: space-between;
+        }
+    }
+
+    /* État vide */
+    .packages-empty {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .packages-empty i {
+        font-size: 4rem;
+        color: var(--packages-secondary);
+        margin-bottom: 1.5rem;
+    }
+
+    .packages-empty h2 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: var(--packages-dark);
+    }
+
+    .packages-empty p {
+        color: var(--packages-secondary);
+        margin-bottom: 2rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="packages-container">
+    <div class="packages-header">
+        <div class="packages-header-content">
+            <h1>{% trans "Nos Packages" %}</h1>
+            <p class="packages-subtitle">{% trans "Découvrez nos offres exceptionnelles" %}</p>
+            <div class="packages-stats">
+                <div class="stat-card">
+                    <span>{% trans "Packages disponibles" %}</span>
+                    <strong>{{ available_packages|default:0 }}</strong>
+                </div>
+                <div class="stat-card">
+                    <span>{% trans "Destinations desservies" %}</span>
+                    <strong>{{ destinations|length }}</strong>
+                </div>
+                <div class="stat-card">
+                    <span>{% trans "Promotions actives" %}</span>
+                    <strong>{{ promotion_count|default:0 }}</strong>
+                </div>
+                <div class="stat-card">
+                    <span>{% trans "Voyages signature" %}</span>
+                    <strong>{{ featured_count|default:0 }}</strong>
+                </div>
+            </div>
+        </div>
+        {% if user.is_staff %}
+        <div class="packages-actions">
+            <a href="{% url 'make_packages:package-create' %}" class="packages-btn primary">
+                <i class="fas fa-plus"></i> {% trans "Créer un nouveau package" %}
+            </a>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="packages-toolbar">
+        <form method="get" class="packages-filter-form">
+            <div class="filter-grid">
+                <div class="filter-field">
+                    <label for="search-query">{% trans "Recherche" %}</label>
+                    <div class="filter-input-icon">
+                        <i class="fas fa-search"></i>
+                        <input id="search-query" type="text" name="q" value="{{ current_filters.q|default:'' }}" placeholder="{% trans 'Titre, destination, ambiance...' %}">
+                    </div>
+                </div>
+                <div class="filter-field">
+                    <label for="destination-select">{% trans "Destination" %}</label>
+                    <select id="destination-select" name="destination">
+                        <option value="">{% trans "Toutes les destinations" %}</option>
+                        {% for destination in destinations %}
+                        <option value="{{ destination }}" {% if current_filters.destination == destination %}selected{% endif %}>{{ destination }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="filter-field">
+                    <label for="category-select">{% trans "Catégorie" %}</label>
+                    <select id="category-select" name="category">
+                        <option value="">{% trans "Toutes les catégories" %}</option>
+                        {% for category in categories %}
+                        <option value="{{ category.id }}" {% if current_filters.category == category.id|stringformat:"s" %}selected{% endif %}>
+                            {{ category.name }} ({{ category.package_count }})
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="filter-field">
+                    <label for="duration-select">{% trans "Durée" %}</label>
+                    <select id="duration-select" name="duration">
+                        <option value="">{% trans "Toutes les durées" %}</option>
+                        <option value="short" {% if current_filters.duration == 'short' %}selected{% endif %}>{% trans "4 - 5 jours" %}</option>
+                        <option value="medium" {% if current_filters.duration == 'medium' %}selected{% endif %}>{% trans "6 - 9 jours" %}</option>
+                        <option value="long" {% if current_filters.duration == 'long' %}selected{% endif %}>{% trans "10 jours et +" %}</option>
+                    </select>
+                </div>
+                <div class="filter-field">
+                    <label for="availability-select">{% trans "Disponibilité" %}</label>
+                    <select id="availability-select" name="availability">
+                        <option value="">{% trans "Tous les statuts" %}</option>
+                        <option value="available" {% if current_filters.availability == 'available' %}selected{% endif %}>{% trans "Disponible" %}</option>
+                        <option value="featured" {% if current_filters.availability == 'featured' %}selected{% endif %}>{% trans "Voyage signature" %}</option>
+                    </select>
+                </div>
+                <div class="filter-field">
+                    <label>{% trans "Promotions" %}</label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" name="promotion" value="1" {% if current_filters.promotion == '1' %}checked{% endif %}>
+                        <span>{% trans "Afficher uniquement les offres en promotion" %}</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="filter-actions">
+                <div class="sort-field">
+                    <label for="sort-select"><i class="fas fa-sort-amount-down"></i> {% trans "Trier par" %}</label>
+                    <select id="sort-select" name="sort">
+                        <option value="">{% trans "Recommandé" %}</option>
+                        <option value="price_asc" {% if current_sort == 'price_asc' %}selected{% endif %}>{% trans "Prix croissant" %}</option>
+                        <option value="price_desc" {% if current_sort == 'price_desc' %}selected{% endif %}>{% trans "Prix décroissant" %}</option>
+                        <option value="newest" {% if current_sort == 'newest' %}selected{% endif %}>{% trans "Plus récents" %}</option>
+                        <option value="ending" {% if current_sort == 'ending' %}selected{% endif %}>{% trans "Bientôt expirés" %}</option>
+                    </select>
+                </div>
+                <div class="filter-buttons">
+                    <button type="submit" class="filter-submit">
+                        <i class="fas fa-filter"></i> {% trans "Appliquer" %}
+                    </button>
+                    <a href="{% url 'make_packages:package-list' %}" class="filter-reset">{% trans "Réinitialiser" %}</a>
+                </div>
+            </div>
+
+            {% if has_active_filters %}
+            <div class="active-filters">
+                <span class="active-filters-label">{% trans "Filtres actifs" %} :</span>
+                {% for key, value in current_filters.items %}
+                    {% if key == 'q' %}
+                        <span class="filter-pill"><i class="fas fa-search"></i> {% trans "Recherche" %} : “{{ value }}”</span>
+                    {% elif key == 'destination' %}
+                        <span class="filter-pill"><i class="fas fa-map-marker-alt"></i> {{ value }}</span>
+                    {% elif key == 'category' %}
+                        {% for cat in categories %}
+                            {% if cat.id|stringformat:"s" == value %}
+                                <span class="filter-pill"><i class="fas fa-tag"></i> {{ cat.name }}</span>
+                            {% endif %}
+                        {% endfor %}
+                    {% elif key == 'duration' %}
+                        <span class="filter-pill"><i class="fas fa-clock"></i>
+                            {% if value == 'short' %}{% trans "4 - 5 jours" %}{% elif value == 'medium' %}{% trans "6 - 9 jours" %}{% elif value == 'long' %}{% trans "10 jours et +" %}{% endif %}
+                        </span>
+                    {% elif key == 'availability' %}
+                        <span class="filter-pill"><i class="fas fa-check-circle"></i>
+                            {% if value == 'available' %}{% trans "Disponible" %}{% elif value == 'featured' %}{% trans "Voyage signature" %}{% endif %}
+                        </span>
+                    {% elif key == 'promotion' and value == '1' %}
+                        <span class="filter-pill"><i class="fas fa-fire"></i> {% trans "Promotion" %}</span>
+                    {% endif %}
+                {% endfor %}
+            </div>
+            {% endif %}
+        </form>
+    </div>
+
+    <div class="packages-grid">
+        {% for package in packages %}
+        <div class="package-card">
+            <div class="package-card-image">
+                {% if package.image %}
+                <img src="{{ package.image.url }}" alt="{{ package.title }}">
+                {% endif %}
+                
+                <div class="package-card-badges">
+                    {% if package.available %}
+                        <span class="package-badge success">
+                            <i class="fas fa-check-circle"></i> {% trans "Disponible" %}
+                        </span>
+                    {% else %}
+                        <span class="package-badge danger">
+                            <i class="fas fa-times-circle"></i> {% trans "Non disponible" %}
+                        </span>
+                    {% endif %}
+                    
+                    {% if package.has_promotion %}
+                    <span class="promotion-badge">
+                        {% if package.promotion_text %}
+                            {{ package.promotion_text }}
+                        {% else %}
+                            -{{ package.discount_percentage }}%
+                        {% endif %}
+                    </span>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="package-card-content">
+                <div class="package-card-meta">
+                    {% if package.category %}
+                    <span class="package-chip accent"><i class="fas fa-tag"></i> {{ package.category.name }}</span>
+                    {% endif %}
+                    <span class="package-chip"><i class="fas fa-map-marker-alt"></i> {{ package.destination }}</span>
+                    <span class="package-chip"><i class="fas fa-calendar-week"></i> {{ package.validity_start|date:"d M" }} - {{ package.validity_end|date:"d M" }}</span>
+                </div>
+                <h2 class="package-card-title">{{ package.title }}</h2>
+                <p class="package-card-description">{{ package.description|truncatewords:30 }}</p>
+                
+                <div class="package-info">
+                    <div class="info-item">
+                        <i class="fas fa-calendar"></i>
+                        {% blocktrans with duration=package.duration %}{{ duration }} jours{% endblocktrans %}
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-users"></i>
+                        {% blocktrans with max=package.max_travelers %}Jusqu'à {{ max }} pers.{% endblocktrans %}
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-concierge-bell"></i>
+                        {% with services_count=package.services.all|length %}
+                            {% if services_count %}
+                                {% blocktrans with count=services_count %}{{ count }} services inclus{% endblocktrans %}
+                            {% else %}
+                                {% trans "Services personnalisables" %}
+                            {% endif %}
+                        {% endwith %}
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-star"></i>
+                        {% if package.featured %}
+                            {% trans "Voyage signature" %}
+                        {% elif package.available %}
+                            {% trans "Réservable dès maintenant" %}
+                        {% else %}
+                            {% trans "Bientôt disponible" %}
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="package-card-footer">
+                    <div class="package-price">
+                        {% if package.has_promotion %}
+                            <span class="original-price">{{ package.price|floatformat:0|intcomma }} {% trans "FCFA" %}</span>
+                            <span class="promotion-price">{{ package.promotion_price|floatformat:0|intcomma }} {% trans "FCFA" %}</span>
+                        {% else %}
+                            <span class="promotion-price">{{ package.price|floatformat:0|intcomma }} {% trans "FCFA" %}</span>
+                        {% endif %}
+                    </div>
+                    <a href="{% url 'make_packages:package-detail' package.slug %}" class="packages-btn primary">
+                        <i class="fas fa-info-circle"></i> {% trans "Voir les détails" %}
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="packages-empty">
+            <i class="fas fa-box-open"></i>
+            <h2>{% trans "Aucun package disponible" %}</h2>
+            <p>{% trans "Revenez plus tard pour découvrir nos nouvelles offres." %}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

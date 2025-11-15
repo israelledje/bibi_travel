@@ -1,0 +1,413 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Demandes de services en cours" %}{% endblock %}
+
+{% block extra_css %}
+<style>
+    .pending-requests-container {
+        max-width: 1400px;
+        margin: 2rem auto;
+        padding: 0 2rem;
+    }
+
+    /* En-tête avec gradient */
+    .requests-header {
+        background: linear-gradient(135deg, var(--secondary-color), #34495e);
+        padding: 2.5rem;
+        border-radius: 15px;
+        margin-bottom: 2rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+    }
+
+    .requests-title {
+        color: white;
+        font-size: 1.8rem;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .requests-title i {
+        font-size: 1.6rem;
+        opacity: 0.9;
+    }
+
+    /* Filtres stylisés */
+    .filters {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .form-select {
+        min-width: 200px;
+        padding: 0.75rem 1.5rem;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background-color: rgba(255, 255, 255, 0.1);
+        color: white;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .form-select:hover {
+        background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .form-select:focus {
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
+    }
+
+    .form-select option {
+        background-color: var(--secondary-color);
+        color: white;
+        padding: 10px;
+    }
+
+    /* Table des demandes */
+    .requests-table {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .requests-table table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .requests-table th {
+        background: var(--light-gray);
+        padding: 1.25rem 1.5rem;
+        text-align: left;
+        font-weight: 600;
+        color: var(--secondary-color);
+        border-bottom: 2px solid #e0e0e0;
+        white-space: nowrap;
+    }
+
+    .requests-table td {
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid #e0e0e0;
+        vertical-align: middle;
+    }
+
+    .requests-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .requests-table tr:hover {
+        background-color: rgba(0, 0, 0, 0.02);
+    }
+
+    /* Informations client */
+    .client-info {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .client-info span {
+        font-weight: 500;
+        color: var(--secondary-color);
+    }
+
+    .client-info small {
+        color: #666;
+        font-size: 0.85rem;
+    }
+
+    /* Badges de statut */
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .status-badge.pending {
+        background: rgba(241, 196, 15, 0.1);
+        color: #f1c40f;
+    }
+
+    .status-badge.processing {
+        background: rgba(52, 152, 219, 0.1);
+        color: #3498db;
+    }
+
+    /* Description tronquée */
+    .description-cell {
+        max-width: 300px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        color: #555;
+    }
+
+    /* Boutons d'action */
+    .action-buttons {
+        display: flex;
+        gap: 0.75rem;
+    }
+
+    .action-button {
+        padding: 0.6rem;
+        border-radius: 8px;
+        border: none;
+        background: none;
+        color: var(--secondary-color);
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .action-button:hover {
+        background-color: var(--light-gray);
+        transform: translateY(-2px);
+    }
+
+    .action-button i {
+        font-size: 1.1rem;
+    }
+
+    /* Message vide */
+    .empty-message {
+        text-align: center;
+        padding: 3rem;
+        color: #666;
+        font-size: 1.1rem;
+    }
+
+    .empty-message i {
+        font-size: 2rem;
+        color: #999;
+        margin-bottom: 1rem;
+        display: block;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1200px) {
+        .requests-header {
+            flex-direction: column;
+            align-items: stretch;
+            text-align: center;
+        }
+
+        .requests-title {
+            justify-content: center;
+        }
+
+        .filters {
+            justify-content: center;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .pending-requests-container {
+            padding: 1rem;
+        }
+
+        .requests-table {
+            overflow-x: auto;
+        }
+
+        .form-select {
+            width: 100%;
+        }
+
+        .description-cell {
+            max-width: 200px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="pending-requests-container">
+    <div class="requests-header">
+        <h1 class="requests-title">
+            <i class="fas fa-tasks"></i>
+            {% trans "Demandes de services en cours" %}
+        </h1>
+        
+        <div class="filters">
+            <select id="statusFilter" class="form-select">
+                <option value="">{% trans "Tous les statuts" %}</option>
+                {% for status_value, status_label in status_choices %}
+                <option value="{{ status_value }}" {% if status_value == current_status %}selected{% endif %}>
+                    {{ status_label }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <select id="serviceFilter" class="form-select">
+                <option value="">{% trans "Tous les services" %}</option>
+                {% for service in services %}
+                <option value="{{ service.id }}" {% if service.id|stringformat:"s" == current_service %}selected{% endif %}>
+                    {{ service.name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+
+    <div class="requests-table">
+        <table>
+            <thead>
+                <tr>
+                    <th>{% trans "Service" %}</th>
+                    <th>{% trans "Client" %}</th>
+                    <th>{% trans "Date" %}</th>
+                    <th>{% trans "Statut" %}</th>
+                    <th>{% trans "Description" %}</th>
+                    <th>{% trans "Actions" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for request in requests %}
+                <tr>
+                    <td>{{ request.service.name }}</td>
+                    <td>
+                        <div class="client-info">
+                            <span>{{ request.client.get_full_name|default:request.client.email }}</span>
+                            <small>{{ request.client.email }}</small>
+                        </div>
+                    </td>
+                    <td>{{ request.created_at|date:"d/m/Y H:i" }}</td>
+                    <td>
+                        <span class="status-badge {{ request.status }}">
+                            <i class="fas {% if request.status == 'pending' %}fa-clock{% else %}fa-cogs{% endif %}"></i>
+                            {{ request.get_status_display }}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="description-cell" title="{{ request.description }}">
+                            {{ request.description|truncatechars:100 }}
+                        </div>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <a href="{% url 'b_services:request_detail' request.pk %}" 
+                               class="action-button" 
+                               title="{% trans 'Voir les détails' %}">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                            <a href="{% url 'b_services:download_pdf' pk=request.pk %}" 
+                               class="btn btn-sm btn-outline-secondary">
+                                <i class="fas fa-file-pdf"></i>
+                            </a>
+                            {% if user.is_staff %}
+                                <div class="dropdown d-inline">
+                                    <button class="action-button" type="button" data-bs-toggle="dropdown">
+                                        <i class="fas fa-ellipsis-v"></i>
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        {% if request.status == 'pending' %}
+                                            <li>
+                                                <button class="dropdown-item update-status" 
+                                                        data-request-id="{{ request.pk }}"
+                                                        data-status="processing">
+                                                    <i class="fas fa-cogs me-2"></i>
+                                                    {% trans "Marquer en traitement" %}
+                                                </button>
+                                            </li>
+                                        {% endif %}
+                                        {% if request.status == 'processing' %}
+                                            <li>
+                                                <button class="dropdown-item update-status" 
+                                                        data-request-id="{{ request.pk }}"
+                                                        data-status="completed">
+                                                    <i class="fas fa-check me-2"></i>
+                                                    {% trans "Marquer comme terminé" %}
+                                                </button>
+                                            </li>
+                                        {% endif %}
+                                        <li>
+                                            <button class="dropdown-item update-status text-danger" 
+                                                    data-request-id="{{ request.pk }}"
+                                                    data-status="cancelled">
+                                                <i class="fas fa-times me-2"></i>
+                                                {% trans "Annuler la demande" %}
+                                            </button>
+                                        </li>
+                                    </ul>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6">
+                        <div class="empty-message">
+                            <i class="fas fa-inbox"></i>
+                            {% trans "Aucune demande en cours pour le moment." %}
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const statusFilter = document.getElementById('statusFilter');
+    const serviceFilter = document.getElementById('serviceFilter');
+
+    function applyFilters() {
+        const status = statusFilter.value;
+        const service = serviceFilter.value;
+        window.location.href = `?status=${status}&service=${service}`;
+    }
+
+    statusFilter.addEventListener('change', applyFilters);
+    serviceFilter.addEventListener('change', applyFilters);
+
+    // Gestion des mises à jour de statut
+    document.querySelectorAll('.update-status').forEach(button => {
+        button.addEventListener('click', function() {
+            const requestId = this.dataset.requestId;
+            const newStatus = this.dataset.status;
+            
+            if (confirm("{% trans 'Êtes-vous sûr de vouloir modifier le statut de cette demande ?' %}")) {
+                const formData = new FormData();
+                formData.append('status', newStatus);
+
+                fetch(`/fr/services/request/${requestId}/status/`, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                    },
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        location.reload();
+                    } else {
+                        alert("{% trans 'Une erreur est survenue lors de la mise à jour du statut.' %}");
+                    }
+                });
+            }
+        });
+    });
+});
+</script>
+{% endblock %} 

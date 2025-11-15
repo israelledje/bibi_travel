@@ -1,0 +1,77 @@
+[
+    {
+        "model": "make_packages.travelpackage",
+        "pk": 1,
+        "fields": {
+            "title": "Dubai Nouvel An Luxe",
+            "slug": "dubai-nouvel-an-luxe",
+            "description": "Célébrez le Nouvel An à Dubai dans un cadre luxueux. Profitez d'une vue imprenable sur le feu d'artifice du Burj Khalifa depuis votre suite 5 étoiles. Package incluant le réveillon du Nouvel An dans un restaurant gastronomique avec vue panoramique.",
+            "price": "3999.00",
+            "image": "packages/dubai-new-year.jpg",
+            "available": true,
+            "validity_start": "2023-12-28",
+            "validity_end": "2024-01-04",
+            "services": [1, 2, 3, 4, 5, 6, 7],
+            "created_at": "2023-10-01T10:00:00Z",
+            "updated_at": "2023-10-01T10:00:00Z",
+            "has_promotion": true,
+            "promotion_price": "3599.00",
+            "promotion_text": "Early Bird -10%",
+            "destination": "Dubai",
+            "duration": 8,
+            "max_travelers": 12,
+            "featured": true,
+            "category": 1
+        }
+    },
+    {
+        "model": "make_packages.travelpackage",
+        "pk": 2,
+        "fields": {
+            "title": "Dubai Shopping Festival",
+            "slug": "dubai-shopping-festival",
+            "description": "Profitez du célèbre Dubai Shopping Festival pendant les fêtes. Séjournez dans un hôtel 4 étoiles au cœur de la ville, proche des centres commerciaux. Package incluant des transferts vers les principaux malls et une carte de réduction shopping.",
+            "price": "2499.00",
+            "image": "packages/dubai-shopping.jpg",
+            "available": true,
+            "validity_start": "2023-12-15",
+            "validity_end": "2024-01-15",
+            "services": [1, 2, 4, 6, 7],
+            "created_at": "2023-10-01T11:00:00Z",
+            "updated_at": "2023-10-01T11:00:00Z",
+            "has_promotion": false,
+            "promotion_price": null,
+            "promotion_text": "",
+            "destination": "Dubai",
+            "duration": 7,
+            "max_travelers": 15,
+            "featured": false,
+            "category": 3
+        }
+    },
+    {
+        "model": "make_packages.travelpackage",
+        "pk": 3,
+        "fields": {
+            "title": "Dubai Aventure & Désert",
+            "slug": "dubai-aventure-desert",
+            "description": "Vivez des fêtes de fin d'année inoubliables dans le désert de Dubai. Combinez le luxe urbain avec l'aventure du désert. Au programme : safari en 4x4, nuit sous les étoiles dans un camp de luxe, et soirée traditionnelle du Nouvel An dans le désert.",
+            "price": "2999.00",
+            "image": "packages/dubai-desert.jpg",
+            "available": true,
+            "validity_start": "2023-12-20",
+            "validity_end": "2024-01-10",
+            "services": [1, 2, 3, 4, 5],
+            "created_at": "2023-10-01T12:00:00Z",
+            "updated_at": "2023-10-01T12:00:00Z",
+            "has_promotion": true,
+            "promotion_price": "2699.00",
+            "promotion_text": "Offre spéciale -10%",
+            "destination": "Dubai",
+            "duration": 10,
+            "max_travelers": 8,
+            "featured": true,
+            "category": 2
+        }
+    }
+]

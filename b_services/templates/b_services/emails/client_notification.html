@@ -1,0 +1,37 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .footer { text-align: center; margin-top: 30px; font-size: 12px; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>{% trans "Confirmation de votre demande" %}</h2>
+        </div>
+
+        <p>{% trans "Bonjour" %} {{ service_request.client.get_full_name|default:service_request.client.email }},</p>
+
+        <p>{% trans "Nous avons bien reçu votre demande pour le service suivant :" %}</p>
+
+        <ul>
+            <li>{% trans "Service" %}: {{ service_request.service.name }}</li>
+            <li>{% trans "Statut" %}: {{ status }}</li>
+            <li>{% trans "Date de la demande" %}: {{ service_request.created_at|date:"d/m/Y H:i" }}</li>
+        </ul>
+
+        <p>{% trans "Notre équipe va traiter votre demande dans les plus brefs délais." %}</p>
+
+        <p>{% trans "Cordialement," %}<br>{% trans "L'équipe BibiTravels" %}</p>
+
+        <div class="footer">
+            <p>© {% now "Y" %} BibiTravels - {% trans "Tous droits réservés" %}</p>
+        </div>
+    </div>
+</body>
+</html> 

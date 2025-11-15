@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/make_packages.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="packages-container">
+    <div class="packages-header">
+        <h1>Gestion des Services</h1>
+        <a href="{% url 'make_packages:service-create' %}" class="packages-btn packages-btn-primary">
+            <i class="fas fa-plus"></i> Nouveau Service
+        </a>
+    </div>
+
+    <div class="services-grid">
+        {% for service in services %}
+        <div class="service-card">
+            <div class="service-card-header">
+                <h3>{{ service.name }}</h3>
+                <div class="service-actions">
+                    <a href="{% url 'make_packages:service-update' service.pk %}" class="packages-btn packages-btn-icon" title="Modifier">
+                        <i class="fas fa-edit"></i>
+                    </a>
+                    <a href="{% url 'make_packages:service-delete' service.pk %}" class="packages-btn packages-btn-icon packages-btn-danger" title="Supprimer">
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="service-card-body">
+                <p>{{ service.description|default:"Aucune description" }}</p>
+            </div>
+        </div>
+        {% empty %}
+        <div class="packages-empty">
+            <i class="fas fa-box-open"></i>
+            <p>Aucun service disponible</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% if is_paginated %}
+    <div class="packages-pagination">
+        {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}" class="packages-btn">
+            <i class="fas fa-chevron-left"></i> Précédent
+        </a>
+        {% endif %}
+
+        <span class="packages-page-info">
+            Page {{ page_obj.number }} sur {{ page_obj.paginator.num_pages }}
+        </span>
+
+        {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}" class="packages-btn">
+            Suivant <i class="fas fa-chevron-right"></i>
+        </a>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

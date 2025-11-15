@@ -1,0 +1,359 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% load static %}
+
+{% block title %}{% trans "Nos Services" %}{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Hero Section */
+    .hero-section {
+        background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+        color: white;
+        padding: 6rem 0;
+        margin-bottom: 4rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: 1;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .hero-title {
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-description {
+        font-size: 1.2rem;
+        line-height: 1.8;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+    }
+
+    /* Services Container */
+    .services-container {
+        padding: 2rem 0 6rem;
+        background: #f8f9fa;
+    }
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        padding: 0 1rem;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    /* Service Card */
+    .service-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+    }
+
+    .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    }
+
+    .service-image-container {
+        position: relative;
+        height: 180px;
+        overflow: hidden;
+    }
+
+    .service-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .service-card:hover .service-image {
+        transform: scale(1.1);
+    }
+
+    .service-badge {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: rgba(52, 152, 219, 0.9);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        z-index: 2;
+    }
+
+    .service-content {
+        padding: 1.5rem;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        background: linear-gradient(to bottom, #ffffff 0%, #f8f9fa 100%);
+    }
+
+    .service-title {
+        font-size: 1.4rem;
+        color: #2c3e50;
+        margin-bottom: 0.75rem;
+        font-weight: 600;
+        position: relative;
+        padding-bottom: 0.75rem;
+    }
+
+    .service-title::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 50px;
+        height: 3px;
+        background: linear-gradient(to right, #3498db, #2980b9);
+        border-radius: 2px;
+    }
+
+    .service-description {
+        color: #666;
+        margin-bottom: 1rem;
+        line-height: 1.6;
+        flex-grow: 1;
+        font-size: 0.95rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .service-details {
+        background: #f8f9fa;
+        padding: 1rem;
+        border-radius: 10px;
+        margin-bottom: 1rem;
+        border: 1px solid #e9ecef;
+    }
+
+    .service-detail-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 0.5rem;
+        color: #555;
+        font-size: 0.9rem;
+    }
+
+    .service-detail-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .service-detail-item i {
+        width: 30px;
+        color: #3498db;
+        margin-right: 12px;
+        font-size: 1.2rem;
+    }
+
+    .service-price {
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 1rem;
+        padding: 0.75rem 1rem;
+        background: linear-gradient(135deg, #e8f4fc 0%, #d4e9f7 100%);
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        font-size: 0.95rem;
+    }
+
+    .service-price i {
+        color: #3498db;
+        margin-right: 10px;
+        font-size: 1.2rem;
+    }
+
+    .request-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.9rem 1.5rem;
+        background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        color: white;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        width: 100%;
+        font-size: 0.95rem;
+    }
+
+    .request-button:hover {
+        background: linear-gradient(135deg, #2980b9 0%, #2573a7 100%);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+    }
+
+    .request-button i {
+        margin-right: 10px;
+        font-size: 1.2rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1200px) {
+        .services-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .hero-title {
+            font-size: 2.5rem;
+        }
+
+        .services-grid {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .service-card {
+            margin: 0 1rem;
+        }
+    }
+
+    /* Animation des cartes */
+    .service-card {
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeInUp 0.6s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .service-card:nth-child(1) { animation-delay: 0.1s; }
+    .service-card:nth-child(2) { animation-delay: 0.3s; }
+    .service-card:nth-child(3) { animation-delay: 0.5s; }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-content">
+        <h1 class="hero-title">{% trans "Nos Services" %}</h1>
+        <p class="hero-description">{% trans "Découvrez notre gamme complète de services pour faciliter vos voyages et démarches. Des solutions sur mesure pour répondre à tous vos besoins." %}</p>
+    </div>
+</section>
+
+<div class="services-container">
+    <div class="container">
+        {% if user.is_staff %}
+        <div style="text-align: right; margin-bottom: 2rem; padding: 0 1rem;">
+            <a href="{% url 'b_services:service_create' %}" class="request-button" style="display: inline-flex; width: auto; padding: 0.75rem 1.5rem; margin-right: 1rem;">
+                <i class="fas fa-plus"></i>
+                {% trans "Créer un service" %}
+            </a>
+        </div>
+        {% endif %}
+        <div class="services-grid">
+            {% for service in services %}
+            <div class="service-card">
+                <div class="service-image-container">
+                    {% if user.is_staff %}
+                        <div class="service-admin-actions" style="position: absolute; top: 1rem; left: 1rem; z-index: 3; display: flex; gap: 0.5rem;">
+                            <a href="{% url 'b_services:service_update' service.pk %}" style="background: rgba(52, 152, 219, 0.9); color: white; padding: 0.5rem 0.75rem; border-radius: 50px; text-decoration: none; font-size: 0.85rem;" title="{% trans 'Modifier' %}">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                        </div>
+                    {% endif %}
+                    {% if service.is_active %}
+                        <div class="service-badge">
+                            <i class="fas fa-check-circle"></i>
+                            {% trans "Disponible" %}
+                        </div>
+                    {% endif %}
+                    {% if service.image %}
+                        <img src="{{ service.image.url }}" alt="{{ service.name }}" class="service-image">
+                    {% else %}
+                        <img src="{% static 'images/service-default.jpg' %}" alt="{{ service.name }}" class="service-image">
+                    {% endif %}
+                </div>
+                
+                <div class="service-content">
+                    <h2 class="service-title">{{ service.name }}</h2>
+                    <p class="service-description">{{ service.description }}</p>
+                    
+                    <div class="service-details">
+                        {% if service.processing_time %}
+                        <div class="service-detail-item">
+                            <i class="fas fa-clock"></i>
+                            <span>{{ service.processing_time }}</span>
+                        </div>
+                        {% endif %}
+                        
+                        {% if service.requirements %}
+                        <div class="service-detail-item">
+                            <i class="fas fa-list-check"></i>
+                            <span>{{ service.requirements }}</span>
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    {% if service.price_range %}
+                    <div class="service-price">
+                        <i class="fas fa-tag"></i>
+                        {{ service.price_range }}
+                    </div>
+                    {% endif %}
+                    
+                    <a href="{% url 'b_services:request_create' service_id=service.id %}" 
+                       class="request-button">
+                        <i class="fas fa-paper-plane"></i>
+                        {% trans "Faire une demande" %}
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i>
+                    {% trans "Aucun service disponible pour le moment." %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %} 

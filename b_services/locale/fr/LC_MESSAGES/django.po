@@ -1,0 +1,33 @@
+# Ajouter ces traductions
+msgid "Tableau de bord des services"
+msgstr "Tableau de bord des services"
+
+msgid "Total des demandes"
+msgstr "Total des demandes"
+
+msgid "Demandes en attente"
+msgstr "Demandes en attente"
+
+msgid "Demandes terminées"
+msgstr "Demandes terminées"
+
+msgid "Demandes par service"
+msgstr "Demandes par service"
+
+msgid "Temps moyen de traitement"
+msgstr "Temps moyen de traitement"
+
+msgid "Statistiques détaillées par service"
+msgstr "Statistiques détaillées par service"
+
+msgid "Service"
+msgstr "Service"
+
+msgid "Nombre de demandes"
+msgstr "Nombre de demandes"
+
+msgid "Taux de satisfaction"
+msgstr "Taux de satisfaction"
+
+msgid "Temps moyen (jours)"
+msgstr "Temps moyen (jours)" 

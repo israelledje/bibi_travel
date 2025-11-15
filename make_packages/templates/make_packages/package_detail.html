@@ -1,0 +1,484 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+{% load i18n %}
+
+{% block extra_css %}
+<style>
+    :root {
+        --primary-color: #3498db;
+        --secondary-color: #2c3e50;
+        --success-color: #2ecc71;
+        --warning-color: #f39c12;
+        --danger-color: #e74c3c;
+        --light-color: #ecf0f1;
+        --dark-color: #34495e;
+        --white: #ffffff;
+        --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .package-container {
+        max-width: 1200px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+    }
+
+    .package-header {
+        position: relative;
+        border-radius: 15px;
+        overflow: hidden;
+        margin-bottom: 2rem;
+    }
+
+    .package-header-image {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+    }
+
+    .package-header-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.7));
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 2rem;
+    }
+
+    .package-title {
+        color: var(--white);
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .package-status {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .status-badge {
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    .status-badge.success { background-color: var(--success-color); color: var(--white); }
+    .status-badge.warning { background-color: var(--warning-color); color: var(--white); }
+    .status-badge.danger { background-color: var(--danger-color); color: var(--white); }
+
+    .package-content {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 2rem;
+    }
+
+    .package-main {
+        background-color: var(--white);
+        border-radius: 15px;
+        box-shadow: var(--shadow);
+        padding: 2rem;
+    }
+
+    .package-description {
+        margin-bottom: 2rem;
+        line-height: 1.6;
+    }
+
+    .package-info-section {
+        margin-bottom: 2rem;
+    }
+
+    .package-info-section h2 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: var(--secondary-color);
+    }
+
+    .validity-dates {
+        display: flex;
+        justify-content: space-between;
+        background-color: var(--light-color);
+        padding: 1rem;
+        border-radius: 10px;
+    }
+
+    .date-block {
+        text-align: center;
+    }
+
+    .date-label {
+        font-size: 0.9rem;
+        color: var(--secondary-color);
+    }
+
+    .date-value {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--primary-color);
+    }
+
+    .services-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+
+    .service-card {
+        background-color: var(--light-color);
+        border-radius: 10px;
+        padding: 1rem;
+        transition: transform 0.3s ease;
+    }
+
+    .service-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .service-card-header {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .service-card-header i {
+        color: var(--primary-color);
+    }
+
+    .service-description {
+        font-size: 0.9rem;
+        color: var(--secondary-color);
+    }
+
+    .package-sidebar {
+        position: sticky;
+        top: 2rem;
+    }
+
+    .booking-card {
+        background-color: var(--white);
+        border-radius: 15px;
+        box-shadow: var(--shadow);
+        padding: 2rem;
+    }
+
+    .booking-price-tag {
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .price-amount {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--primary-color);
+    }
+
+    .price-currency {
+        font-size: 1rem;
+        color: var(--secondary-color);
+    }
+
+    .price-period {
+        display: block;
+        font-size: 0.9rem;
+        color: var(--secondary-color);
+    }
+
+    .booking-features {
+        margin-bottom: 1.5rem;
+    }
+
+    .feature-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .feature-item i {
+        color: var(--primary-color);
+    }
+
+    .booking-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .booking-btn {
+        padding: 1rem;
+        border-radius: 10px;
+        font-weight: 600;
+        text-align: center;
+        transition: all 0.3s ease;
+    }
+
+    .booking-btn.primary {
+        background-color: var(--primary-color);
+        color: var(--white);
+    }
+
+    .booking-btn.secondary {
+        background-color: var(--light-color);
+        color: var(--secondary-color);
+    }
+
+    .booking-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 768px) {
+        .package-content {
+            grid-template-columns: 1fr;
+        }
+
+        .package-sidebar {
+            position: static;
+        }
+    }
+
+    /* Styles pour les messages */
+    .messages-container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 1rem auto;
+        padding: 0 1rem;
+    }
+
+    .message {
+        padding: 1rem;
+        margin-bottom: 1rem;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .message i {
+        font-size: 1.2rem;
+    }
+
+    .message.success {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+
+    .message.error {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+
+    .message.warning {
+        background-color: #fff3cd;
+        color: #856404;
+        border: 1px solid #ffeeba;
+    }
+
+    .message.info {
+        background-color: #cce5ff;
+        color: #004085;
+        border: 1px solid #b8daff;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Messages -->
+{% if messages %}
+<div class="messages-container">
+    {% for message in messages %}
+    <div class="message {{ message.tags }}">
+        {% if message.tags == 'success' %}
+            <i class="fas fa-check-circle"></i>
+        {% elif message.tags == 'error' %}
+            <i class="fas fa-exclamation-circle"></i>
+        {% elif message.tags == 'warning' %}
+            <i class="fas fa-exclamation-triangle"></i>
+        {% else %}
+            <i class="fas fa-info-circle"></i>
+        {% endif %}
+        {{ message }}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="package-container">
+    <div class="package-header">
+        {% if object.image %}
+            <img src="{{ object.image.url }}" alt="{{ object.title }}" class="package-header-image">
+        {% endif %}
+        <div class="package-header-overlay">
+            <h1 class="package-title">{{ object.title }}</h1>
+            <div class="package-status">
+                {% if object.available %}
+                    <span class="status-badge success">
+                        <i class="fas fa-check-circle"></i> Réservation ouverte
+                    </span>
+                {% else %}
+                    <span class="status-badge danger">
+                        <i class="fas fa-times-circle"></i> Non disponible
+                    </span>
+                {% endif %}
+            </div>
+            {% if user.is_staff %}
+                <div class="package-actions">
+                    <a href="{% url 'make_packages:package-update' object.pk %}" class="booking-btn warning">
+                        <i class="fas fa-edit"></i> Modifier
+                    </a>
+                    <a href="{% url 'make_packages:package-delete' object.pk %}" class="booking-btn danger">
+                        <i class="fas fa-trash"></i> Supprimer
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="package-content">
+        <div class="package-main">
+            <div class="package-info-section">
+                <h2>Description</h2>
+                <div class="package-description">
+                    {{ object.description|linebreaks }}
+                </div>
+            </div>
+
+            <div class="package-info-section">
+                <h2>Période de validité</h2>
+                <div class="validity-dates">
+                    <div class="date-block">
+                        <span class="date-label">Début</span>
+                        <span class="date-value">{{ object.validity_start|date:"d F Y" }}</span>
+                    </div>
+                    <div class="date-block">
+                        <span class="date-label">Fin</span>
+                        <span class="date-value">{{ object.validity_end|date:"d F Y" }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="package-info-section">
+                <h2>Services inclus</h2>
+                <div class="services-list">
+                    {% for service in object.services.all %}
+                        <div class="service-card">
+                            <div class="service-card-header">
+                                <i class="fas fa-check-circle"></i>
+                                <h3>{{ service.name }}</h3>
+                            </div>
+                            {% if service.description %}
+                                <p class="service-description">{{ service.description }}</p>
+                            {% endif %}
+                        </div>
+                    {% empty %}
+                        <div class="empty-services">
+                            <i class="fas fa-info-circle"></i>
+                            <p>Aucun service spécifié pour ce package</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="package-info-section">
+                <h2>Informations sur le package</h2>
+                <p><strong>Promotion :</strong> {% if object.has_promotion %}{{ object.promotion_text|default:"" }} {% if object.promotion_price %}({{ object.promotion_price|floatformat:0|intcomma }} FCFA){% endif %}{% else %}Aucune promotion{% endif %}</p>
+                <p><strong>Durée :</strong> {{ object.duration }} jours</p>
+                <p><strong>Nombre maximum de voyageurs :</strong> {{ object.max_travelers }}</p>
+            </div>
+        </div>
+
+        <div class="package-sidebar">
+            <div class="booking-card">
+                <div class="booking-price-tag">
+                    {% if package.has_promotion %}
+                        <div class="original-price-tag">
+                            <span class="original-amount">{{ object.price|floatformat:0|intcomma }} FCFA</span>
+                        </div>
+                        <div class="promotion-price-tag">
+                            <span class="price-amount">{{ object.promotion_price|floatformat:0|intcomma }}</span>
+                            <span class="price-currency">FCFA</span>
+                            <span class="price-reduction">-{{ object.discount_percentage }}%</span>
+                        </div>
+                    {% else %}
+                        <div class="price-tag">
+                            <span class="price-amount">{{ object.price|floatformat:0|intcomma }}</span>
+                            <span class="price-currency">FCFA</span>
+                        </div>
+                    {% endif %}
+                    <span class="price-period">par personne</span>
+                </div>
+
+                {% if object.is_bookable %}
+                    <div class="booking-features">
+                        <div class="feature-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Disponible du {{ object.validity_start|date:"d/m/Y" }}</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Confirmation instantanée</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Paiement 100% sécurisé</span>
+                        </div>
+                    </div>
+
+                    <div class="booking-actions">
+                        {% if user.is_authenticated %}
+                            <a href="{% url 'make_packages:package-booking' object.slug %}" class="booking-btn primary">
+                                <i class="fas fa-shopping-cart"></i> Réserver maintenant
+                            </a>
+                        {% else %}
+                            <a href="{% url 'users:login' %}?next={% url 'make_packages:package-booking' object.slug %}" class="booking-btn primary">
+                                <i class="fas fa-sign-in-alt"></i> Connectez-vous pour réserver
+                            </a>
+                        {% endif %}
+                        <button class="booking-btn secondary">
+                            <i class="fas fa-envelope"></i> Nous contacter
+                        </button>
+                    </div>
+                {% else %}
+                    <div class="booking-unavailable">
+                        <div class="unavailable-message danger">
+                            <i class="fas fa-times-circle"></i>
+                            <p>Ce package n'est pas disponible à la réservation pour le moment.</p>
+                        </div>
+                        <button class="booking-btn secondary full-width">
+                            <i class="fas fa-envelope"></i> Contactez-nous pour plus d'informations
+                        </button>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Script pour faire disparaître les messages après un délai -->
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Faire disparaître les messages après 5 secondes
+        setTimeout(function() {
+            const messages = document.querySelectorAll('.message');
+            messages.forEach(function(message) {
+                message.style.transition = 'opacity 0.5s ease';
+                message.style.opacity = '0';
+                setTimeout(function() {
+                    message.remove();
+                }, 500);
+            });
+        }, 5000);
+    });
+</script>
+{% endblock %}
+{% endblock %}

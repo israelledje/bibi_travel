@@ -1,0 +1,895 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% load static %}
+
+{% block title %}{% trans "Tableau de bord - Analytics" %}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.css">
+<style>
+    .dashboard-layout {
+        display: flex;
+        min-height: calc(100vh - 80px);
+        background: #f5f7fa;
+    }
+
+    .admin-sidebar {
+        width: 280px;
+        background: white;
+        box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+        padding: 2rem 0;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+    }
+
+    .sidebar-header {
+        padding: 0 1.5rem 1.5rem;
+        border-bottom: 2px solid #f0f0f0;
+    }
+
+    .sidebar-header h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .sidebar-menu {
+        padding: 1rem 0;
+    }
+
+    .sidebar-menu-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .sidebar-menu-title {
+        padding: 0.5rem 1.5rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: #999;
+        letter-spacing: 0.5px;
+    }
+
+    .sidebar-menu-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 1.5rem;
+        color: #555;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border-left: 3px solid transparent;
+    }
+
+    .sidebar-menu-item:hover {
+        background: #f8f9fa;
+        color: #1976D2;
+        border-left-color: #1976D2;
+    }
+
+    .sidebar-menu-item.active {
+        background: #e3f2fd;
+        color: #1976D2;
+        font-weight: 600;
+        border-left-color: #1976D2;
+    }
+
+    .sidebar-menu-item i {
+        width: 20px;
+        text-align: center;
+    }
+
+    .dashboard-container {
+        flex: 1;
+        padding: 2rem;
+        max-width: calc(1600px - 280px);
+        margin: 0 auto;
+        width: 100%;
+    }
+
+    @media (max-width: 1024px) {
+        .admin-sidebar {
+            position: fixed;
+            left: -280px;
+            z-index: 1000;
+            transition: left 0.3s ease;
+        }
+
+        .admin-sidebar.open {
+            left: 0;
+        }
+
+        .dashboard-container {
+            max-width: 100%;
+        }
+    }
+
+    .dashboard-header {
+        margin-bottom: 2rem;
+    }
+
+    .dashboard-header h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 0.5rem;
+    }
+
+    .dashboard-header p {
+        color: #666;
+        font-size: 0.95rem;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .stat-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        flex-shrink: 0;
+    }
+
+    .stat-icon.visitors { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+    .stat-icon.views { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; }
+    .stat-icon.online { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; }
+    .stat-icon.requests { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; }
+    .stat-icon.pending { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; }
+    .stat-icon.processing { background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); color: white; }
+    .stat-icon.completed { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333; }
+
+    .stat-info {
+        flex: 1;
+    }
+
+    .stat-info h3 {
+        font-size: 2rem;
+        margin: 0;
+        font-weight: 700;
+        color: #2c3e50;
+    }
+
+    .stat-info p {
+        margin: 0.25rem 0 0 0;
+        color: #666;
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    .stat-trend {
+        font-size: 0.75rem;
+        color: #28a745;
+        margin-top: 0.25rem;
+    }
+
+    .dashboard-section {
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid #f0f0f0;
+    }
+
+    .section-title {
+        font-size: 1.3rem;
+        font-weight: 600;
+        margin: 0;
+        color: #2c3e50;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .section-title i {
+        color: #1976D2;
+    }
+
+    .two-columns {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: 2rem;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+    }
+
+    th, td {
+        padding: 1rem;
+        text-align: left;
+        border-bottom: 1px solid #eee;
+    }
+
+    th {
+        background: #f8f9fa;
+        font-weight: 600;
+        color: #2c3e50;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    tr:hover {
+        background: #f8f9fa;
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    .badge-country {
+        background: #e3f2fd;
+        color: #1976d2;
+    }
+
+    .badge-device {
+        background: #f3e5f5;
+        color: #7b1fa2;
+    }
+
+    .badge-browser {
+        background: #e8f5e9;
+        color: #388e3c;
+    }
+
+    .badge-os {
+        background: #fff3e0;
+        color: #f57c00;
+    }
+
+    .visitor-info {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .visitor-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    .visitor-details {
+        flex: 1;
+    }
+
+    .visitor-name {
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 0.25rem;
+    }
+
+    .visitor-meta {
+        font-size: 0.8rem;
+        color: #999;
+    }
+
+    .chart-container {
+        position: relative;
+        height: 300px;
+        margin-top: 1rem;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 3rem;
+        color: #999;
+    }
+
+    .empty-state i {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        opacity: 0.3;
+    }
+
+    .refresh-btn {
+        background: #1976D2;
+        color: white;
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.85rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: background 0.3s ease;
+    }
+
+    .refresh-btn:hover {
+        background: #1565C0;
+    }
+
+    @media (max-width: 768px) {
+        .dashboard-container {
+            padding: 1rem;
+        }
+
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .two-columns {
+            grid-template-columns: 1fr;
+        }
+
+        table {
+            font-size: 0.8rem;
+        }
+
+        th, td {
+            padding: 0.75rem 0.5rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+    <!-- Sidebar Admin -->
+    <aside class="admin-sidebar">
+        <div class="sidebar-header">
+            <h3>
+                <i class="fas fa-user-shield"></i>
+                {% trans "Administration" %}
+            </h3>
+        </div>
+        <nav class="sidebar-menu">
+            <div class="sidebar-menu-group">
+                <div class="sidebar-menu-title">{% trans "Tableau de bord" %}</div>
+                <a href="{% url 'b_services:dashboard' %}" class="sidebar-menu-item active">
+                    <i class="fas fa-chart-line"></i>
+                    {% trans "Analytics" %}
+                </a>
+            </div>
+            
+            <div class="sidebar-menu-group">
+                <div class="sidebar-menu-title">{% trans "Packages" %}</div>
+                <a href="/admin/make_packages/travelpackage/" class="sidebar-menu-item">
+                    <i class="fas fa-suitcase"></i>
+                    {% trans "Tous les packages" %}
+                </a>
+                <a href="/admin/make_packages/travelpackage/add/" class="sidebar-menu-item">
+                    <i class="fas fa-plus-circle"></i>
+                    {% trans "Ajouter un package" %}
+                </a>
+                <a href="/admin/make_packages/packagebooking/" class="sidebar-menu-item">
+                    <i class="fas fa-ticket-alt"></i>
+                    {% trans "Réservations" %}
+                </a>
+            </div>
+
+            <div class="sidebar-menu-group">
+                <div class="sidebar-menu-title">{% trans "Services" %}</div>
+                <a href="{% url 'b_services:service_list' %}" class="sidebar-menu-item">
+                    <i class="fas fa-concierge-bell"></i>
+                    {% trans "Tous les services" %}
+                </a>
+                <a href="{% url 'b_services:service_create' %}" class="sidebar-menu-item">
+                    <i class="fas fa-plus-circle"></i>
+                    {% trans "Ajouter un service" %}
+                </a>
+                <a href="{% url 'b_services:pending_requests' %}" class="sidebar-menu-item">
+                    <i class="fas fa-clipboard-list"></i>
+                    {% trans "Demandes de services" %}
+                </a>
+            </div>
+
+            <div class="sidebar-menu-group">
+                <div class="sidebar-menu-title">{% trans "Utilisateurs" %}</div>
+                <a href="/admin/users/customuser/" class="sidebar-menu-item">
+                    <i class="fas fa-users"></i>
+                    {% trans "Tous les utilisateurs" %}
+                </a>
+                <a href="/admin/users/customuser/add/" class="sidebar-menu-item">
+                    <i class="fas fa-user-plus"></i>
+                    {% trans "Ajouter un utilisateur" %}
+                </a>
+            </div>
+
+            <div class="sidebar-menu-group">
+                <div class="sidebar-menu-title">{% trans "Système" %}</div>
+                <a href="/admin/" class="sidebar-menu-item">
+                    <i class="fas fa-cog"></i>
+                    {% trans "Administration Django" %}
+                </a>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Contenu principal -->
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1><i class="fas fa-chart-line"></i> {% trans "Tableau de bord Analytics" %}</h1>
+            <p>{% trans "Statistiques en temps réel de votre site web" %}</p>
+        </div>
+
+    <!-- Statistiques principales -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon visitors">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ total_visitors|default:0 }}</h3>
+                <p>{% trans "Visiteurs totaux" %}</p>
+                <div class="stat-trend">
+                    <i class="fas fa-calendar-day"></i> {{ unique_visitors_today|default:0 }} {% trans "aujourd'hui" %}
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon online">
+                <i class="fas fa-circle"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ visitors_online|default:0 }}</h3>
+                <p>{% trans "Visiteurs en ligne" %}</p>
+                <div class="stat-trend">
+                    <i class="fas fa-clock"></i> {% trans "Dernières 5 min" %}
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon views">
+                <i class="fas fa-eye"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ total_page_views|default:0 }}</h3>
+                <p>{% trans "Pages vues" %}</p>
+                <div class="stat-trend">
+                    <i class="fas fa-calendar-day"></i> {{ page_views_today|default:0 }} {% trans "aujourd'hui" %}
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon requests">
+                <i class="fas fa-clipboard-list"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ total_requests|default:0 }}</h3>
+                <p>{% trans "Demandes de services" %}</p>
+                <div class="stat-trend">
+                    <i class="fas fa-hourglass-half"></i> {{ pending_requests|default:0 }} {% trans "en attente" %}
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon processing">
+                <i class="fas fa-cogs"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ processing_requests|default:0 }}</h3>
+                <p>{% trans "En traitement" %}</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon completed">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ completed_requests|default:0 }}</h3>
+                <p>{% trans "Terminées" %}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Graphiques et statistiques détaillées -->
+    <div class="two-columns">
+        <!-- Statistiques des visiteurs -->
+        <div class="dashboard-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-globe"></i>
+                    {% trans "Répartition géographique" %}
+                </h2>
+            </div>
+            {% if visitors_by_country %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>{% trans "Pays" %}</th>
+                            <th>{% trans "Visiteurs" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in visitors_by_country %}
+                        <tr>
+                            <td>
+                                <span class="badge badge-country">
+                                    <i class="fas fa-map-marker-alt"></i> {{ item.country|default:"Inconnu" }}
+                                </span>
+                            </td>
+                            <td><strong>{{ item.count }}</strong></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div class="empty-state">
+                    <i class="fas fa-globe"></i>
+                    <p>{% trans "Aucune donnée géographique disponible" %}</p>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Appareils et navigateurs -->
+        <div class="dashboard-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-mobile-alt"></i>
+                    {% trans "Appareils & Navigateurs" %}
+                </h2>
+            </div>
+            {% if visitors_by_device %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>{% trans "Type" %}</th>
+                            <th>{% trans "Nombre" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in visitors_by_device %}
+                        <tr>
+                            <td>
+                                <span class="badge badge-device">
+                                    <i class="fas fa-{% if item.device_type == 'mobile' %}mobile-alt{% elif item.device_type == 'tablet' %}tablet-alt{% else %}desktop{% endif %}"></i>
+                                    {{ item.device_type|capfirst|default:"Desktop" }}
+                                </span>
+                            </td>
+                            <td><strong>{{ item.count }}</strong></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Navigateurs et OS -->
+    <div class="two-columns">
+        <div class="dashboard-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-window-maximize"></i>
+                    {% trans "Navigateurs" %}
+                </h2>
+            </div>
+            {% if visitors_by_browser %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>{% trans "Navigateur" %}</th>
+                            <th>{% trans "Utilisateurs" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in visitors_by_browser %}
+                        <tr>
+                            <td>
+                                <span class="badge badge-browser">
+                                    <i class="fas fa-globe"></i> {{ item.browser|default:"Inconnu" }}
+                                </span>
+                            </td>
+                            <td><strong>{{ item.count }}</strong></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div class="empty-state">
+                    <i class="fas fa-window-maximize"></i>
+                    <p>{% trans "Aucune donnée" %}</p>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="dashboard-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-laptop"></i>
+                    {% trans "Systèmes d'exploitation" %}
+                </h2>
+            </div>
+            {% if visitors_by_os %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>{% trans "OS" %}</th>
+                            <th>{% trans "Utilisateurs" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in visitors_by_os %}
+                        <tr>
+                            <td>
+                                <span class="badge badge-os">
+                                    <i class="fas fa-desktop"></i> {{ item.os|default:"Inconnu" }}
+                                </span>
+                            </td>
+                            <td><strong>{{ item.count }}</strong></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div class="empty-state">
+                    <i class="fas fa-laptop"></i>
+                    <p>{% trans "Aucune donnée" %}</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Top pages et visiteurs récents -->
+    <div class="two-columns">
+        <div class="dashboard-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-file-alt"></i>
+                    {% trans "Pages les plus visitées" %}
+                </h2>
+            </div>
+            {% if top_pages %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>{% trans "Page" %}</th>
+                            <th>{% trans "Vues" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for page in top_pages %}
+                        <tr>
+                            <td>
+                                <i class="fas fa-link"></i>
+                                {{ page.path|truncatechars:50 }}
+                            </td>
+                            <td><strong>{{ page.view_count }}</strong></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div class="empty-state">
+                    <i class="fas fa-file-alt"></i>
+                    <p>{% trans "Aucune page visitée" %}</p>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="dashboard-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-user-clock"></i>
+                    {% trans "Visiteurs récents" %}
+                </h2>
+            </div>
+            {% if recent_visitors %}
+                <div style="max-height: 400px; overflow-y: auto;">
+                    {% for visitor in recent_visitors %}
+                    <div style="padding: 1rem; border-bottom: 1px solid #eee; display: flex; align-items: center; gap: 1rem;">
+                        <div class="visitor-avatar">
+                            {% if visitor.user %}
+                                {{ visitor.user.email|first|upper }}
+                            {% else %}
+                                <i class="fas fa-user"></i>
+                            {% endif %}
+                        </div>
+                        <div class="visitor-details" style="flex: 1;">
+                            <div class="visitor-name">
+                                {% if visitor.user %}
+                                    {{ visitor.user.get_full_name|default:visitor.user.email }}
+                                {% else %}
+                                    {% trans "Visiteur anonyme" %}
+                                {% endif %}
+                            </div>
+                            <div class="visitor-meta">
+                                <i class="fas fa-map-marker-alt"></i> 
+                                {{ visitor.country|default:"Inconnu" }}{% if visitor.city %}, {{ visitor.city }}{% endif %}
+                                <br>
+                                <i class="fas fa-clock"></i> {{ visitor.last_visit|timesince }} {% trans "il y a" %}
+                                <br>
+                                {% if visitor.browser %}
+                                    <i class="fas fa-globe"></i> {{ visitor.browser }}
+                                    {% if visitor.os %} - {{ visitor.os }}{% endif %}
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <i class="fas fa-user-clock"></i>
+                    <p>{% trans "Aucun visiteur récent" %}</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Statistiques par service -->
+    <div class="dashboard-section">
+        <div class="section-header">
+            <h2 class="section-title">
+                <i class="fas fa-concierge-bell"></i>
+                {% trans "Statistiques par service" %}
+            </h2>
+        </div>
+        {% if service_stats %}
+            <table class="service-stats-table">
+                <thead>
+                    <tr>
+                        <th>{% trans "Service" %}</th>
+                        <th>{% trans "Total" %}</th>
+                        <th>{% trans "En attente" %}</th>
+                        <th>{% trans "En cours" %}</th>
+                        <th>{% trans "Terminées" %}</th>
+                        <th>{% trans "Temps moyen" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for stat in service_stats %}
+                    <tr>
+                        <td><strong>{{ stat.name }}</strong></td>
+                        <td>{{ stat.request_count }}</td>
+                        <td><span style="color: #f1c40f;">{{ stat.pending_count }}</span></td>
+                        <td><span style="color: #e67e22;">{{ stat.processing_count }}</span></td>
+                        <td><span style="color: #2ecc71;">{{ stat.completed_count }}</span></td>
+                        <td>{{ stat.avg_completion_time }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="empty-state">
+                <i class="fas fa-concierge-bell"></i>
+                <p>{% trans "Aucune donnée disponible" %}</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Dernières demandes -->
+    <div class="dashboard-section">
+        <div class="section-header">
+            <h2 class="section-title">
+                <i class="fas fa-list"></i>
+                {% trans "Dernières demandes" %}
+            </h2>
+            <a href="{% url 'b_services:pending_requests' %}" class="refresh-btn">
+                <i class="fas fa-external-link-alt"></i> {% trans "Voir toutes" %}
+            </a>
+        </div>
+        {% if recent_requests %}
+            <table class="recent-requests-table">
+                <thead>
+                    <tr>
+                        <th>{% trans "Service" %}</th>
+                        <th>{% trans "Client" %}</th>
+                        <th>{% trans "Date" %}</th>
+                        <th>{% trans "Statut" %}</th>
+                        <th>{% trans "Actions" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for request in recent_requests %}
+                    <tr>
+                        <td><strong>{{ request.service.name }}</strong></td>
+                        <td>{{ request.client.get_full_name|default:request.client.email }}</td>
+                        <td>{{ request.created_at|date:"d/m/Y H:i" }}</td>
+                        <td>
+                            <span class="badge" style="background: {% if request.status == 'pending' %}#fff3cd{% elif request.status == 'processing' %}#cce5ff{% elif request.status == 'completed' %}#d4edda{% else %}#f8d7da{% endif %}; color: {% if request.status == 'pending' %}#856404{% elif request.status == 'processing' %}#004085{% elif request.status == 'completed' %}#155724{% else %}#721c24{% endif %};">
+                                {{ request.get_status_display }}
+                            </span>
+                        </td>
+                        <td>
+                            <a href="{% url 'b_services:request_detail' request.pk %}" 
+                               style="color: #1976D2; text-decoration: none;">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="empty-state">
+                <i class="fas fa-list"></i>
+                <p>{% trans "Aucune demande récente" %}</p>
+            </div>
+        {% endif %}
+    </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+<script>
+// Auto-refresh toutes les 30 secondes
+setInterval(function() {
+    location.reload();
+}, 30000);
+
+// Menu mobile pour la sidebar
+document.addEventListener('DOMContentLoaded', function() {
+    const sidebar = document.querySelector('.admin-sidebar');
+    
+    if (window.innerWidth <= 1024) {
+        const sidebarToggle = document.createElement('button');
+        sidebarToggle.className = 'sidebar-toggle';
+        sidebarToggle.innerHTML = '<i class="fas fa-bars"></i>';
+        sidebarToggle.style.cssText = 'position: fixed; top: 80px; left: 10px; z-index: 1001; background: white; border: none; padding: 10px 15px; border-radius: 5px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); cursor: pointer;';
+        
+        document.body.appendChild(sidebarToggle);
+        
+        sidebarToggle.addEventListener('click', function() {
+            sidebar.classList.toggle('open');
+        });
+        
+        // Fermer la sidebar en cliquant en dehors
+        document.addEventListener('click', function(e) {
+            if (!sidebar.contains(e.target) && !sidebarToggle.contains(e.target)) {
+                sidebar.classList.remove('open');
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

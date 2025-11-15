@@ -1,0 +1,219 @@
+/* Featured Packages Section */
+.featured-packages {
+    padding: 2rem 0;
+}
+
+.packages-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.packages-header h1 {
+    font-size: 2.5rem;
+    color: var(--packages-dark);
+    margin-bottom: 0.5rem;
+}
+
+.packages-subtitle {
+    color: var(--packages-secondary);
+    font-size: 1.1rem;
+}
+
+/* Package Cards */
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 0 2rem;
+}
+
+.package-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.package-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* Promotion Badge */
+.package-ribbon {
+    position: absolute;
+    top: 20px;
+    right: -30px;
+    transform: rotate(45deg);
+    z-index: 1;
+}
+
+.promotion-badge {
+    background: #FF4757;
+    color: white;
+    padding: 8px 30px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Package Image */
+.package-image-wrapper {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+
+.package-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.package-card:hover .package-image {
+    transform: scale(1.1);
+}
+
+.package-duration {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    background: rgba(0,0,0,0.7);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Package Content */
+.package-content {
+    padding: 1.5rem;
+}
+
+.package-destination {
+    color: var(--primary-color);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.package-title {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: var(--packages-dark);
+    line-height: 1.3;
+}
+
+/* Package Highlights */
+.package-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+}
+
+.highlight {
+    background: var(--light-gray);
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    color: var(--secondary-color);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Package Pricing */
+.package-pricing {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid #eee;
+}
+
+.original-price {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 0.9rem;
+}
+
+.promotion-price {
+    color: #FF4757;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.current-price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+
+/* Book Now Button */
+.book-now-btn {
+    background: var(--primary-color);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.book-now-btn:hover {
+    background: #2f9440;
+    transform: translateX(5px);
+}
+
+/* Empty State */
+.packages-empty {
+    text-align: center;
+    padding: 3rem;
+    grid-column: 1 / -1;
+}
+
+.packages-empty i {
+    font-size: 3rem;
+    color: var(--secondary-color);
+    margin-bottom: 1rem;
+}
+
+.packages-empty h2 {
+    color: var(--secondary-color);
+    margin-bottom: 0.5rem;
+}
+
+.packages-empty p {
+    color: #666;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .packages-grid {
+        grid-template-columns: 1fr;
+        padding: 0 1rem;
+    }
+
+    .packages-header h1 {
+        font-size: 2rem;
+    }
+
+    .package-card {
+        max-width: 400px;
+        margin: 0 auto;
+    }
+} 

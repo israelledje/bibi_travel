@@ -1,0 +1,29 @@
+[
+    {
+        "model": "make_packages.packagecategory",
+        "pk": 1,
+        "fields": {
+            "name": "Luxe",
+            "description": "Voyages haut de gamme avec prestations premium",
+            "icon": "fa-crown"
+        }
+    },
+    {
+        "model": "make_packages.packagecategory",
+        "pk": 2,
+        "fields": {
+            "name": "Aventure",
+            "description": "Expériences uniques et activités sportives",
+            "icon": "fa-hiking"
+        }
+    },
+    {
+        "model": "make_packages.packagecategory",
+        "pk": 3,
+        "fields": {
+            "name": "Shopping",
+            "description": "Séjours axés sur le shopping et les bonnes affaires",
+            "icon": "fa-shopping-bag"
+        }
+    }
+]

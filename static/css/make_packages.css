@@ -1,0 +1,245 @@
+/* Variables */
+:root {
+    --packages-primary: #2c3e50;
+    --packages-secondary: #34495e;
+    --packages-success: #27ae60;
+    --packages-danger: #e74c3c;
+    --packages-warning: #f1c40f;
+    --packages-light: #ecf0f1;
+    --packages-dark: #2c3e50;
+    --packages-border: #bdc3c7;
+    --packages-shadow: rgba(0, 0, 0, 0.1);
+}
+
+/* Container général */
+.packages-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* En-tête avec actions */
+.packages-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.packages-header h1 {
+    font-size: 2rem;
+    color: var(--packages-dark);
+    margin: 0;
+}
+
+/* Grille des services */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+/* Carte de service */
+.service-card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px var(--packages-shadow);
+    transition: transform 0.2s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-2px);
+}
+
+.service-card-header {
+    padding: 1rem;
+    border-bottom: 1px solid var(--packages-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.service-card-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: var(--packages-dark);
+}
+
+.service-card-body {
+    padding: 1rem;
+}
+
+.service-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Boutons */
+.packages-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    border: none;
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.packages-btn-primary {
+    background: var(--packages-primary);
+    color: white;
+}
+
+.packages-btn-primary:hover {
+    background: var(--packages-secondary);
+}
+
+.packages-btn-secondary {
+    background: var(--packages-light);
+    color: var(--packages-dark);
+}
+
+.packages-btn-secondary:hover {
+    background: var(--packages-border);
+}
+
+.packages-btn-danger {
+    background: var(--packages-danger);
+    color: white;
+}
+
+.packages-btn-danger:hover {
+    background: #c0392b;
+}
+
+.packages-btn-icon {
+    padding: 0.5rem;
+}
+
+/* Formulaires */
+.packages-form-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.packages-form-card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px var(--packages-shadow);
+}
+
+.packages-form-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--packages-border);
+}
+
+.packages-form-header h2 {
+    margin: 0;
+    color: var(--packages-dark);
+}
+
+.packages-form-body {
+    padding: 1.5rem;
+}
+
+.packages-form-group {
+    margin-bottom: 1.5rem;
+}
+
+.packages-form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--packages-dark);
+    font-weight: 500;
+}
+
+.packages-form input[type="text"],
+.packages-form input[type="number"],
+.packages-form input[type="date"],
+.packages-form textarea,
+.packages-form select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--packages-border);
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: border-color 0.2s ease;
+}
+
+.packages-form input:focus,
+.packages-form textarea:focus,
+.packages-form select:focus {
+    outline: none;
+    border-color: var(--packages-primary);
+}
+
+.packages-form-help {
+    display: block;
+    margin-top: 0.25rem;
+    color: #666;
+    font-size: 0.875rem;
+}
+
+.packages-form-errors {
+    margin-top: 0.5rem;
+    color: var(--packages-danger);
+    font-size: 0.875rem;
+}
+
+.packages-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+/* Pagination */
+.packages-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.packages-page-info {
+    color: var(--packages-dark);
+}
+
+/* Message vide */
+.packages-empty {
+    text-align: center;
+    padding: 3rem;
+    color: #666;
+}
+
+.packages-empty i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .packages-header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .packages-form-actions {
+        flex-direction: column;
+    }
+
+    .packages-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}

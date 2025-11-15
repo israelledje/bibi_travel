@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mise à jour de votre réservation - BibiTravels</title>
+    <style>
+        /* Réutilisation des styles de booking_confirmation.html */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333333;
+            background-color: #f5f5f5;
+        }
+
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #ffffff;
+        }
+
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .content {
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .status-confirmed {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .status-cancelled {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .status-paid {
+            background: #3498db;
+            color: white;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="header">
+            <h1>Mise à jour de votre réservation</h1>
+        </div>
+
+        <div class="content">
+            <p>Bonjour {{ user.get_full_name|default:user.username }},</p>
+            
+            <p>Le statut de votre réservation pour le package "{{ package.title }}" a été mis à jour.</p>
+
+            <div style="text-align: center;">
+                <div class="status-badge status-{{ booking.status }}">
+                    Nouveau statut : {{ new_status }}
+                </div>
+            </div>
+
+            {% if booking.status == 'confirmed' %}
+                <p>Votre réservation a été confirmée. Vous pouvez maintenant procéder au paiement.</p>
+            {% elif booking.status == 'cancelled' %}
+                <p>Votre réservation a été annulée. Si vous n'êtes pas à l'origine de cette annulation, veuillez nous contacter.</p>
+            {% elif booking.status == 'paid' %}
+                <p>Nous avons bien reçu votre paiement. Votre réservation est maintenant complète.</p>
+            {% endif %}
+
+            <div style="text-align: center;">
+                <a href="{{ site_url }}{% url 'make_packages:booking-detail' booking.pk %}" class="cta-button">
+                    Voir les détails de ma réservation
+                </a>
+            </div>
+
+            <p>Pour toute question, n'hésitez pas à nous contacter :</p>
+            <ul>
+                <li>Par email : support@bibitravels.com</li>
+                <li>Par téléphone : +237 XXX XXX XXX</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <p>© {{ "now"|date:"Y" }} BibiTravels. Tous droits réservés.</p>
+            <p>Vous recevez cet email car vous avez une réservation sur BibiTravels.</p>
+        </div>
+    </div>
+</body>
+</html> 

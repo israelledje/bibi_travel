@@ -1,0 +1,247 @@
+{% load i18n %}
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm 1cm;
+            @top-center {
+                content: "BibiTravels - Document officiel";
+                font-size: 9pt;
+            }
+            @bottom-center {
+                content: "Page " counter(page) " sur " counter(pages);
+            }
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .header {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            position: relative;
+            min-height: 150px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .logo {
+            width: 120px;
+            height: auto;
+            -webkit-print-color-adjust: exact;
+        }
+
+        .company-info {
+            text-align: right;
+            font-size: 12px;
+            max-width: 250px;
+        }
+
+        .document-info {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            position: relative;
+            margin-right: 120px;
+        }
+
+        .document-number {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .qr-code {
+            position: absolute;
+            top: 20px;
+            right: -150px;
+            width: 100px;
+            height: 100px;
+        }
+
+        .main-content {
+            margin: 20px 0;
+            page-break-inside: avoid;
+        }
+
+        .section-title {
+            color: #2c3e50;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #eee;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            page-break-inside: avoid;
+            font-size: 10pt;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f5f6fa;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-pending { background: #fff3cd; color: #856404; }
+        .status-processing { background: #cce5ff; color: #004085; }
+        .status-completed { background: #d4edda; color: #155724; }
+        .status-cancelled { background: #f8d7da; color: #721c24; }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            padding: 20px 0;
+            border-top: 1px solid #eee;
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+        }
+
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 100px;
+            color: rgba(0,0,0,0.03);
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+    <div class="watermark">BibiTravels</div>
+    
+    <div class="header">
+        <div class="logo-container">
+            {% if logo_base64 %}
+                <img src="data:image/jpeg;base64,{{ logo_base64 }}" alt="BibiTravels" class="logo">
+            {% else %}
+                <!-- Logo de secours ou texte -->
+                <div class="logo-text">BibiTravels</div>
+            {% endif %}
+        </div>
+        <div class="company-info">
+            <h3>BibiTravels</h3>
+            <p>Rond Point Nlongkak, <br>
+               BP.0000 Yaoundé,Cameroun<br>
+               Tél: +237 694 82 78 81<br>
+               Email: contact@bibitravels.com</p>
+        </div>
+    </div>
+
+    <div class="document-info">
+        <div class="document-number">Référence: BTR-{{ request.id|stringformat:"06d" }}</div>
+        <div>Date d'émission: {{ now|date:"d/m/Y" }}</div>
+        <img src="data:image/png;base64,{{ qr_code }}" class="qr-code" alt="QR Code">
+    </div>
+
+    <div class="main-content">
+        <h2 class="section-title">{% trans "Détails de la demande de service" %}</h2>
+        
+        <table>
+            <tr>
+                <th>{% trans "Client" %}</th>
+                <td>{{ request.client.get_full_name|default:request.client.email }}</td>
+                <th>{% trans "Service" %}</th>
+                <td>{{ request.service.name }}</td>
+            </tr>
+            <tr>
+                <th>{% trans "Date de demande" %}</th>
+                <td>{{ request.created_at|date:"d/m/Y H:i" }}</td>
+                <th>{% trans "Statut" %}</th>
+                <td>
+                    <span class="status-badge status-{{ request.status }}">
+                        {{ request.get_status_display }}
+                    </span>
+                </td>
+            </tr>
+        </table>
+
+        <h3 class="section-title">{% trans "Description de la demande" %}</h3>
+        <p>{{ request.description }}</p>
+
+        {% if request.service.service_type == 'visa' %}
+            <h3 class="section-title">{% trans "Informations visa" %}</h3>
+            <table>
+                <tr>
+                    <th>{% trans "Numéro de passeport" %}</th>
+                    <td>{{ request.passport_number }}</td>
+                </tr>
+                <tr>
+                    <th>{% trans "Dates de voyage" %}</th>
+                    <td>{{ request.travel_dates }}</td>
+                </tr>
+            </table>
+        {% endif %}
+
+        {% if request.service.service_type == 'flight' %}
+            <h3 class="section-title">{% trans "Informations vol" %}</h3>
+            <table>
+                <tr>
+                    <th>{% trans "Ville de départ" %}</th>
+                    <td>{{ request.departure_city }}</td>
+                </tr>
+                <tr>
+                    <th>{% trans "Ville d'arrivée" %}</th>
+                    <td>{{ request.arrival_city }}</td>
+                </tr>
+                <tr>
+                    <th>{% trans "Classe" %}</th>
+                    <td>{{ request.travel_class }}</td>
+                </tr>
+            </table>
+        {% endif %}
+
+        {% if request.service.service_type == 'cargo' %}
+            <h3 class="section-title">{% trans "Informations marchandises" %}</h3>
+            <table>
+                <tr>
+                    <th>{% trans "Description" %}</th>
+                    <td>{{ request.goods_description }}</td>
+                </tr>
+                <tr>
+                    <th>{% trans "Poids" %}</th>
+                    <td>{{ request.weight }}</td>
+                </tr>
+                <tr>
+                    <th>{% trans "Dimensions" %}</th>
+                    <td>{{ request.dimensions }}</td>
+                </tr>
+            </table>
+        {% endif %}
+    </div>
+
+    <div class="footer">
+        <p>Ce document est généré automatiquement et ne nécessite pas de signature.</p>
+        <p>BibiTravels - RCCM: RC/YAE/B/2024/0000 - TVA: CM12345678900</p>
+    </div>
+</body>
+</html> 

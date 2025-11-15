@@ -1,0 +1,327 @@
+{% load i18n %}
+{% load static %}
+{% load humanize %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        @page {
+            size: A4;
+            margin: 1.5cm 1cm;
+            @top-center {
+                content: "BIBI TRAVELS - Facture de réservation";
+                font-size: 8pt;
+            }
+            @bottom-center {
+                content: "Page " counter(page) " sur " counter(pages);
+                font-size: 8pt;
+            }
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            color: #333;
+            line-height: 1.4;
+            font-size: 9pt;
+        }
+
+        .header {
+            border-bottom: 2px solid #1976D2;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .logo {
+            width: 80px;
+            height: auto;
+            -webkit-print-color-adjust: exact;
+        }
+
+        .company-info {
+            text-align: right;
+            font-size: 9pt;
+            max-width: 200px;
+        }
+
+        .company-info h3 {
+            margin: 0 0 5px 0;
+            color: #1976D2;
+            font-size: 14pt;
+        }
+
+        .company-info p {
+            margin: 2px 0;
+            font-size: 8pt;
+        }
+
+        .document-info {
+            margin: 10px 0;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 3px;
+            position: relative;
+            margin-right: 100px;
+        }
+
+        .document-number {
+            font-size: 10pt;
+            color: #666;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+
+        .document-title {
+            font-size: 16pt;
+            color: #1976D2;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .qr-code {
+            position: absolute;
+            top: 10px;
+            right: -110px;
+            width: 70px;
+            height: 70px;
+        }
+
+        .main-content {
+            margin: 10px 0;
+            page-break-inside: avoid;
+        }
+
+        .info-grid {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .info-box {
+            flex: 1;
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 3px;
+            font-size: 8pt;
+        }
+
+        .info-box h3 {
+            margin: 0 0 5px 0;
+            color: #1976D2;
+            font-size: 10pt;
+            font-weight: bold;
+        }
+
+        .info-box p {
+            margin: 3px 0;
+            font-size: 8pt;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            page-break-inside: avoid;
+            font-size: 9pt;
+        }
+
+        th, td {
+            padding: 6px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #1976D2;
+            color: white;
+            font-weight: bold;
+            font-size: 9pt;
+        }
+
+        .total-row {
+            background-color: #f5f6fa;
+            font-weight: bold;
+            font-size: 11pt;
+        }
+
+        .total-row td {
+            border-top: 2px solid #1976D2;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 8pt;
+            font-weight: bold;
+        }
+
+        .status-pending { background: #fff3cd; color: #856404; }
+        .status-confirmed { background: #d4edda; color: #155724; }
+        .status-paid { background: #cce5ff; color: #004085; }
+        .status-cancelled { background: #f8d7da; color: #721c24; }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            padding: 10px 0;
+            border-top: 1px solid #eee;
+            font-size: 8pt;
+            color: #666;
+            text-align: center;
+        }
+
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 80px;
+            color: rgba(0,0,0,0.03);
+            z-index: -1;
+        }
+
+        .invoice-summary {
+            margin-top: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 3px;
+            border-left: 3px solid #1976D2;
+        }
+
+        .invoice-summary h3 {
+            margin: 0 0 8px 0;
+            color: #1976D2;
+            font-size: 11pt;
+        }
+
+        .note-box {
+            margin-top: 15px;
+            padding: 8px;
+            background: #fff3cd;
+            border-radius: 3px;
+            border-left: 3px solid #ffc107;
+            font-size: 8pt;
+        }
+
+        .note-box p {
+            margin: 3px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="watermark">BIBI TRAVELS</div>
+    
+    <div class="header">
+        <div class="logo-container">
+            {% if logo_base64 %}
+                <img src="data:image/jpeg;base64,{{ logo_base64 }}" alt="BIBI TRAVELS" class="logo">
+            {% else %}
+                <div class="logo-text" style="font-size: 24px; font-weight: bold; color: #1976D2;">BIBI TRAVELS</div>
+            {% endif %}
+        </div>
+        <div class="company-info">
+            <h3>{{ company_info.name }}</h3>
+            <p>{{ company_info.address }}<br>
+               {{ company_info.city }}, {{ company_info.country }}<br>
+               Tél: {{ company_info.phone }}<br>
+               Email: {{ company_info.email }}</p>
+        </div>
+    </div>
+
+    <div class="document-info">
+        <div class="document-title">FACTURE DE RÉSERVATION</div>
+        <div class="document-number">Référence: BTR-BKG-{{ booking.id|stringformat:"06d" }}</div>
+        <div>Date d'émission: {{ now|date:"d/m/Y" }}</div>
+        <img src="data:image/png;base64,{{ qr_code }}" class="qr-code" alt="QR Code">
+    </div>
+
+    <div class="main-content">
+        <div class="info-grid">
+            <div class="info-box">
+                <h3>{% trans "Client" %}</h3>
+                <p><strong>{% trans "Nom:" %}</strong> {{ user.get_full_name|default:user.username }}</p>
+                <p><strong>{% trans "Email:" %}</strong> {{ user.email }}</p>
+                {% if user.phone %}
+                <p><strong>{% trans "Téléphone:" %}</strong> {{ user.phone }}</p>
+                {% endif %}
+            </div>
+            <div class="info-box">
+                <h3>{% trans "Réservation" %}</h3>
+                <p><strong>{% trans "Date:" %}</strong> {{ booking.booking_date|date:"d/m/Y" }}</p>
+                <p><strong>{% trans "Voyage:" %}</strong> {{ booking.travel_date|date:"d/m/Y" }}</p>
+                <p><strong>{% trans "Statut:" %}</strong> 
+                    <span class="status-badge status-{{ booking.status }}">
+                        {{ booking.get_status_display }}
+                    </span>
+                </p>
+            </div>
+        </div>
+        
+        <table>
+            <tr>
+                <th>{% trans "Package" %}</th>
+                <td colspan="3">{{ package.title }}</td>
+            </tr>
+            <tr>
+                <th>{% trans "Destination" %}</th>
+                <td>{{ package.destination }}</td>
+                <th>{% trans "Durée" %}</th>
+                <td>{{ package.duration }} {% trans "jours" %}</td>
+            </tr>
+            <tr>
+                <th>{% trans "Voyageurs" %}</th>
+                <td>{{ booking.number_of_travelers }}</td>
+                <th>{% trans "Prix unitaire" %}</th>
+                <td>
+                    {% if package.has_promotion %}
+                        <span style="text-decoration: line-through; color: #999; font-size: 8pt;">{{ package.price|floatformat:0|intcomma }} FCFA</span><br>
+                        <strong style="color: #1976D2;">{{ package.promotion_price|floatformat:0|intcomma }} FCFA</strong>
+                    {% else %}
+                        <strong>{{ package.price|floatformat:0|intcomma }} FCFA</strong>
+                    {% endif %}
+                </td>
+            </tr>
+        </table>
+
+        <div class="invoice-summary">
+            <h3>{% trans "Résumé" %}</h3>
+            <table>
+                <tr>
+                    <th style="width: 70%;">{% trans "Description" %}</th>
+                    <th style="width: 30%; text-align: right;">{% trans "Montant" %}</th>
+                </tr>
+                <tr>
+                    <td>{{ package.title }} - {{ booking.number_of_travelers }} {% trans "voyageur(s)" %}</td>
+                    <td style="text-align: right;">
+                        {% if package.has_promotion %}
+                            {{ package.promotion_price|floatformat:0|intcomma }} FCFA × {{ booking.number_of_travelers }}
+                        {% else %}
+                            {{ package.price|floatformat:0|intcomma }} FCFA × {{ booking.number_of_travelers }}
+                        {% endif %}
+                    </td>
+                </tr>
+                <tr class="total-row">
+                    <td><strong>{% trans "TOTAL" %}</strong></td>
+                    <td style="text-align: right;"><strong>{{ booking.total_price|floatformat:0|intcomma }} FCFA</strong></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="note-box">
+            <p><strong>{% trans "Note:" %}</strong> {% trans "Cette facture confirme votre réservation. Contact:" %} {{ company_info.email }} / {{ company_info.phone }}</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>{% trans "Ce document est généré automatiquement et ne nécessite pas de signature." %}</p>
+        <p>{{ company_info.name }} - RCCM: {{ company_info.rccm }} - TVA: {{ company_info.tva }}</p>
+    </div>
+</body>
+</html>
+

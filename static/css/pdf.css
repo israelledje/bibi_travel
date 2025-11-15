@@ -1,0 +1,33 @@
+/* Styles spécifiques pour le PDF */
+@page {
+    margin: 2.5cm 1.5cm;
+    @top-center {
+        content: "BibiTravels - Document officiel";
+        font-family: Arial, sans-serif;
+        font-size: 9pt;
+        color: #666;
+    }
+    @bottom-center {
+        content: "Page " counter(page) " sur " counter(pages);
+        font-family: Arial, sans-serif;
+        font-size: 9pt;
+        color: #666;
+    }
+}
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.6;
+    color: #333;
+}
+
+.watermark {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    font-size: 6em;
+    color: rgba(0, 0, 0, 0.03);
+    z-index: -1;
+} 

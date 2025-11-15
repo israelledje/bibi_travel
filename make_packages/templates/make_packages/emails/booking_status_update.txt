@@ -1,0 +1,24 @@
+Mise à jour de votre réservation - BibiTravels
+
+Bonjour {{ user.get_full_name|default:user.username }},
+
+Le statut de votre réservation pour le package "{{ package.title }}" a été mis à jour.
+
+Nouveau statut : {{ new_status }}
+
+{% if booking.status == 'confirmed' %}
+Votre réservation a été confirmée. Vous pouvez maintenant procéder au paiement.
+{% elif booking.status == 'cancelled' %}
+Votre réservation a été annulée. Si vous n'êtes pas à l'origine de cette annulation, veuillez nous contacter.
+{% elif booking.status == 'paid' %}
+Nous avons bien reçu votre paiement. Votre réservation est maintenant complète.
+{% endif %}
+
+Pour voir les détails de votre réservation, visitez :
+{{ site_url }}{% url 'make_packages:booking-detail' booking.pk %}
+
+Pour toute question, contactez-nous :
+- Email : support@bibitravels.com
+- Téléphone : +237 XXX XXX XXX
+
+© {{ "now"|date:"Y" }} BibiTravels. Tous droits réservés. 

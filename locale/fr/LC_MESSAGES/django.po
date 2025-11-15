@@ -1,0 +1,1063 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-10-29 21:11+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: .\bibitravels\settings.py:129
+msgid "Français"
+msgstr "Français"
+
+#: .\bibitravels\settings.py:130
+msgid "English"
+msgstr "Anglais"
+
+#: .\bibitravels\views.py:21
+msgid "La capitale politique du Cameroun"
+msgstr "La capitale politique du Cameroun"
+
+#: .\bibitravels\views.py:27
+msgid "La capitale économique du Cameroun"
+msgstr "La capitale économique du Cameroun"
+
+#: .\bibitravels\views.py:33
+msgid "La ville balnéaire du Cameroun"
+msgstr "La ville balnéaire du Cameroun"
+
+#: .\bibitravels\views.py:44
+msgid "Une expérience inoubliable ! L'équipe de BibiTravels a rendu notre séjour parfait du début à la fin."
+msgstr "Une expérience inoubliable ! L'équipe de BibiTravels a rendu notre séjour parfait du début à la fin."
+
+#: .\bibitravels\views.py:45
+msgid "Voyage à Douala"
+msgstr "Voyage à Douala"
+
+#: .\bibitravels\views.py:51
+msgid "Service exceptionnel et organisation impeccable. Je recommande vivement !"
+msgstr "Service exceptionnel et organisation impeccable. Je recommande vivement !"
+
+#: .\bibitravels\views.py:52
+#, fuzzy
+#| msgid "Yaoundé"
+msgid "Voyage à Yaoundé"
+msgstr "Yaoundé"
+
+#: .\make_packages\models.py:37
+msgid "Titre"
+msgstr "Titre"
+
+#: .\make_packages\models.py:38
+#, fuzzy
+#| msgid "Modifiez les informations du package"
+msgid "Entrez le titre du package"
+msgstr "Entrez le titre du package"
+
+#: .\make_packages\templates\make_packages\package_form.html:17
+msgid "Modifier le package"
+msgstr "Modifier le package"
+
+#: .\make_packages\templates\make_packages\package_form.html:19
+msgid "Nouveau package"
+msgstr "Nouveau package"
+
+#: .\make_packages\templates\make_packages\package_form.html:24
+msgid "Modifiez les informations du package"
+msgstr "Modifiez les informations du package"
+
+#: .\make_packages\templates\make_packages\package_form.html:26
+msgid "Créez un nouveau package en remplissant le formulaire ci-dessous"
+msgstr "Créez un nouveau package en remplissant le formulaire ci-dessous"
+
+#: .\make_packages\templates\make_packages\package_form.html:39
+msgid "Informations générales"
+msgstr "Informations générales"
+
+#: .\make_packages\templates\make_packages\package_form.html:91
+msgid "Prix et disponibilité"
+msgstr "Prix et disponibilité"
+
+#: .\make_packages\templates\make_packages\package_form.html:167
+msgid "Description"
+msgstr "Description"
+
+#: .\make_packages\templates\make_packages\package_form.html:182
+msgid "Image"
+msgstr "Image"
+
+#: .\make_packages\templates\make_packages\package_form.html:193
+msgid "Glissez une image ici ou cliquez pour sélectionner"
+msgstr "Glissez une image ici ou cliquez pour sélectionner"
+
+#: .\make_packages\templates\make_packages\package_form.html:209
+msgid "Dates et capacité"
+msgstr "Dates et capacité"
+
+#: .\make_packages\templates\make_packages\package_form.html:271
+msgid "Services inclus"
+msgstr "Services inclus"
+
+#: .\make_packages\templates\make_packages\package_form.html:301
+#: .\users\templates\users\profile.html:152
+#: .\users\templates\users\profile.html:179
+msgid "Annuler"
+msgstr "Annuler"
+
+#: .\make_packages\templates\make_packages\package_form.html:305
+msgid "Mettre à jour"
+msgstr "Mettre à jour"
+
+#: .\make_packages\templates\make_packages\package_form.html:305
+msgid "Créer"
+msgstr "Créer"
+
+#: .\make_packages\templates\make_packages\package_list.html:312
+msgid "Nos Packages"
+msgstr "Nos Packages"
+
+#: .\make_packages\templates\make_packages\package_list.html:313
+msgid "Découvrez nos offres exceptionnelles"
+msgstr "Découvrez nos offres exceptionnelles"
+
+#: .\make_packages\templates\make_packages\package_list.html:318
+#, fuzzy
+#| msgid "Nouveau package"
+msgid "Créer un nouveau package"
+msgstr "Nouveau package"
+
+#: .\make_packages\templates\make_packages\package_list.html:335
+msgid "Disponible"
+msgstr "Disponible"
+
+#: .\make_packages\templates\make_packages\package_list.html:339
+msgid "Non disponible"
+msgstr "Non disponible"
+
+#: .\make_packages\templates\make_packages\package_list.html:358
+#, python-format
+msgid "%(duration)s jours"
+msgstr "%(duration)s jours"
+
+#: .\make_packages\templates\make_packages\package_list.html:362
+#, python-format
+msgid "Max %(max)s pers."
+msgstr "Max %(max)s pers."
+
+#: .\make_packages\templates\make_packages\package_list.html:376
+#: .\make_packages\templates\make_packages\package_list.html:377
+#: .\make_packages\templates\make_packages\package_list.html:379
+msgid "FCFA"
+msgstr "FCFA"
+
+#: .\make_packages\templates\make_packages\package_list.html:385
+msgid "Voir les détails"
+msgstr "Voir les détails"
+
+#: .\make_packages\templates\make_packages\package_list.html:393
+#: .\templates\home.html:176
+msgid "Aucun package disponible"
+msgstr "Aucun package disponible"
+
+#: .\make_packages\templates\make_packages\package_list.html:394
+#: .\templates\home.html:177
+msgid "Revenez plus tard pour découvrir nos nouvelles offres."
+msgstr "Revenez plus tard pour découvrir nos nouvelles offres."
+
+#: .\templates\404.html:5
+msgid "Page non trouvée"
+msgstr "Page non trouvée"
+
+#: .\templates\404.html:13
+#, fuzzy
+#| msgid "Page non trouvée"
+msgid "Oups ! Page non trouvée"
+msgstr "Page non trouvée"
+
+#: .\templates\404.html:14
+msgid "La page que vous recherchez semble avoir pris un autre itinéraire."
+msgstr "La page que vous recherchez semble avoir pris un autre itinéraire."
+
+#: .\templates\404.html:17 .\templates\500.html:17
+#: .\users\templates\users\activation_invalid.html:11
+msgid "Retour à l'accueil"
+msgstr "Retour à l'accueil"
+
+#: .\templates\404.html:20
+msgid "Voir nos voyages"
+msgstr "Voir nos voyages"
+
+#: .\templates\500.html:5
+msgid "Erreur serveur"
+msgstr "Erreur serveur"
+
+#: .\templates\500.html:13
+msgid "Oups ! Quelque chose s'est mal passé"
+msgstr "Oups ! Quelque chose s'est mal passé"
+
+#: .\templates\500.html:14
+#, fuzzy
+#| msgid ""
+#| "Désolé, une erreur inattendue s'est produite. Nos équipes techniques ont "
+#| "été notifiées et travaillent à résoudre le problème."
+msgid ""
+"Nos équipes techniques ont été notifiées et travaillent à résoudre le "
+"problème."
+msgstr ""
+"Désolé, une erreur inattendue s'est produite. Nos équipes techniques ont été "
+"notifiées et travaillent à résoudre le problème."
+
+#: .\templates\500.html:20
+#, fuzzy
+#| msgid "Connectez-vous"
+msgid "Contactez-nous"
+msgstr "Connectez-vous"
+
+#: .\templates\about.html:5 .\templates\base.html:100
+msgid "À propos"
+msgstr "À propos"
+
+#: .\templates\about.html:10
+#, fuzzy
+#| msgid "Rejoignez BibiTravels"
+msgid "À propos de BibiTravels"
+msgstr "Rejoignez BibiTravels"
+
+#: .\templates\about.html:11
+#, fuzzy
+#| msgid "Votre partenaire de voyage en Afrique centrale"
+msgid "Votre partenaire de confiance pour des voyages inoubliables"
+msgstr "Votre partenaire de voyage en Afrique centrale"
+
+#: .\templates\about.html:20
+msgid "Notre Histoire"
+msgstr "Notre Histoire"
+
+#: .\templates\about.html:21
+msgid "Fondée en 2023, BibiTravels est née d'une passion pour les voyages et d'une volonté de faire découvrir les merveilles de l'Afrique Centrale au monde entier."
+msgstr "Fondée en 2023, BibiTravels est née d'une passion pour les voyages et d'une volonté de faire découvrir les merveilles de l'Afrique Centrale au monde entier."
+
+#: .\templates\about.html:22
+msgid "Notre mission est de créer des expériences de voyage uniques et authentiques, en mettant l'accent sur la qualité du service et la satisfaction de nos clients."
+msgstr "Notre mission est de créer des expériences de voyage uniques et authentiques, en mettant l'accent sur la qualité du service et la satisfaction de nos clients."
+
+#: .\templates\about.html:27
+#, fuzzy
+#| msgid "Nos Packages"
+msgid "Nos Valeurs"
+msgstr "Nos Packages"
+
+#: .\templates\about.html:31
+#, fuzzy
+#| msgid "Permissions"
+msgid "Passion"
+msgstr "Permissions"
+
+#: .\templates\about.html:32
+msgid "Nous mettons notre passion au service de vos voyages"
+msgstr "Nous mettons notre passion au service de vos voyages"
+
+#: .\templates\about.html:36
+#, fuzzy
+#| msgid "Confirmer"
+msgid "Confiance"
+msgstr "Confirmer"
+
+#: .\templates\about.html:37
+#, fuzzy
+#| msgid "Votre satisfaction est notre priorité"
+msgid "La confiance de nos clients est notre priorité"
+msgstr "Votre satisfaction est notre priorité"
+
+#: .\templates\about.html:41
+msgid "Excellence"
+msgstr "Excellence"
+
+#: .\templates\about.html:42
+msgid "Nous visons l'excellence dans chaque détail"
+msgstr "Nous visons l'excellence dans chaque détail"
+
+#: .\templates\about.html:50
+msgid "Clients Satisfaits"
+msgstr "Clients Satisfaits"
+
+#: .\templates\about.html:54
+#, fuzzy
+#| msgid "Destination"
+msgid "Destinations"
+msgstr "Destination"
+
+#: .\templates\about.html:58
+#, fuzzy
+#| msgid "Localisation"
+msgid "Satisfaction"
+msgstr "Localisation"
+
+#: .\templates\about.html:63
+msgid "Notre Équipe"
+msgstr "Notre Équipe"
+
+#: .\templates\about.html:68
+msgid "Fondateur & CEO"
+msgstr "Fondateur & CEO"
+
+#: .\templates\about.html:73
+msgid "Directrice des Opérations"
+msgstr "Directrice des Opérations"
+
+#: .\templates\about.html:78
+msgid "Responsable Client"
+msgstr "Responsable Client"
+
+#: .\templates\base.html:94 .\templates\home.html:6
+msgid "Accueil"
+msgstr "Accueil"
+
+#: .\templates\base.html:97
+msgid "Packages de voyage"
+msgstr "Packages de voyage"
+
+#: .\templates\base.html:104
+msgid "Mes Réservations"
+msgstr "Mes Réservations"
+
+#: .\templates\base.html:107 .\users\templates\users\profile.html:9
+msgid "Mon Profil"
+msgstr "Mon Profil"
+
+#: .\templates\base.html:110
+msgid "Déconnexion"
+msgstr "Déconnexion"
+
+#: .\templates\base.html:114 .\users\templates\users\login.html:9
+#: .\users\templates\users\login.html:18
+msgid "Connexion"
+msgstr "Connexion"
+
+#: .\templates\base.html:117 .\users\templates\users\register.html:9
+#: .\users\templates\users\register.html:18
+msgid "Inscription"
+msgstr "Inscription"
+
+#: .\templates\base.html:168
+msgid "Votre partenaire de voyage en Afrique centrale"
+msgstr "Votre partenaire de voyage en Afrique centrale"
+
+#: .\templates\base.html:171
+msgid "Suivez-nous"
+msgstr "Suivez-nous"
+
+#: .\templates\base.html:180
+msgid "Tous droits réservés."
+msgstr "Tous droits réservés."
+
+#: .\templates\home.html:15
+#, fuzzy
+#| msgid "Découvrez l'Afrique Centrale"
+msgid "De l'Afrique Centrale à Dubaï"
+msgstr "Découvrez l'Afrique Centrale"
+
+#: .\templates\home.html:16
+msgid "Découvrez le luxe et la modernité de Dubaï"
+msgstr "Découvrez le luxe et la modernité de Dubaï"
+
+#: .\templates\home.html:18
+msgid "Explorer nos voyages"
+msgstr "Explorer nos voyages"
+
+#: .\templates\home.html:25
+msgid "Shopping & Divertissement"
+msgstr "Shopping & Divertissement"
+
+#: .\templates\home.html:26
+msgid "Le plus grand centre commercial au monde vous attend"
+msgstr "Le plus grand centre commercial au monde vous attend"
+
+#: .\templates\home.html:28
+msgid "Découvrir"
+msgstr "Découvrir"
+
+#: .\templates\home.html:35
+msgid "Aventures dans le Désert"
+msgstr "Aventures dans le Désert"
+
+#: .\templates\home.html:36
+msgid "Safari, dunes et soirées magiques sous les étoiles"
+msgstr "Safari, dunes et soirées magiques sous les étoiles"
+
+#: .\templates\home.html:38
+msgid "En savoir plus"
+msgstr "En savoir plus"
+
+#: .\templates\home.html:51
+msgid "Planifiez votre voyage vers Dubaï"
+msgstr "Planifiez votre voyage vers Dubaï"
+
+#: .\templates\home.html:58
+msgid "Ville de départ"
+msgstr "Ville de départ"
+
+#: .\templates\home.html:61
+msgid "Ex: Yaoundé, Douala..."
+msgstr "Ex: Yaoundé, Douala..."
+
+#: .\templates\home.html:67
+msgid "Date de départ"
+msgstr "Date de départ"
+
+#: .\templates\home.html:75
+msgid "Durée"
+msgstr "Durée"
+
+#: .\templates\home.html:78
+#, fuzzy
+#| msgid "Choisir un avatar"
+msgid "Choisir une durée"
+msgstr "Choisir un avatar"
+
+#: .\templates\home.html:79
+msgid "1 semaine"
+msgstr "1 semaine"
+
+#: .\templates\home.html:80
+msgid "2 semaines"
+msgstr "2 semaines"
+
+#: .\templates\home.html:81
+msgid "3 semaines"
+msgstr "3 semaines"
+
+#: .\templates\home.html:88
+msgid "Voyageurs"
+msgstr "Voyageurs"
+
+#: .\templates\home.html:91
+#, fuzzy
+#| msgid "Voyageurs"
+msgid "voyageur"
+msgstr "Voyageurs"
+
+#: .\templates\home.html:92 .\templates\home.html:93 .\templates\home.html:94
+#: .\templates\home.html:95
+#, fuzzy
+#| msgid "Voyageurs"
+msgid "voyageurs"
+msgstr "Voyageurs"
+
+#: .\templates\home.html:102
+#, fuzzy
+#| msgid "Rechercher"
+msgid "Rechercher mon voyage"
+msgstr "Rechercher"
+
+#: .\templates\home.html:113
+msgid "Offres Spéciales"
+msgstr "Offres Spéciales"
+
+#: .\templates\home.html:114
+#, fuzzy
+#| msgid "Nos Packages"
+msgid "Nos Meilleurs Packages"
+msgstr "Nos Packages"
+
+#: .\templates\home.html:115
+#, fuzzy
+#| msgid "Découvrez nos offres exceptionnelles"
+msgid "Découvrez nos offres les plus populaires"
+msgstr "Découvrez nos offres exceptionnelles"
+
+#: .\templates\home.html:128
+msgid "Promo"
+msgstr "Promo"
+
+#: .\templates\home.html:132
+msgid "jours"
+msgstr "jours"
+
+#: .\templates\home.html:145
+msgid "Hôtel 4★"
+msgstr "Hôtel 4★"
+
+#: .\templates\home.html:148
+#, fuzzy
+#| msgid "Permissions"
+msgid "Demi-pension"
+msgstr "Permissions"
+
+#: .\templates\home.html:151
+msgid "Vol inclus"
+msgstr "Vol inclus"
+
+#: .\templates\home.html:167
+msgid "Réserver"
+msgstr "Réserver"
+
+#: .\templates\home.html:188
+#, fuzzy
+#| msgid "Destination"
+msgid "Destinations Exotiques"
+msgstr "Destination"
+
+#: .\templates\home.html:189
+msgid "Découvrez des Lieux Uniques"
+msgstr "Découvrez des Lieux Uniques"
+
+#: .\templates\home.html:190
+#, fuzzy
+#| msgid "Explorez des destinations uniques"
+msgid "Explorez des destinations extraordinaires en Afrique Centrale"
+msgstr "Explorez des destinations uniques"
+
+#: .\templates\home.html:201
+msgid "Explorer"
+msgstr "Explorer"
+
+#: .\templates\home.html:214
+msgid "Témoignages"
+msgstr "Témoignages"
+
+#: .\templates\home.html:215
+msgid "Ce que disent nos voyageurs"
+msgstr "Ce que disent nos voyageurs"
+
+#: .\templates\home.html:216
+msgid "Découvrez les expériences de nos clients satisfaits"
+msgstr "Découvrez les expériences de nos clients satisfaits"
+
+#: .\templates\home.html:248
+msgid "Newsletter"
+msgstr "Newsletter"
+
+#: .\templates\home.html:249
+msgid "Restez informé"
+msgstr "Restez informé"
+
+#: .\templates\home.html:250
+msgid "Inscrivez-vous à notre newsletter pour recevoir nos meilleures offres"
+msgstr "Inscrivez-vous à notre newsletter pour recevoir nos meilleures offres"
+
+#: .\templates\home.html:254
+#, fuzzy
+#| msgid "adresse e-mail"
+msgid "Votre adresse email"
+msgstr "adresse e-mail"
+
+#: .\templates\home.html:256 .\users\templates\users\register.html:41
+msgid "S'inscrire"
+msgstr "S'inscrire"
+
+#: .\templates\home.html:260
+msgid ""
+"En vous inscrivant, vous acceptez de recevoir nos newsletters. Vous pourrez "
+"vous désinscrire à tout moment."
+msgstr ""
+"En vous inscrivant, vous acceptez de recevoir nos newsletters. Vous pourrez "
+"vous désinscrire à tout moment."
+
+#: .\users\admin.py:13 .\users\templates\users\profile.html:15
+msgid "Informations personnelles"
+msgstr "Informations personnelles"
+
+#: .\users\admin.py:14
+msgid "Localisation"
+msgstr "Localisation"
+
+#: .\users\admin.py:15
+msgid "Permissions"
+msgstr "Permissions"
+
+#: .\users\admin.py:17
+msgid "Dates importantes"
+msgstr "Dates importantes"
+
+#: .\users\apps.py:7
+msgid "Utilisateurs"
+msgstr "Utilisateurs"
+
+#: .\users\forms.py:43
+msgid "Format recommandé : JPG, PNG. Taille max : 2MB"
+msgstr "Format recommandé : JPG, PNG. Taille max : 2MB"
+
+#: .\users\forms.py:44
+msgid "Format : JJ/MM/AAAA"
+msgstr "Format : JJ/MM/AAAA"
+
+#: .\users\forms.py:50
+msgid "La taille de l'image ne doit pas dépasser 2MB"
+msgstr "La taille de l'image ne doit pas dépasser 2MB"
+
+#: .\users\managers.py:13
+msgid "L'adresse e-mail doit être définie"
+msgstr "L'adresse e-mail doit être définie"
+
+#: .\users\managers.py:40
+msgid "Le superutilisateur doit avoir is_staff=True."
+msgstr "Le superutilisateur doit avoir is_staff=True."
+
+#: .\users\managers.py:42
+msgid "Le superutilisateur doit avoir is_superuser=True."
+msgstr "Le superutilisateur doit avoir is_superuser=True."
+
+#: .\users\models.py:14
+msgid "Cameroun"
+msgstr "Cameroun"
+
+#: .\users\models.py:15
+msgid "Gabon"
+msgstr "Gabon"
+
+#: .\users\models.py:16
+msgid "Congo"
+msgstr "Congo"
+
+#: .\users\models.py:17
+msgid "République démocratique du Congo"
+msgstr "République démocratique du Congo"
+
+#: .\users\models.py:18
+msgid "Tchad"
+msgstr "Tchad"
+
+#: .\users\models.py:19
+msgid "République centrafricaine"
+msgstr "République centrafricaine"
+
+#: .\users\models.py:20
+msgid "Guinée équatoriale"
+msgstr "Guinée équatoriale"
+
+#: .\users\models.py:23
+msgid "Yaoundé"
+msgstr "Yaoundé"
+
+#: .\users\models.py:24
+msgid "Douala"
+msgstr "Douala"
+
+#: .\users\models.py:25
+msgid "Libreville"
+msgstr "Libreville"
+
+#: .\users\models.py:26
+msgid "Brazzaville"
+msgstr "Brazzaville"
+
+#: .\users\models.py:27
+msgid "Kinshasa"
+msgstr "Kinshasa"
+
+#: .\users\models.py:28
+msgid "N'Djamena"
+msgstr "N'Djamena"
+
+#: .\users\models.py:29
+msgid "Bangui"
+msgstr "Bangui"
+
+#: .\users\models.py:30
+msgid "Malabo"
+msgstr "Malabo"
+
+#: .\users\models.py:35
+msgid "adresse e-mail"
+msgstr "adresse e-mail"
+
+#: .\users\models.py:38
+msgid ""
+"Le numéro de téléphone doit être au format : '+999999999'. Jusqu'à 15 "
+"chiffres autorisés."
+msgstr ""
+"Le numéro de téléphone doit être au format : '+999999999'. Jusqu'à 15 "
+"chiffres autorisés."
+
+#: .\users\models.py:43
+msgid "adresse"
+msgstr "adresse"
+
+#: .\users\models.py:44
+msgid "code postal"
+msgstr "code postal"
+
+#: .\users\models.py:46
+msgid "date de naissance"
+msgstr "date de naissance"
+
+#: .\users\models.py:48
+msgid "photo de profil"
+msgstr "photo de profil"
+
+#: .\users\templates\users\activation_invalid.html:4
+msgid "Activation invalide"
+msgstr "Activation invalide"
+
+#: .\users\templates\users\activation_invalid.html:8
+msgid "Activation du compte invalide"
+msgstr "Activation du compte invalide"
+
+#: .\users\templates\users\activation_invalid.html:9
+msgid ""
+"Désolé, le lien d'activation que vous avez utilisé n'est pas valide ou a "
+"expiré."
+msgstr ""
+"Désolé, le lien d'activation que vous avez utilisé n'est pas valide ou a "
+"expiré."
+
+#: .\users\templates\users\activation_invalid.html:10
+msgid "Veuillez contacter l'administrateur du site pour obtenir de l'aide."
+msgstr "Veuillez contacter l'administrateur du site pour obtenir de l'aide."
+
+#: .\users\templates\users\admin_dashboard.html:4
+#: .\users\templates\users\admin_dashboard.html:8
+msgid "Tableau de bord administrateur"
+msgstr "Tableau de bord administrateur"
+
+#: .\users\templates\users\admin_dashboard.html:10
+msgid "Bienvenue dans le tableau de bord administrateur."
+msgstr "Bienvenue dans le tableau de bord administrateur."
+
+#: .\users\templates\users\login.html:14
+msgid "Bienvenue sur BibiTravels"
+msgstr "Bienvenue sur BibiTravels"
+
+#: .\users\templates\users\login.html:15
+msgid ""
+"Connectez-vous pour accéder à votre espace personnel et gérer vos voyages en "
+"toute simplicité."
+msgstr ""
+"Connectez-vous pour accéder à votre espace personnel et gérer vos voyages en "
+"toute simplicité."
+
+#: .\users\templates\users\login.html:24
+msgid "Adresse e-mail"
+msgstr "Adresse e-mail"
+
+#: .\users\templates\users\login.html:31
+msgid "Mot de passe"
+msgstr "Mot de passe"
+
+#: .\users\templates\users\login.html:38
+#: .\users\templates\users\password_reset_complete.html:26
+msgid "Se connecter"
+msgstr "Se connecter"
+
+#: .\users\templates\users\login.html:42
+#: .\users\templates\users\profile.html:159
+#: .\users\templates\users\register.html:45
+msgid "ou"
+msgstr "ou"
+
+#: .\users\templates\users\login.html:45
+msgid "Pas encore de compte ?"
+msgstr "Pas encore de compte ?"
+
+#: .\users\templates\users\login.html:46
+msgid "Inscrivez-vous"
+msgstr "Inscrivez-vous"
+
+#: .\users\templates\users\login.html:49
+#: .\users\templates\users\password_reset.html:14
+msgid "Mot de passe oublié ?"
+msgstr "Mot de passe oublié ?"
+
+#: .\users\templates\users\password_reset.html:9
+#: .\users\templates\users\password_reset.html:18
+msgid "Réinitialisation du mot de passe"
+msgstr "Réinitialisation du mot de passe"
+
+#: .\users\templates\users\password_reset.html:15
+msgid ""
+"Pas de panique ! Nous allons vous aider à récupérer l'accès à votre compte."
+msgstr ""
+"Pas de panique ! Nous allons vous aider à récupérer l'accès à votre compte."
+
+#: .\users\templates\users\password_reset.html:19
+msgid ""
+"Entrez votre adresse e-mail ci-dessous, et nous vous enverrons les "
+"instructions pour réinitialiser votre mot de passe."
+msgstr ""
+"Entrez votre adresse e-mail ci-dessous, et nous vous enverrons les "
+"instructions pour réinitialiser votre mot de passe."
+
+#: .\users\templates\users\password_reset.html:25
+msgid "Envoyer les instructions"
+msgstr "Envoyer les instructions"
+
+#: .\users\templates\users\password_reset.html:31
+#: .\users\templates\users\password_reset_done.html:27
+msgid "Retour à la connexion"
+msgstr "Retour à la connexion"
+
+#: .\users\templates\users\password_reset_complete.html:9
+msgid "Mot de passe réinitialisé"
+msgstr "Mot de passe réinitialisé"
+
+#: .\users\templates\users\password_reset_complete.html:14
+msgid "Mot de passe modifié !"
+msgstr "Mot de passe modifié !"
+
+#: .\users\templates\users\password_reset_complete.html:15
+msgid "Votre mot de passe a été réinitialisé avec succès."
+msgstr "Votre mot de passe a été réinitialisé avec succès."
+
+#: .\users\templates\users\password_reset_complete.html:20
+msgid "Réinitialisation terminée"
+msgstr "Réinitialisation terminée"
+
+#: .\users\templates\users\password_reset_complete.html:21
+msgid ""
+"Votre mot de passe a été défini. Vous pouvez maintenant vous connecter avec "
+"vos nouveaux identifiants."
+msgstr ""
+"Votre mot de passe a été défini. Vous pouvez maintenant vous connecter avec "
+"vos nouveaux identifiants."
+
+#: .\users\templates\users\password_reset_confirm.html:9
+msgid "Nouveau mot de passe"
+msgstr "Nouveau mot de passe"
+
+#: .\users\templates\users\password_reset_confirm.html:14
+msgid "Sécurisez votre compte"
+msgstr "Sécurisez votre compte"
+
+#: .\users\templates\users\password_reset_confirm.html:15
+msgid "Choisissez un nouveau mot de passe sécurisé pour protéger votre compte."
+msgstr ""
+"Choisissez un nouveau mot de passe sécurisé pour protéger votre compte."
+
+#: .\users\templates\users\password_reset_confirm.html:18
+msgid "Définir un nouveau mot de passe"
+msgstr "Définir un nouveau mot de passe"
+
+#: .\users\templates\users\password_reset_confirm.html:41
+msgid "Changer mon mot de passe"
+msgstr "Changer mon mot de passe"
+
+#: .\users\templates\users\password_reset_confirm.html:46
+msgid ""
+"Le lien de réinitialisation du mot de passe était invalide, probablement "
+"parce qu'il a déjà été utilisé."
+msgstr ""
+"Le lien de réinitialisation du mot de passe était invalide, probablement "
+"parce qu'il a déjà été utilisé."
+
+#: .\users\templates\users\password_reset_done.html:9
+#: .\users\templates\users\password_reset_done.html:14
+msgid "E-mail envoyé"
+msgstr "E-mail envoyé"
+
+#: .\users\templates\users\password_reset_done.html:15
+msgid ""
+"Vérifiez votre boîte de réception pour réinitialiser votre mot de passe."
+msgstr ""
+"Vérifiez votre boîte de réception pour réinitialiser votre mot de passe."
+
+#: .\users\templates\users\password_reset_done.html:20
+msgid "E-mail de réinitialisation envoyé"
+msgstr "E-mail de réinitialisation envoyé"
+
+#: .\users\templates\users\password_reset_done.html:21
+msgid ""
+"Nous vous avons envoyé par e-mail les instructions pour réinitialiser votre "
+"mot de passe. Vous devriez les recevoir sous peu."
+msgstr ""
+"Nous vous avons envoyé par e-mail les instructions pour réinitialiser votre "
+"mot de passe. Vous devriez les recevoir sous peu."
+
+#: .\users\templates\users\password_reset_done.html:22
+msgid ""
+"Si vous ne recevez pas d'e-mail, assurez-vous d'avoir saisi l'adresse avec "
+"laquelle vous vous êtes inscrit, et vérifiez votre dossier de spam."
+msgstr ""
+"Si vous ne recevez pas d'e-mail, assurez-vous d'avoir saisi l'adresse avec "
+"laquelle vous vous êtes inscrit, et vérifiez votre dossier de spam."
+
+#: .\users\templates\users\profile.html:18
+msgid "Sécurité"
+msgstr "Sécurité"
+
+#: .\users\templates\users\profile.html:22
+msgid "Administration"
+msgstr "Administration"
+
+#: .\users\templates\users\profile.html:32
+msgid "Ville non définie"
+msgstr "Ville non définie"
+
+#: .\users\templates\users\profile.html:33
+msgid "Pays non défini"
+msgstr "Pays non défini"
+
+#: .\users\templates\users\profile.html:35
+msgid "Membre depuis"
+msgstr "Membre depuis"
+
+#: .\users\templates\users\profile.html:41
+msgid "Photo de profil"
+msgstr "Photo de profil"
+
+#: .\users\templates\users\profile.html:43
+msgid "Photo de profil par défaut"
+msgstr "Photo de profil par défaut"
+
+#: .\users\templates\users\profile.html:55
+msgid "Informations de base"
+msgstr "Informations de base"
+
+#: .\users\templates\users\profile.html:59
+msgid "Coordonnées"
+msgstr "Coordonnées"
+
+#: .\users\templates\users\profile.html:63
+msgid "Préférences"
+msgstr "Préférences"
+
+#: .\users\templates\users\profile.html:115
+msgid "Préférences de notification"
+msgstr "Préférences de notification"
+
+#: .\users\templates\users\profile.html:125
+msgid "Enregistrer les modifications"
+msgstr "Enregistrer les modifications"
+
+#: .\users\templates\users\profile.html:137
+msgid "Choisir votre photo de profil"
+msgstr "Choisir votre photo de profil"
+
+#: .\users\templates\users\profile.html:141
+msgid "Télécharger une photo"
+msgstr "Télécharger une photo"
+
+#: .\users\templates\users\profile.html:144
+msgid "Glissez votre photo ici ou"
+msgstr "Glissez votre photo ici ou"
+
+#: .\users\templates\users\profile.html:146
+msgid "Parcourir"
+msgstr "Parcourir"
+
+#: .\users\templates\users\profile.html:163
+msgid "Choisir un avatar"
+msgstr "Choisir un avatar"
+
+#: .\users\templates\users\profile.html:182
+msgid "Confirmer"
+msgstr "Confirmer"
+
+#: .\users\templates\users\register.html:14
+msgid "Rejoignez BibiTravels"
+msgstr "Rejoignez BibiTravels"
+
+#: .\users\templates\users\register.html:15
+msgid "Créez votre compte pour profiter de toutes nos offres de voyage et services personnalisés."
+msgstr "Créez votre compte pour profiter de toutes nos offres de voyage et services personnalisés."
+
+#: .\users\templates\users\register.html:48
+msgid "Déjà un compte ?"
+msgstr "Déjà un compte ?"
+
+#: .\users\templates\users\register.html:49
+msgid "Connectez-vous"
+msgstr "Connectez-vous"
+
+#: .\users\views.py:38
+msgid "Votre compte a été activé avec succès !"
+msgstr "Votre compte a été activé avec succès !"
+
+#: .\users\views.py:51
+msgid "Votre compte a été créé avec succès !"
+msgstr "Votre compte a été créé avec succès !"
+
+#: .\users\views.py:69
+msgid "Vous êtes maintenant connecté."
+msgstr "Vous êtes maintenant connecté."
+
+#: .\users\views.py:74
+msgid "Adresse e-mail ou mot de passe incorrect."
+msgstr "Adresse e-mail ou mot de passe incorrect."
+
+#: .\users\views.py:88
+msgid "Photo de profil mise à jour avec succès"
+msgstr "Photo de profil mise à jour avec succès"
+
+#: .\users\views.py:99
+msgid "Profil mis à jour avec succès"
+msgstr "Profil mis à jour avec succès"
+
+#: .\users\views.py:109
+msgid "Votre profil a été mis à jour avec succès !"
+msgstr "Votre profil a été mis à jour avec succès !"
+
+#: .\users\views.py:118
+msgid "Erreur lors de la mise à jour du profil. Veuillez vérifier les informations saisies."
+msgstr "Erreur lors de la mise à jour du profil. Veuillez vérifier les informations saisies."
+
+#: .\users\views.py:132
+msgid "Vous avez été déconnecté avec succès."
+msgstr "Vous avez été déconnecté avec succès."
+
+#: .\users\views.py:162
+msgid "Avatar non trouvé"
+msgstr "Avatar non trouvé"
+
+#: .\users\views.py:177
+msgid "Avatar mis à jour avec succès"
+msgstr "Avatar mis à jour avec succès"
+
+#: .\users\views.py:189
+msgid "Requête invalide"
+msgstr "Requête invalide"
+
+#~ msgid "Erreur 404 - Page non trouvée"
+#~ msgstr "Erreur 404 - Page non trouvée"
+
+#~ msgid "Désolé, la page que vous recherchez n'existe pas."
+#~ msgstr "Désolé, la page que vous recherchez n'existe pas."
+
+#~ msgid "Erreur 500 - Erreur serveur"
+#~ msgstr "Erreur 500 - Erreur serveur"
+
+#~ msgid "Des voyages uniques au cœur de l'Afrique"
+#~ msgstr "Des voyages uniques au cœur de l'Afrique"
+
+#~ msgid "Des expériences authentiques à vivre"
+#~ msgstr "Des expériences authentiques à vivre"
+
+#~ msgid "Voyagez en toute sérénité"
+#~ msgstr "Voyagez en toute sérénité"
+
+#~ msgid "Votre satisfaction est notre priorité"
+#~ msgstr "Votre satisfaction est notre priorité"
+
+#~ msgid "Réservez votre voyage"
+#~ msgstr "Réservez votre voyage"
+
+#~ msgid "Départ"
+#~ msgstr "Départ"
+
+#~ msgid "Destination"
+#~ msgstr "Destination"
+
+#~ msgid "Ville de destination"
+#~ msgstr "Ville de destination"
+
+#, fuzzy
+#~| msgid "Services inclus"
+#~ msgid "Nos Services Premium"
+#~ msgstr "Services inclus"
+
+#, fuzzy
+#~| msgid "Voyagez en toute sérénité"
+#~ msgid "Voyagez en toute sérénité avec BibiTravels"
+#~ msgstr "Voyagez en toute sérénité"

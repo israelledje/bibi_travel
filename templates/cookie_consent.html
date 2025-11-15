@@ -1,0 +1,510 @@
+{% load static %}
+{% load i18n %}
+<div id="cookie-consent" class="cookie-consent" style="display: none;">
+    <div class="cookie-consent-overlay"></div>
+    <div class="cookie-consent-modal">
+        <div class="cookie-consent-header">
+            <div class="cookie-consent-icon">
+                <i class="fas fa-cookie-bite"></i>
+            </div>
+            <h2>{% trans "Gestion des cookies" %}</h2>
+            <p class="cookie-consent-subtitle">{% trans "Nous respectons votre vie privée. Choisissez les cookies que vous acceptez." %}</p>
+        </div>
+        
+        <div class="cookie-consent-body">
+            <div class="cookie-category">
+                <div class="cookie-category-header">
+                    <div class="cookie-category-info">
+                        <h3>
+                            <i class="fas fa-shield-alt"></i>
+                            {% trans "Cookies essentiels" %}
+                        </h3>
+                        <p>{% trans "Nécessaires au fonctionnement du site. Ils ne peuvent pas être désactivés." %}</p>
+                    </div>
+                    <label class="cookie-switch">
+                        <input type="checkbox" id="cookie-essential" checked disabled>
+                        <span class="cookie-slider"></span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="cookie-category">
+                <div class="cookie-category-header">
+                    <div class="cookie-category-info">
+                        <h3>
+                            <i class="fas fa-chart-line"></i>
+                            {% trans "Cookies analytiques" %}
+                        </h3>
+                        <p>{% trans "Nous aident à comprendre comment les visiteurs utilisent notre site." %}</p>
+                    </div>
+                    <label class="cookie-switch">
+                        <input type="checkbox" id="cookie-analytics">
+                        <span class="cookie-slider"></span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="cookie-category">
+                <div class="cookie-category-header">
+                    <div class="cookie-category-info">
+                        <h3>
+                            <i class="fas fa-bullhorn"></i>
+                            {% trans "Cookies marketing" %}
+                        </h3>
+                        <p>{% trans "Utilisés pour vous proposer des publicités personnalisées." %}</p>
+                    </div>
+                    <label class="cookie-switch">
+                        <input type="checkbox" id="cookie-marketing">
+                        <span class="cookie-slider"></span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="cookie-category">
+                <div class="cookie-category-header">
+                    <div class="cookie-category-info">
+                        <h3>
+                            <i class="fas fa-cog"></i>
+                            {% trans "Cookies de préférences" %}
+                        </h3>
+                        <p>{% trans "Mémorisent vos choix (langue, région, etc.) pour améliorer votre expérience." %}</p>
+                    </div>
+                    <label class="cookie-switch">
+                        <input type="checkbox" id="cookie-preferences">
+                        <span class="cookie-slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+        
+        <div class="cookie-consent-footer">
+            <button id="cookie-save-preferences" class="cookie-btn cookie-btn-primary">
+                <i class="fas fa-save"></i> {% trans "Enregistrer mes préférences" %}
+            </button>
+            <div class="cookie-consent-actions">
+                <button id="cookie-accept-all" class="cookie-btn cookie-btn-accept">
+                    <i class="fas fa-check-circle"></i> {% trans "Tout accepter" %}
+                </button>
+                <button id="cookie-reject-all" class="cookie-btn cookie-btn-reject">
+                    <i class="fas fa-times-circle"></i> {% trans "Tout refuser" %}
+                </button>
+            </div>
+            <a href="{% url 'about' %}" class="cookie-policy-link" target="_blank">
+                <i class="fas fa-info-circle"></i> {% trans "En savoir plus sur notre politique de cookies" %}
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+.cookie-consent {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.cookie-consent-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+}
+
+.cookie-consent-modal {
+    position: relative;
+    background: white;
+    border-radius: 20px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.cookie-consent-header {
+    padding: 2rem 2rem 1.5rem;
+    text-align: center;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.cookie-consent-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 1.5rem;
+    background: linear-gradient(135deg, #1E88E5 0%, #1565C0 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 2rem;
+    box-shadow: 0 8px 20px rgba(30, 136, 229, 0.3);
+}
+
+.cookie-consent-header h2 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.cookie-consent-subtitle {
+    margin: 0;
+    color: #6b7280;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.cookie-consent-body {
+    padding: 1.5rem 2rem;
+}
+
+.cookie-category {
+    margin-bottom: 1.25rem;
+    padding: 1.25rem;
+    background: #f9fafb;
+    border-radius: 12px;
+    border: 2px solid #e5e7eb;
+    transition: all 0.3s ease;
+}
+
+.cookie-category:hover {
+    border-color: #1E88E5;
+    background: #f0f7ff;
+}
+
+.cookie-category-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.cookie-category-info {
+    flex: 1;
+}
+
+.cookie-category-info h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1f2937;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.cookie-category-info h3 i {
+    color: #1E88E5;
+    font-size: 1.2rem;
+}
+
+.cookie-category-info p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #6b7280;
+    line-height: 1.5;
+}
+
+/* Toggle Switch */
+.cookie-switch {
+    position: relative;
+    display: inline-block;
+    width: 56px;
+    height: 32px;
+    flex-shrink: 0;
+}
+
+.cookie-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.cookie-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #cbd5e1;
+    transition: 0.3s;
+    border-radius: 32px;
+}
+
+.cookie-slider:before {
+    position: absolute;
+    content: "";
+    height: 24px;
+    width: 24px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+input:checked + .cookie-slider {
+    background: linear-gradient(135deg, #1E88E5 0%, #1565C0 100%);
+}
+
+input:checked + .cookie-slider:before {
+    transform: translateX(24px);
+}
+
+input:disabled + .cookie-slider {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+}
+
+.cookie-consent-footer {
+    padding: 1.5rem 2rem 2rem;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.cookie-btn {
+    padding: 0.875rem 1.5rem;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.cookie-btn-primary {
+    background: linear-gradient(135deg, #1E88E5 0%, #1565C0 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(30, 136, 229, 0.3);
+}
+
+.cookie-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(30, 136, 229, 0.4);
+}
+
+.cookie-consent-actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.cookie-btn-accept {
+    flex: 1;
+    background: #10b981;
+    color: white;
+}
+
+.cookie-btn-accept:hover {
+    background: #059669;
+    transform: translateY(-2px);
+}
+
+.cookie-btn-reject {
+    flex: 1;
+    background: #ef4444;
+    color: white;
+}
+
+.cookie-btn-reject:hover {
+    background: #dc2626;
+    transform: translateY(-2px);
+}
+
+.cookie-policy-link {
+    text-align: center;
+    color: #1E88E5;
+    text-decoration: none;
+    font-size: 0.9rem;
+    padding: 0.5rem;
+    transition: color 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.cookie-policy-link:hover {
+    color: #1565C0;
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .cookie-consent-modal {
+        width: 95%;
+        max-height: 95vh;
+    }
+    
+    .cookie-consent-header {
+        padding: 1.5rem 1.5rem 1rem;
+    }
+    
+    .cookie-consent-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.75rem;
+    }
+    
+    .cookie-consent-header h2 {
+        font-size: 1.5rem;
+    }
+    
+    .cookie-consent-body {
+        padding: 1rem 1.5rem;
+    }
+    
+    .cookie-category {
+        padding: 1rem;
+    }
+    
+    .cookie-category-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .cookie-consent-footer {
+        padding: 1rem 1.5rem 1.5rem;
+    }
+    
+    .cookie-consent-actions {
+        flex-direction: column;
+    }
+    
+    .cookie-btn {
+        width: 100%;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const cookieConsent = document.getElementById('cookie-consent');
+    const overlay = cookieConsent.querySelector('.cookie-consent-overlay');
+    const saveBtn = document.getElementById('cookie-save-preferences');
+    const acceptAllBtn = document.getElementById('cookie-accept-all');
+    const rejectAllBtn = document.getElementById('cookie-reject-all');
+    const essentialCheckbox = document.getElementById('cookie-essential');
+    const analyticsCheckbox = document.getElementById('cookie-analytics');
+    const marketingCheckbox = document.getElementById('cookie-marketing');
+    const preferencesCheckbox = document.getElementById('cookie-preferences');
+    
+    // Vérifier si le consentement a déjà été donné
+    const cookieConsentValue = localStorage.getItem('cookie_consent');
+    
+    if (!cookieConsentValue) {
+        setTimeout(() => {
+            cookieConsent.style.display = 'flex';
+        }, 1000);
+    } else {
+        // Charger les préférences sauvegardées
+        const savedPreferences = JSON.parse(localStorage.getItem('cookie_preferences') || '{}');
+        analyticsCheckbox.checked = savedPreferences.analytics || false;
+        marketingCheckbox.checked = savedPreferences.marketing || false;
+        preferencesCheckbox.checked = savedPreferences.preferences || false;
+    }
+    
+    // Fermer en cliquant sur l'overlay
+    overlay.addEventListener('click', function(e) {
+        if (e.target === overlay) {
+            closeCookieModal();
+        }
+    });
+    
+    // Enregistrer les préférences
+    saveBtn.addEventListener('click', function() {
+        const preferences = {
+            essential: true, // Toujours activé
+            analytics: analyticsCheckbox.checked,
+            marketing: marketingCheckbox.checked,
+            preferences: preferencesCheckbox.checked,
+            date: new Date().toISOString()
+        };
+        
+        localStorage.setItem('cookie_consent', 'custom');
+        localStorage.setItem('cookie_preferences', JSON.stringify(preferences));
+        closeCookieModal();
+    });
+    
+    // Accepter tout
+    acceptAllBtn.addEventListener('click', function() {
+        analyticsCheckbox.checked = true;
+        marketingCheckbox.checked = true;
+        preferencesCheckbox.checked = true;
+        
+        const preferences = {
+            essential: true,
+            analytics: true,
+            marketing: true,
+            preferences: true,
+            date: new Date().toISOString()
+        };
+        
+        localStorage.setItem('cookie_consent', 'accepted');
+        localStorage.setItem('cookie_preferences', JSON.stringify(preferences));
+        closeCookieModal();
+    });
+    
+    // Refuser tout (sauf essentiels)
+    rejectAllBtn.addEventListener('click', function() {
+        analyticsCheckbox.checked = false;
+        marketingCheckbox.checked = false;
+        preferencesCheckbox.checked = false;
+        
+        const preferences = {
+            essential: true,
+            analytics: false,
+            marketing: false,
+            preferences: false,
+            date: new Date().toISOString()
+        };
+        
+        localStorage.setItem('cookie_consent', 'declined');
+        localStorage.setItem('cookie_preferences', JSON.stringify(preferences));
+        closeCookieModal();
+    });
+    
+    function closeCookieModal() {
+        cookieConsent.style.animation = 'fadeOut 0.3s ease-out';
+        setTimeout(() => {
+            cookieConsent.style.display = 'none';
+        }, 300);
+    }
+});
+</script>
+
+<style>
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+</style>
